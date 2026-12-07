@@ -40,11 +40,18 @@ class Trail:
         self.segs, _ = osm.route_segments(data)
         self.main = max(osm.stitch(self.segs), key=line_length_m)
         self.length = line_length_m(self.main)
+        self.ski = spec.get("activity") == "ski"
         # Context (lakes, peaks) once, for the main renderer's viewport: already cached
         vp0 = Viewport.fit(bbox_of(self.segs), W, H, pad=0.12, min_span_m=3000)
         self.ctx = osm.parse(osm.overpass(osm.context_query(vp0.lonlat_bbox, osm.detail_for(vp0.ground_width_m)), CACHE))
         sub = spec.get("subtitle", "").split(" · ")[0]
         self.start_name, _, self.end_name = sub.partition(" to ")
+        parts = spec.get("subtitle", "").split(" · ")
+        self.places = f"{self.start_name}  —  {self.end_name}" if self.end_name else "  —  ".join(parts)
+        if self.ski:  # draw ski runs top to bottom
+            d, e, _ = self.profile()
+            if e[0] < e[-1]:
+                self.main = self.main[::-1]
 
     def area(self, w: int, h: int, pad: float = 0.12, min_span_m: float = 3000):
         """Viewport, elevation grids, sea mask and context for a w x h map area."""
@@ -176,12 +183,16 @@ def qr_tile(url: str, module: int = 3, border: int = 3, dark: bool = True) -> np
     return np.kron(ink, np.ones((module, module), dtype=np.uint8))
 
 
-def source_url(spec: dict) -> str:
+def source_url(t: "Trail") -> str:
+    """spec "link" if given, else the OSM relation, else an OSM map centered on the route."""
+    spec = t.spec
     if spec.get("link"):
         return spec["link"]
     r = spec["route"]
-    kind = "relation" if "relation" in r else "way"
-    return f"https://www.openstreetmap.org/{kind}/{r[kind]}"
+    if "relation" in r:
+        return f"https://www.openstreetmap.org/relation/{r['relation']}"
+    w, s_, e, n = bbox_of(t.segs)
+    return f"https://www.openstreetmap.org/#map=14/{(s_ + n) / 2:.4f}/{(w + e) / 2:.4f}"
 
 
 def ridgelines(t: Trail) -> Image.Image:
@@ -194,15 +205,22 @@ def ridgelines(t: Trail) -> Image.Image:
     rows = 74
     top, bottom = 140, block_top - 10
     gap = (bottom - top) / rows
-    lo, hi = np.percentile(elev_s, 1), elev_s.max()
-    k = gap * 9 / max(hi - lo, 1)
+    # Lift = a little of the absolute height + mostly local relief (height above a
+    # heavily blurred trend). Pure height fails where terrain rises toward the
+    # viewer (bottom): each nearer line would hide everything behind it.
+    lo, hi = np.percentile(elev_s, 1), np.percentile(elev_s, 99.5)
+    trend = dem.blur(elev_s, 45)
+    detail = elev_s - trend
+    spread = max(float(np.percentile(np.abs(detail[~sea]), 99)) if (~sea).any() else 1.0, 1.0)
+    lift_px = gap * 2.5 * np.clip((elev_s - lo) / max(hi - lo, 1), 0, 1) + gap * 5 * detail / spread
+    lift_px = np.where(sea, 0, np.maximum(lift_px, 0))
     xs = np.arange(0, W, 2)
     eh, ew = elev_s.shape
     route = vp.pts(t.main)
 
     def lift(x, y):
         yi, xi = int(np.clip(y, 0, eh - 1)), int(np.clip(x, 0, ew - 1))
-        return y - k * max(elev_s[yi, xi] - lo, 0)
+        return y - lift_px[yi, xi]
 
     prev_y = -1e9
     for r in range(rows + 1):
@@ -211,7 +229,7 @@ def ridgelines(t: Trail) -> Image.Image:
         for a, b in zip(route, route[1:]):
             if prev_y <= (a[1] + b[1]) / 2 < yr:
                 d.line([(a[0], lift(*a)), (b[0], lift(*b))], fill=RED, width=5)
-        ys = [yr - k * max(elev_s[yi, int(x)] - lo, 0) for x in xs]
+        ys = [yr - lift_px[yi, int(x)] for x in xs]
         d.polygon(list(zip(xs, ys)) + [(W, H), (0, H)], fill=BLACK)
         on_sea = sea[yi, xs]
         for i in range(len(xs) - 1):
@@ -224,12 +242,13 @@ def ridgelines(t: Trail) -> Image.Image:
     # Title block: title, places, then the trail's profile as a small red ridgeline
     dists, e, _ = t.profile()
     gain = climb(e)
-    feet = e * 3.28084
-    qr = qr_tile(source_url(t.spec))
+    win = max(1, len(e) // 160)  # smooth DEM noise (bridges, cliffs) for the small chart
+    feet = np.convolve(np.pad(e, win, mode="edge"), np.ones(2 * win + 1) / (2 * win + 1), mode="valid") * 3.28084
+    qr = qr_tile(source_url(t))
     qs = qr.shape[0]
     tx = x0 + 22
     text(d, (tx, block_top + 22), t.spec["title"].upper(), 40, "Heavy", WHITE, track=9)
-    text(d, (tx + 2, block_top + 76), f"{t.start_name.upper()}  —  {t.end_name.upper()}", 13, "Demi Bold", WHITE, track=4)
+    text(d, (tx + 2, block_top + 76), t.places.upper(), 13, "Demi Bold", WHITE, track=4)
     px0, px1 = tx + 2, x1 - qs - 34
     py1, ph = y1 - 34, 54
     fx = px0 + (px1 - px0) * dists / dists[-1]
@@ -245,7 +264,8 @@ def ridgelines(t: Trail) -> Image.Image:
     d.ellipse((fx[i] - 3, fy[i] - 3, fx[i] + 3, fy[i] + 3), fill=WHITE)
     text(d, (fx[i] + 8, fy[i] - 2), f"{feet[i]:,.0f} FT", 11, "Demi Bold", WHITE, track=1.5, anchor="lm")
     text(d, (px0, py1 + 8), f"{U.dist(t.length).upper()}", 11, "Demi Bold", YELLOW, track=2)
-    text(d, (px1, py1 + 8), f"{U.elev(gain).upper()} GAIN", 11, "Demi Bold", YELLOW, track=2, anchor="ra")
+    climb_txt = f"{U.elev(float(e.max() - e.min())).upper()} VERTICAL" if t.ski else f"{U.elev(gain).upper()} GAIN"
+    text(d, (px1, py1 + 8), climb_txt, 11, "Demi Bold", YELLOW, track=2, anchor="ra")
 
     a = np.asarray(img).copy()
     qx, qy = x1 - qs, y1 - qs
@@ -490,7 +510,39 @@ STYLES = {
 }
 
 
+def export(t: Trail, img: Image.Image, style: str) -> Path:
+    """map.bin + meta.json + thumb.png for upload, in out/<style>/<id>/."""
+    from trailmap.render import pack_4bpp, write_thumb
+
+    out = ROOT / "out" / style / t.spec["id"]
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "map.bin").write_bytes(pack_4bpp(np.asarray(img)))
+    write_thumb(img, out / "thumb.png")
+    meta = json.loads((ROOT / "out" / t.spec["id"] / "meta.json").read_text())
+    dists, e, _ = t.profile()
+    meta.update(
+        style=style,
+        distance_m=round(t.length),
+        elevation_gain_m=round(climb(e)),
+        profile_m=np.interp(np.linspace(0, len(e) - 1, 64), np.arange(len(e)), e).round(1).tolist(),
+        link=source_url(t),
+    )
+    (out / "meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False))
+    return out
+
+
 def main():
+    if sys.argv[1] == "--export":  # styles.py --export <style> spec.json...
+        style = sys.argv[2]
+        for sp in sys.argv[3:]:
+            t = Trail(json.loads(Path(sp).read_text()))
+            img = STYLES[style](t)
+            out = export(t, img, style)
+            s = img.copy()
+            s.putpalette(palette_bytes(sim=True))
+            framed(s.convert("RGB")).save(out / "preview_framed.png")
+            print("ok", out)
+        return
     spec = json.loads(Path(sys.argv[1]).read_text())
     only = sys.argv[2:] or list(STYLES)
     t = Trail(spec)
