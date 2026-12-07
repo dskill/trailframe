@@ -24,6 +24,8 @@ sys.path.insert(0, str(ROOT / "src"))
 from trailmap import dem, osm  # noqa: E402
 from trailmap.geo import Viewport, bbox_of, haversine_m, line_length_m  # noqa: E402
 from trailmap.palette import BLACK, BLUE, GREEN, INKS, RED, WHITE, YELLOW, palette_bytes  # noqa: E402
+from trailmap.render import dashed
+from trailmap.text import Placer
 from trailmap.render import H, MAT_BOTTOM, MAT_LEFT, MAT_RIGHT, MAT_TOP, SAFE, W, Units, area_rings, bayer_mask, climb, sample_line  # noqa: E402
 from trailmap.text import font  # noqa: E402
 
@@ -243,6 +245,15 @@ def ridgelines(t: Trail) -> Image.Image:
         prev_y = yr
     for (x, y), c in ((route[0], YELLOW), (route[-1], WHITE)):
         dot(d, x, lift(x, y), 6, c, outline=BLACK, ow=2)
+    return title_block(img, t, block_top)
+
+
+def title_block(img: Image.Image, t: "Trail", block_top: int) -> Image.Image:
+    """Black band at the bottom: title, places, the trail's profile as a small red
+    ridgeline, distance + gain, and the QR code to the entry's page."""
+    x0, y0, x1, y1 = SAFE
+    d = ImageDraw.Draw(img)
+    d.fontmode = "1"
     d.rectangle((0, block_top, W, H), fill=BLACK)
 
     # Title block: title, places, then the trail's profile as a small red ridgeline
@@ -505,7 +516,159 @@ def gesture(t: Trail) -> Image.Image:
     return img
 
 
+# ---------------------------------------------------------------- night maps (Leaflet look)
+
+TILE_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+
+
+def osm_tiles(vp: Viewport) -> np.ndarray:
+    """Standard OSM raster tiles resampled onto the viewport (RGB, H x W x 3).
+    Cached; a handful of tiles per map, well inside the tile usage policy."""
+    import requests
+
+    from trailmap.geo import WORLD
+
+    z = max(0, min(17, round(math.log2(vp.scale * WORLD / 256))))
+    n = 2**z
+    tile_m = WORLD / n
+    fx0, fx1 = (vp.minx + WORLD / 2) / tile_m, (vp.maxx + WORLD / 2) / tile_m
+    fy0, fy1 = (WORLD / 2 - vp.maxy) / tile_m, (WORLD / 2 - vp.miny) / tile_m
+    x0, x1, y0, y1 = math.floor(fx0), math.floor(fx1), math.floor(fy0), math.floor(fy1)
+    mosaic = Image.new("RGB", ((x1 - x0 + 1) * 256, (y1 - y0 + 1) * 256))
+    for ty in range(y0, y1 + 1):
+        for tx in range(x0, x1 + 1):
+            path = CACHE / "osmtiles" / str(z) / str(tx) / f"{ty}.png"
+            if not path.exists():
+                path.parent.mkdir(parents=True, exist_ok=True)
+                r = requests.get(TILE_URL.format(z=z, x=tx % n, y=ty), headers={"User-Agent": "trailmap-renderer/0.1 (personal map frame)"}, timeout=60)
+                r.raise_for_status()
+                path.write_bytes(r.content)
+            mosaic.paste(Image.open(path).convert("RGB"), ((tx - x0) * 256, (ty - y0) * 256))
+    ext = ((fx0 - x0) * 256, (fy0 - y0) * 256, (fx1 - x0) * 256, (fy1 - y0) * 256)
+    return np.asarray(mosaic.transform((vp.width, vp.height), Image.Transform.EXTENT, ext, Image.Resampling.BICUBIC), dtype=np.float32)
+
+
+def night_route(d, vp, t, width=5):
+    pts = vp.pts(t.main)
+    route_line(d, pts, RED, width, BLACK, 3)
+    dot(d, *pts[0], 6, YELLOW, outline=BLACK, ow=2)
+    dot(d, *pts[-1], 6, WHITE, outline=BLACK, ow=2)
+
+
+def night_tiles(t: Trail) -> Image.Image:
+    """The website's Leaflet view: OSM tiles, greyscale + inverted (the same CSS
+    filter), dithered to black/white; water kept as blue."""
+    block_top = SAFE[3] - 200
+    vp, ctx, elev, elev_s, sea = t.area(W, block_top + 30, pad=0.14)
+    rgb = osm_tiles(vp)
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    grey = 0.299 * r + 0.587 * g + 0.114 * b
+    v = 255 - grey  # invert(1)
+    v = v * 0.82  # brightness(.82)
+    v = (v - 128) * 0.92 + 128  # contrast(.92)
+    water = (b > r + 25) & (b > g - 5) & (b > 170)  # OSM water #aad3df
+    # After the filter: roads ~10, land ~19, parks ~28, forest ~54, label text ~140.
+    # Stretch that range and use an ordered dither: land becomes a fine dot texture,
+    # roads stay as dark channels through it, text goes solid.
+    tone = np.clip((v - 12) / (140 - 12), 0, 1)
+    canvas = np.full((H, W), BLACK, dtype=np.uint8)
+    canvas[: vp.height][bayer_mask(tone, (vp.height, W))] = WHITE
+    canvas[: vp.height][water] = BLUE
+    img, d = canvas_img(canvas)
+    night_route(d, vp, t)
+    return title_block(img, t, block_top)
+
+
+ROAD_W = {"motorway": 3, "trunk": 3, "primary": 2, "secondary": 2, "tertiary": 1, "motorway_link": 1, "trunk_link": 1,
+          "primary_link": 1, "unclassified": 1, "residential": 1, "living_street": 1}
+PATHS = {"track", "path", "footway", "bridleway", "cycleway", "steps"}
+
+
+def night_vector(t: Trail, relief: bool = False) -> Image.Image:
+    """Our own dark map from OSM vectors: grey (dithered) land cover, white roads,
+    dotted trails, blue water, cream labels."""
+    block_top = SAFE[3] - 200
+    MH = block_top + 30
+    vp, ctx, elev, elev_s, sea = t.area(W, MH, pad=0.14)
+    canvas = np.full((H, W), BLACK, dtype=np.uint8)
+    m = canvas[:MH]
+    if relief:
+        shade = dem.hillshade(elev_s, vp.ground_m_per_px, z=1.3)
+        light = np.clip((shade - math.sin(math.radians(40))) * 2.2, 0, 1)
+        m[bayer_mask(light * 0.42, (MH, W))] = WHITE
+    forest = np.zeros((MH, W), bool)
+    fimg = Image.new("L", (W, MH), 0)
+    fd = ImageDraw.Draw(fimg)
+    for outers, inners in area_rings(ctx, lambda tg: tg.get("landuse") == "forest" or tg.get("natural") == "wood"):
+        for ring in outers:
+            if len(ring) > 2:
+                fd.polygon(vp.pts(ring), fill=255)
+        for ring in inners:
+            if len(ring) > 2:
+                fd.polygon(vp.pts(ring), fill=0)
+    forest = np.asarray(fimg) > 127
+    m[forest & bayer_mask(0.09 if relief else 0.16, (MH, W))] = WHITE
+    m[sea] = BLUE
+    img, d = canvas_img(canvas)
+    for w in ctx.ways:
+        ww = w.tags.get("waterway")
+        if ww:
+            d.line(vp.pts(w.coords), fill=BLUE, width=2 if ww == "river" else 1)
+    for w in ctx.ways:
+        hw = w.tags.get("highway")
+        if hw in PATHS:
+            dashed(d, vp.pts(w.coords), WHITE, 1, 1, 3)
+        elif w.tags.get("railway") == "rail":
+            dashed(d, vp.pts(w.coords), WHITE, 2, 8, 4)
+    for tier in (1, 2, 3, 4):
+        for w in ctx.ways:
+            wd = ROAD_W.get(w.tags.get("highway"))
+            if wd == tier:
+                pts = vp.pts(w.coords)
+                if tier >= 2:
+                    d.line(pts, fill=BLACK, width=wd + 2)
+                d.line(pts, fill=WHITE, width=wd)
+    night_route(d, vp, t)
+
+    placer = Placer(W, MH)
+    for x, y in vp.pts(sample_line(t.main, max(20.0, t.length / 150))):  # keep labels off the route
+        placer.take((x - 6, y - 6, x + 6, y + 6))
+
+    def label(s, x, y, size, style, fill, track=0.0):
+        f = font(size, style)
+        tw = sum(d.textlength(c, font=f) for c in s) + track * max(len(s) - 1, 0)
+        asc, desc = f.getmetrics()
+        for tx, ty in ((x + 9, y - asc / 2), (x - tw - 9, y - asc / 2), (x - tw / 2, y - asc - 8), (x - tw / 2, y + 8)):
+            box = (tx - 2, ty - 2, tx + tw + 2, ty + asc + desc)
+            if placer.free(box):
+                cx = tx
+                for c in s:
+                    d.text((cx, ty + asc), c, font=f, fill=fill, anchor="ls", stroke_width=2, stroke_fill=BLACK)
+                    cx += d.textlength(c, font=f) + track
+                placer.take(box)
+                return True
+        return False
+
+    rank = {"city": 0, "town": 1, "village": 2, "hamlet": 3}
+    for n in sorted((n for n in ctx.nodes if n.tags.get("place") in rank and n.tags.get("name")), key=lambda n: rank[n.tags["place"]]):
+        x, y = vp.px(n.lon, n.lat)
+        if 0 < x < W and 0 < y < MH:
+            label(n.tags["name"].upper(), x - 9, y, 13 if rank[n.tags["place"]] < 2 else 11, "Demi Bold", WHITE, 2.5)
+    for name, x, y, ele in sorted(peaks(ctx, vp, W, MH), key=lambda p: -(p[3] or 0))[:5]:
+        txt = name.upper()
+        if label(txt, x, y, 10, "Demi Bold", WHITE, 1.5):
+            d.polygon([(x, y - 5), (x - 5, y + 4), (x + 5, y + 4)], fill=YELLOW)
+    return title_block(img, t, block_top)
+
+
+def night_relief(t: Trail) -> Image.Image:
+    return night_vector(t, relief=True)
+
+
 STYLES = {
+    "night-tiles": night_tiles,
+    "night-vector": night_vector,
+    "night-relief": night_relief,
     "ridgelines": ridgelines,
     "topo": topo,
     "golden-hour": golden_hour,
