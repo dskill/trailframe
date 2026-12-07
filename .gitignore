@@ -1,0 +1,11 @@
+# Wi-Fi credentials
+firmware/**/secrets.h
+# Build output
+firmware/**/build/
+.DS_Store
+# Generated image headers (renderer/tools/bin_to_header.py, maps_to_header.py)
+firmware/epd-test/map_dipsea.h
+firmware/frame-proto/maps.h
+# Generated models
+enclosure/out/
+__pycache__/
