@@ -134,6 +134,30 @@ def route_query(sel: dict) -> str:
 BROUTER_URL = "https://brouter.de/brouter"
 
 
+def brouter_path(via: list, profile: str, cache: Path) -> Path:
+    lonlats = "|".join(f"{lon:.6f},{lat:.6f}" for lon, lat in via)
+    return cache / "brouter" / f"{hashlib.sha1(f'{profile}|{lonlats}'.encode()).hexdigest()[:16]}.json"
+
+
+def closed_ways(via: list, profile: str, cache: Path, mode: str) -> list[tuple[float, str]]:
+    """(metres, tags) of routed segments not open to `mode` ("bicycle" or "foot"),
+    from the way tags BRouter returns. Profiles don't always avoid these."""
+    path = brouter_path(via, profile, cache)
+    if not path.exists():
+        return []
+    rows = json.loads(path.read_text())["features"][0]["properties"].get("messages", [])[1:]
+    out = []
+    for row in rows:
+        tags = dict(t.split("=", 1) for t in row[9].split() if "=" in t)
+        own = tags.get(mode)
+        closed = own in ("no", "private") or (own not in ("yes", "designated", "permissive") and tags.get("access") in ("no", "private"))
+        if mode == "bicycle" and own == "dismount":
+            closed = False
+        if closed:
+            out.append((float(row[3]), row[9]))
+    return out
+
+
 def brouter(via: list, profile: str, cache: Path) -> Coords:
     """Route through waypoints along OSM ways with BRouter (cached). Waypoints should
     sit on the intended trails (taken from OSM features), so the router can't wander."""

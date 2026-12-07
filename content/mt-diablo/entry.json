@@ -1,0 +1,87 @@
+{
+  "id": "bay-area/mt-diablo",
+  "kind": "route",
+  "collection": "bay-area",
+  "area": "East Bay",
+  "activity": "hike",
+  "title": "Mount Diablo",
+  "subtitle": "Mitchell Canyon to the summit and Eagle Peak loop · Mount Diablo State Park",
+  "loop": true,
+  "out_and_back": false,
+  "difficulty": "hard",
+  "tags": [
+    "summit",
+    "views",
+    "wildflowers",
+    "classic"
+  ],
+  "route": {
+    "via": [
+      [
+        -121.942176,
+        37.9194161
+      ],
+      [
+        -121.946865,
+        37.916386
+      ],
+      [
+        -121.9391728,
+        37.8939998
+      ],
+      [
+        -121.9361904,
+        37.8808575
+      ],
+      [
+        -121.923541,
+        37.8776603
+      ],
+      [
+        -121.9141465,
+        37.8816954
+      ],
+      [
+        -121.9096899,
+        37.8833539
+      ],
+      [
+        -121.9208353,
+        37.8906641
+      ],
+      [
+        -121.937843,
+        37.904135
+      ],
+      [
+        -121.93724,
+        37.910137
+      ],
+      [
+        -121.9413642,
+        37.9131399
+      ],
+      [
+        -121.9413865,
+        37.918731
+      ],
+      [
+        -121.942176,
+        37.9194161
+      ]
+    ],
+    "profile": "hiking-mountain"
+  },
+  "links": [
+    {
+      "label": "Mount Diablo State Park",
+      "url": "https://www.parks.ca.gov/?page_id=517"
+    },
+    {
+      "label": "Mount Diablo on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mount_Diablo"
+    }
+  ],
+  "note": "",
+  "source": "BRouter via OSM Mitchell Canyon Road ways 1067099496 + 658949385 (from the Mitchell Canyon staging area), Deer Flat Road way 161693734, Juniper Trail way 33710198, Mount Diablo summit node 358764706, North Peak Trail way 33710361, Bald Ridge Trail way 33710992, Eagle Peak Trail way 33711466, Mitchell Rock Trail way 160978583 and Oak Road way 33711957; SoCal Hiker lists the Mitchell Canyon / Eagle Peak / summit loop at 13.2 mi, 3,529 ft"
+}

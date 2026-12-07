@@ -1,0 +1,69 @@
+{
+  "id": "bay-area/little-yosemite",
+  "kind": "route",
+  "collection": "bay-area",
+  "area": "East Bay",
+  "activity": "hike",
+  "title": "Little Yosemite",
+  "subtitle": "Canyon View and Camp Ohlone Road loop · Sunol Wilderness",
+  "loop": true,
+  "out_and_back": false,
+  "difficulty": "easy",
+  "tags": [
+    "waterfall",
+    "wildflowers"
+  ],
+  "route": {
+    "via": [
+      [
+        -121.8304174,
+        37.5152482
+      ],
+      [
+        -121.8272377,
+        37.5137985
+      ],
+      [
+        -121.8237178,
+        37.5117447
+      ],
+      [
+        -121.819002,
+        37.5075443
+      ],
+      [
+        -121.8110089,
+        37.5075845
+      ],
+      [
+        -121.8075142,
+        37.5076173
+      ],
+      [
+        -121.8178096,
+        37.5052941
+      ],
+      [
+        -121.828878,
+        37.5087609
+      ],
+      [
+        -121.8304174,
+        37.5152482
+      ]
+    ],
+    "profile": "hiking-mountain"
+  },
+  "links": [
+    {
+      "label": "Sunol Wilderness (East Bay Regional Park District)",
+      "url": "https://www.ebparks.org/parks/sunol"
+    },
+    {
+      "label": "Sunol Regional Wilderness on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sunol_Regional_Wilderness"
+    }
+  ],
+  "note": "",
+  "source": "BRouter via OSM guidepost node 5203302077 (Sunol visitor center), Canyon View Trail ways 127024607, 127024663, 127011572, 36372303 and Camp Ohlone Road way 36327074 (back past Little Yosemite); Gaia GPS lists the Little Yosemite Loop via Camp Ohlone Road at 4.1 mi (EBRPD's brochure puts Little Yosemite 2 mi upstream of the visitor center)"
+}

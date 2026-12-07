@@ -1,0 +1,74 @@
+{
+  "id": "bay-area/redwood-regional-mtb",
+  "kind": "route",
+  "collection": "bay-area",
+  "area": "East Bay",
+  "activity": "mtb",
+  "title": "Redwood Regional",
+  "subtitle": "East Ridge and West Ridge loop · Redwood Regional Park, Oakland",
+  "loop": true,
+  "out_and_back": false,
+  "difficulty": "moderate",
+  "tags": [
+    "redwoods",
+    "fire-road",
+    "ridge"
+  ],
+  "route": {
+    "via": [
+      [
+        -122.1849787,
+        37.8319278
+      ],
+      [
+        -122.1568519,
+        37.817657
+      ],
+      [
+        -122.145203,
+        37.809267
+      ],
+      [
+        -122.1487361,
+        37.8061314
+      ],
+      [
+        -122.1459565,
+        37.8023404
+      ],
+      [
+        -122.1554158,
+        37.8057902
+      ],
+      [
+        -122.172984,
+        37.815441
+      ],
+      [
+        -122.1824629,
+        37.8193534
+      ],
+      [
+        -122.1840118,
+        37.8267079
+      ],
+      [
+        -122.1849787,
+        37.8319278
+      ]
+    ],
+    "profile": "mtb"
+  },
+  "links": [
+    {
+      "label": "Redwood Regional Park (EBRPD)",
+      "url": "https://www.ebparks.org/parks/redwood"
+    },
+    {
+      "label": "East Ridge and West Ridge Loop on Komoot",
+      "url": "https://www.komoot.com/smarttour/e781652128/east-ridge-and-west-ridge-loop"
+    }
+  ],
+  "note": "",
+  "source": "BRouter mtb from Skyline Gate via OSM ways of East Ridge Trail, Canyon Trail, Bridle Trail and West Ridge Trail (all bicycle=yes/designated); Komoot 'East Ridge and West Ridge Loop' (mountain bike) lists 8.6 mi"
+}

@@ -1,0 +1,74 @@
+{
+  "id": "bay-area/sierra-azul-mtb",
+  "kind": "route",
+  "collection": "bay-area",
+  "area": "South Bay",
+  "activity": "mtb",
+  "title": "Sierra Azul",
+  "subtitle": "Kennedy, Priest Rock and Limekiln loop · Los Gatos",
+  "loop": true,
+  "out_and_back": false,
+  "difficulty": "hard",
+  "tags": [
+    "technical",
+    "fire-road",
+    "views"
+  ],
+  "route": {
+    "via": [
+      [
+        -121.9794226,
+        37.2213235
+      ],
+      [
+        -121.9536061,
+        37.2192802
+      ],
+      [
+        -121.9362234,
+        37.2193606
+      ],
+      [
+        -121.935669,
+        37.2080547
+      ],
+      [
+        -121.9459808,
+        37.1926237
+      ],
+      [
+        -121.963836,
+        37.1991714
+      ],
+      [
+        -121.9753915,
+        37.2013598
+      ],
+      [
+        -121.9881944,
+        37.2117923
+      ],
+      [
+        -121.9832566,
+        37.2203506
+      ],
+      [
+        -121.9794226,
+        37.2213235
+      ]
+    ],
+    "profile": "mtb"
+  },
+  "links": [
+    {
+      "label": "Sierra Azul Preserve (Midpen)",
+      "url": "https://www.openspace.org/preserves/sierra-azul"
+    },
+    {
+      "label": "Kennedy Road Loop on Bay Area Mountain Bike Rides",
+      "url": "https://bayarearides.com/rides/kennedy"
+    }
+  ],
+  "note": "",
+  "source": "BRouter mtb from downtown Los Gatos via OSM ways of Kennedy Road, Kennedy Trail, Priest Rock Trail, Limekiln Trail, Alma Bridge Road and Los Gatos Creek Trail; bayarearides.com 'Kennedy Road Loop' lists 13.5 mi"
+}

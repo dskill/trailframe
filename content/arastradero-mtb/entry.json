@@ -1,0 +1,90 @@
+{
+  "id": "bay-area/arastradero-mtb",
+  "kind": "route",
+  "collection": "bay-area",
+  "area": "Peninsula",
+  "activity": "mtb",
+  "title": "Arastradero Preserve",
+  "subtitle": "Arastradero loop · Pearson-Arastradero Preserve, Palo Alto",
+  "loop": true,
+  "out_and_back": false,
+  "difficulty": "easy",
+  "tags": [
+    "wildflowers",
+    "lake",
+    "views"
+  ],
+  "route": {
+    "via": [
+      [
+        -122.1718882,
+        37.388286
+      ],
+      [
+        -122.1731286,
+        37.3851331
+      ],
+      [
+        -122.1721104,
+        37.3837927
+      ],
+      [
+        -122.1746412,
+        37.381791
+      ],
+      [
+        -122.1819431,
+        37.3749444
+      ],
+      [
+        -122.1865214,
+        37.373497
+      ],
+      [
+        -122.1922098,
+        37.3755455
+      ],
+      [
+        -122.1897982,
+        37.3788419
+      ],
+      [
+        -122.1853162,
+        37.3786486
+      ],
+      [
+        -122.1835377,
+        37.3790519
+      ],
+      [
+        -122.1793617,
+        37.3826826
+      ],
+      [
+        -122.1780029,
+        37.3862182
+      ],
+      [
+        -122.1784288,
+        37.3868986
+      ],
+      [
+        -122.1743577,
+        37.3873487
+      ],
+      [
+        -122.1718882,
+        37.388286
+      ]
+    ],
+    "profile": "mtb"
+  },
+  "links": [
+    {
+      "label": "Arastradero Loop on MTB Project",
+      "url": "https://www.mtbproject.com/trail/495919/arastradero-loop"
+    }
+  ],
+  "note": "",
+  "source": "BRouter mtb via OSM ways (all bicycle=yes) of Juan Bautista de Anza, Wild Rye, Paseo del Roble, Arastradero Creek, Woodrat, Meadowlark, Woodland Star, Bay Laurel, Ohlone, Portola Pastures and Redtail Loop trails from the Arastradero Road lot, following Hiking Project's 'Arastradero Preserve Loop' (5.3 mi); MTB Project 'Arastradero Loop' lists 5.2 mi"
+}

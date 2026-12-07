@@ -1,0 +1,47 @@
+{
+  "id": "bay-area/tomales-point",
+  "kind": "route",
+  "collection": "bay-area",
+  "area": "Point Reyes",
+  "activity": "hike",
+  "title": "Tomales Point",
+  "subtitle": "Pierce Point Ranch to Tomales Point · Point Reyes National Seashore",
+  "loop": false,
+  "out_and_back": true,
+  "difficulty": "hard",
+  "tags": [
+    "coast",
+    "wildlife",
+    "views",
+    "wildflowers"
+  ],
+  "route": {
+    "via": [
+      [
+        -122.9542724,
+        38.1891218
+      ],
+      [
+        -122.975727,
+        38.221007
+      ],
+      [
+        -122.995117,
+        38.240511
+      ]
+    ],
+    "profile": "hiking-mountain"
+  },
+  "links": [
+    {
+      "label": "Hike the Tomales Point Trail – NPS",
+      "url": "https://www.nps.gov/thingstodo/hike-the-tomales-point-trail.htm"
+    },
+    {
+      "label": "Tomales Point on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tomales_Point"
+    }
+  ],
+  "note": "",
+  "source": "BRouter via OSM node 7093636496 (Tomales Point Trailhead) along Tomales Point Trail way 28917810 to its end; NPS lists 9.5 mi round trip to the tip"
+}

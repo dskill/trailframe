@@ -1,0 +1,75 @@
+{
+  "id": "bay-area/steep-ravine-matt-davis",
+  "kind": "route",
+  "collection": "bay-area",
+  "area": "Marin",
+  "activity": "hike",
+  "title": "Steep Ravine & Matt Davis",
+  "subtitle": "Matt Davis–Steep Ravine loop · Mt Tamalpais State Park",
+  "loop": true,
+  "out_and_back": false,
+  "difficulty": "moderate",
+  "tags": [
+    "redwoods",
+    "coast",
+    "views",
+    "classic"
+  ],
+  "route": {
+    "via": [
+      [
+        -122.637438,
+        37.899642
+      ],
+      [
+        -122.63088,
+        37.902335
+      ],
+      [
+        -122.612926,
+        37.903451
+      ],
+      [
+        -122.604549,
+        37.903789
+      ],
+      [
+        -122.606418,
+        37.902325
+      ],
+      [
+        -122.61689,
+        37.894522
+      ],
+      [
+        -122.621024,
+        37.891595
+      ],
+      [
+        -122.632556,
+        37.894219
+      ],
+      [
+        -122.637248,
+        37.897841
+      ],
+      [
+        -122.637438,
+        37.899642
+      ]
+    ],
+    "profile": "hiking-mountain"
+  },
+  "links": [
+    {
+      "label": "Mount Tamalpais State Park",
+      "url": "https://www.parks.ca.gov/?page_id=471"
+    },
+    {
+      "label": "Bay Area Hiker: Matt Davis/Steep Ravine/Dipsea loop",
+      "url": "https://bahiker.com/northbayhikes/stinson/sidebar.html"
+    }
+  ],
+  "note": "",
+  "source": "BRouter via OSM Matt Davis Trail ways 803502928 + 514927159, Steep Ravine Trail ways 499570552 + 125872380, Dipsea Trail way 12171354 (Stinson Beach - Pantoll - Stinson Beach); published loop figures run 6.4 mi (Bay Area Hiker) to 7.0 mi (Mountain-Hiking.com), with Matt Davis alone about 4 mi (Parks Conservancy)"
+}

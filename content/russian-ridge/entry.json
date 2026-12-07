@@ -1,0 +1,78 @@
+{
+  "id": "bay-area/russian-ridge",
+  "kind": "route",
+  "collection": "bay-area",
+  "area": "Peninsula",
+  "activity": "hike",
+  "title": "Russian Ridge",
+  "subtitle": "Borel Hill loop · Russian Ridge Open Space Preserve",
+  "loop": true,
+  "out_and_back": false,
+  "difficulty": "moderate",
+  "tags": [
+    "ridge",
+    "wildflowers",
+    "views"
+  ],
+  "route": {
+    "via": [
+      [
+        -122.1887462,
+        37.3155077
+      ],
+      [
+        -122.1957362,
+        37.3182666
+      ],
+      [
+        -122.2036542,
+        37.3207915
+      ],
+      [
+        -122.2102723,
+        37.3256213
+      ],
+      [
+        -122.2133038,
+        37.3285396
+      ],
+      [
+        -122.2140179,
+        37.3253602
+      ],
+      [
+        -122.2092989,
+        37.322901
+      ],
+      [
+        -122.2062428,
+        37.3196003
+      ],
+      [
+        -122.2050053,
+        37.3163789
+      ],
+      [
+        -122.1984226,
+        37.3160069
+      ],
+      [
+        -122.1887462,
+        37.3155077
+      ]
+    ],
+    "profile": "hiking-mountain"
+  },
+  "links": [
+    {
+      "label": "Russian Ridge (Midpen)",
+      "url": "https://www.openspace.org/russian-ridge"
+    },
+    {
+      "label": "Russian Ridge on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Russian_Ridge_Open_Space_Preserve"
+    }
+  ],
+  "note": "",
+  "source": "BRouter via OSM Ridge Trail ways 38903542, 38904384, 38904057 (from Russian Ridge Open Space Parking, way 141456957, over Borel Hill), Hawk Ridge Trail way 38905569, Alder Spring Trail way 38905259, Charquin Trail way 428640506 and Ancient Oaks Trail ways 38903801 + 428640502; The Outbound lists this Russian Ridge Loop (Ridge, Hawk Ridge, Alder Spring, Charquin, Ancient Oaks) at 5.45 mi, 837 ft, including a short side trip to the windmill not drawn here"
+}

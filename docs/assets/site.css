@@ -96,3 +96,26 @@ footer a { color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 .leaflet-control-attribution { background: rgba(38, 36, 40, .8) !important; color: var(--muted) !important; }
 .leaflet-control-attribution a { color: var(--cream) !important; }
+
+.chips { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.chips li { font-size: 12px; font-weight: 600; padding: 3px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--cream); }
+
+.filters { display: grid; gap: 14px; padding: 18px 0; border-block: 1px solid var(--line); }
+.facet { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; align-items: start; }
+.flabel { font-size: 11px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--yellow); padding-top: 7px; }
+.fchips { display: flex; flex-wrap: wrap; gap: 6px; }
+.facet button, #clear {
+  font: 600 13px var(--text); color: var(--cream); background: transparent; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 999px; padding: 5px 11px;
+}
+.facet button:hover { border-color: var(--muted); }
+.facet button[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: #fff; }
+.facet button:focus-visible, #clear:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+.fstatus { display: flex; gap: 14px; align-items: center; font-size: 13px; color: var(--muted); }
+#clear { border-color: transparent; text-decoration: underline; text-decoration-color: var(--red); padding: 0; }
+@media (max-width: 480px) { .facet { grid-template-columns: 1fr; gap: 6px; } .flabel { padding-top: 0; } }
+
+.sketch { display: block; width: 100%; aspect-ratio: 784 / 1120; background: var(--ink-2); border: 6px solid var(--cream); }
+.sketch polyline { fill: none; stroke: var(--red); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.sketch circle { fill: var(--yellow); stroke: var(--ink); stroke-width: 2; }
+.card[hidden], .group[hidden] { display: none; }

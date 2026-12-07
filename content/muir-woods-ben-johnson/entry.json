@@ -1,0 +1,85 @@
+{
+  "id": "bay-area/muir-woods-ben-johnson",
+  "kind": "route",
+  "collection": "bay-area",
+  "area": "Marin",
+  "activity": "hike",
+  "title": "Muir Woods: Bootjack & Ben Johnson",
+  "subtitle": "Bootjack–Ben Johnson loop · Muir Woods National Monument",
+  "loop": true,
+  "out_and_back": false,
+  "difficulty": "moderate",
+  "tags": [
+    "redwoods",
+    "classic"
+  ],
+  "route": {
+    "via": [
+      [
+        -122.5724843,
+        37.8927962
+      ],
+      [
+        -122.576989,
+        37.899872
+      ],
+      [
+        -122.579948,
+        37.901177
+      ],
+      [
+        -122.58289,
+        37.901868
+      ],
+      [
+        -122.587588,
+        37.903199
+      ],
+      [
+        -122.596092,
+        37.906852
+      ],
+      [
+        -122.598292,
+        37.903045
+      ],
+      [
+        -122.601398,
+        37.900783
+      ],
+      [
+        -122.588869,
+        37.901977
+      ],
+      [
+        -122.581463,
+        37.900821
+      ],
+      [
+        -122.578947,
+        37.900294
+      ],
+      [
+        -122.575745,
+        37.896957
+      ],
+      [
+        -122.5724843,
+        37.8927962
+      ]
+    ],
+    "profile": "hiking-mountain"
+  },
+  "links": [
+    {
+      "label": "Walks & Hikes at Muir Woods – NPS",
+      "url": "https://www.nps.gov/muwo/planyourvisit/hike.htm"
+    },
+    {
+      "label": "Muir Woods on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Muir_Woods_National_Monument"
+    }
+  ],
+  "note": "",
+  "source": "BRouter via OSM node 1250312226 (Muir Woods Visitor Center) + Redwood Creek (Main) Trail ways 1390253281, 1118469052, Bootjack Trail ways 41657023, 818183134, 818183140, TCC Trail way 170760118, Stapleveldt Trail way 373271521, Ben Johnson Trail way 33112085, Hillside Trail ways 1562654452, 33112133, 1562654447; NPS lists the Bootjack–TCC–Stapleveldt–Ben Johnson loop as 6 mi, 1,000 ft (this version returns from Bridge 4 on Hillside Trail)"
+}

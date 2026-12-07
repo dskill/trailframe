@@ -1,0 +1,78 @@
+{
+  "id": "bay-area/china-camp-mtb",
+  "kind": "route",
+  "collection": "bay-area",
+  "area": "Marin",
+  "activity": "mtb",
+  "title": "China Camp",
+  "subtitle": "Bay View and Shoreline loop · China Camp State Park",
+  "loop": true,
+  "out_and_back": false,
+  "difficulty": "moderate",
+  "tags": [
+    "flowy",
+    "views",
+    "classic"
+  ],
+  "route": {
+    "via": [
+      [
+        -122.493615,
+        38.0069725
+      ],
+      [
+        -122.4994094,
+        38.0072947
+      ],
+      [
+        -122.501071,
+        38.006081
+      ],
+      [
+        -122.501048,
+        38.001263
+      ],
+      [
+        -122.497459,
+        37.997215
+      ],
+      [
+        -122.490174,
+        37.997109
+      ],
+      [
+        -122.479591,
+        38.000549
+      ],
+      [
+        -122.47003,
+        38.001595
+      ],
+      [
+        -122.473974,
+        38.004375
+      ],
+      [
+        -122.488062,
+        38.006239
+      ],
+      [
+        -122.493615,
+        38.0069725
+      ]
+    ],
+    "profile": "mtb"
+  },
+  "links": [
+    {
+      "label": "China Camp State Park",
+      "url": "https://www.parks.ca.gov/?page_id=466"
+    },
+    {
+      "label": "China Camp State Park Loop on MTB Project",
+      "url": "https://www.mtbproject.com/trail/4147092/china-camp-state-park-loop"
+    }
+  ],
+  "note": "",
+  "source": "BRouter mtb via OSM ways of Bay View Trail, Oak Ridge (Drive) and Shoreline Trail from the Back Ranch Meadows campground entrance; MTB Project 'China Camp State Park Loop' lists 8.7 mi"
+}

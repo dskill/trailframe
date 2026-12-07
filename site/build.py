@@ -241,7 +241,8 @@ def index_page(items: list[tuple[dict, dict]]) -> str:
     sections = []
     for key in region_order + sorted(k for k in groups if k not in SITE["collections"]):
         cards = []
-        for d in sorted(groups[key], key=lambda d: (d.get("area") or "", d["title"])):
+        areas = SITE["areas"].get(key, [])
+        for d in sorted(groups[key], key=lambda d: (areas.index(d["area"]) if d.get("area") in areas else 99, d["title"])):
             pic = (
                 f'<img src="{e(d["slug"])}/poster.png" width="784" height="1120" loading="lazy" alt="">' if d.get("_poster") else route_sketch(d)
             )

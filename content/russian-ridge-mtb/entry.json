@@ -1,0 +1,102 @@
+{
+  "id": "bay-area/russian-ridge-mtb",
+  "kind": "route",
+  "collection": "bay-area",
+  "area": "Peninsula",
+  "activity": "mtb",
+  "title": "Russian Ridge",
+  "subtitle": "Alpine Road and Russian Ridge loop · Skyline Boulevard",
+  "loop": true,
+  "out_and_back": false,
+  "difficulty": "hard",
+  "tags": [
+    "ridge",
+    "views",
+    "wildflowers"
+  ],
+  "route": {
+    "via": [
+      [
+        -122.2019184,
+        37.3419332
+      ],
+      [
+        -122.1996603,
+        37.3391697
+      ],
+      [
+        -122.1951076,
+        37.3266145
+      ],
+      [
+        -122.1865651,
+        37.3148938
+      ],
+      [
+        -122.1886006,
+        37.3148513
+      ],
+      [
+        -122.1973751,
+        37.3148635
+      ],
+      [
+        -122.1984226,
+        37.3160069
+      ],
+      [
+        -122.1994109,
+        37.3180462
+      ],
+      [
+        -122.2036542,
+        37.3207915
+      ],
+      [
+        -122.2102723,
+        37.3256213
+      ],
+      [
+        -122.2140179,
+        37.3253602
+      ],
+      [
+        -122.2092989,
+        37.322901
+      ],
+      [
+        -122.2048884,
+        37.3245696
+      ],
+      [
+        -122.2092428,
+        37.3323426
+      ],
+      [
+        -122.2057836,
+        37.3349356
+      ],
+      [
+        -122.2021716,
+        37.3326392
+      ],
+      [
+        -122.2019184,
+        37.3419332
+      ]
+    ],
+    "profile": "mtb"
+  },
+  "links": [
+    {
+      "label": "Russian Ridge Preserve (Midpen)",
+      "url": "https://www.openspace.org/preserves/russian-ridge"
+    },
+    {
+      "label": "Alpine Road to Russian Ridge on MTB Project",
+      "url": "https://www.mtbproject.com/trail/3608802"
+    }
+  ],
+  "note": "",
+  "source": "BRouter mtb via OSM ways of Alpine Road Trail, Ancient Oaks, Bo Gimbal, Ridge, Hawk Ridge, Alder Spring and Charquin trails, returning by Crazy Pete's Road/Trail (MTB Project's alternative, since Coal Creek's Meadow Trail is closed in OSM); MTB Project 'Alpine Road to Russian Ridge' lists 10.5 mi"
+}

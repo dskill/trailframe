@@ -1,0 +1,74 @@
+{
+  "id": "bay-area/wildcat-peak",
+  "kind": "route",
+  "collection": "bay-area",
+  "area": "East Bay",
+  "activity": "hike",
+  "title": "Wildcat Peak",
+  "subtitle": "Laurel Canyon and Jewel Lake loop · Tilden Nature Area",
+  "loop": true,
+  "out_and_back": false,
+  "difficulty": "moderate",
+  "tags": [
+    "summit",
+    "views",
+    "lake"
+  ],
+  "route": {
+    "via": [
+      [
+        -122.2649723,
+        37.9088856
+      ],
+      [
+        -122.2619313,
+        37.9114335
+      ],
+      [
+        -122.2601153,
+        37.9147558
+      ],
+      [
+        -122.2576137,
+        37.9175561
+      ],
+      [
+        -122.2578194,
+        37.9189145
+      ],
+      [
+        -122.2621766,
+        37.9192307
+      ],
+      [
+        -122.2637165,
+        37.917923
+      ],
+      [
+        -122.2677995,
+        37.9147122
+      ],
+      [
+        -122.2677697,
+        37.911343
+      ],
+      [
+        -122.2649723,
+        37.9088856
+      ]
+    ],
+    "profile": "hiking-mountain"
+  },
+  "links": [
+    {
+      "label": "Tilden Regional Park (East Bay Regional Park District)",
+      "url": "https://www.ebparks.org/parks/tilden"
+    },
+    {
+      "label": "Tilden Regional Park on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tilden_Regional_Park"
+    }
+  ],
+  "note": "",
+  "source": "BRouter via OSM Wildcat Creek Trail way 1023895718 (by the Environmental Education Center), Laurel Canyon Trail ways 11042298 + 10246285, Laurel Canyon Road way 10246283, Wildcat Peak Trail ways 10246278 + 10246267, Wildcat Peak node 84927602, Sylvan Trail way 10246298 and Wildcat Creek Trail way 10246307 past Jewel Lake; Live and Let Hike lists this Laurel Canyon / Wildcat Peak / Jewel Lake circuit at about 3.25 mi"
+}

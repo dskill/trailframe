@@ -1,0 +1,74 @@
+{
+  "id": "bay-area/montara-mountain",
+  "kind": "route",
+  "collection": "bay-area",
+  "area": "Peninsula",
+  "activity": "hike",
+  "title": "Montara Mountain",
+  "subtitle": "San Pedro Valley Park to North Peak · Montara Mountain",
+  "loop": false,
+  "out_and_back": true,
+  "difficulty": "moderate",
+  "tags": [
+    "summit",
+    "views",
+    "coast"
+  ],
+  "route": {
+    "via": [
+      [
+        -122.4756517,
+        37.5781374
+      ],
+      [
+        -122.476462,
+        37.5791188
+      ],
+      [
+        -122.4786753,
+        37.576529
+      ],
+      [
+        -122.4829152,
+        37.5756708
+      ],
+      [
+        -122.4842588,
+        37.5735054
+      ],
+      [
+        -122.4867997,
+        37.5705798
+      ],
+      [
+        -122.4878297,
+        37.568582
+      ],
+      [
+        -122.491146,
+        37.567679
+      ],
+      [
+        -122.485141,
+        37.564009
+      ],
+      [
+        -122.4776933,
+        37.5613805
+      ]
+    ],
+    "profile": "hiking-mountain"
+  },
+  "links": [
+    {
+      "label": "Montara Mountain Trail (San Mateo County Parks)",
+      "url": "https://www.smcgov.org/parks/trail/montara-mountain-trail"
+    },
+    {
+      "label": "Montara Mountain on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Montara_Mountain"
+    }
+  ],
+  "note": "",
+  "source": "BRouter via OSM Montara Mountain Trail way 44511448 (from the San Pedro Valley Park lot), North Peak Access Road way 38001329 and Montara Mountain North Peak node 358775960; Coastside State Parks Association lists this climb as 7.1 mi round trip (returning by the Brooks Creek Trail), about 1,720 ft"
+}

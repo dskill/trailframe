@@ -1,0 +1,32 @@
+{
+  "id": "bay-area/angel-island",
+  "kind": "route",
+  "collection": "bay-area",
+  "area": "Marin",
+  "activity": "hike",
+  "title": "Angel Island Perimeter",
+  "subtitle": "Perimeter Road loop · Angel Island State Park",
+  "loop": true,
+  "out_and_back": false,
+  "difficulty": "moderate",
+  "tags": [
+    "island",
+    "views",
+    "history"
+  ],
+  "route": {
+    "relation": 7047043
+  },
+  "links": [
+    {
+      "label": "Angel Island State Park",
+      "url": "https://www.parks.ca.gov/?page_id=468"
+    },
+    {
+      "label": "Angel Island on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Angel_Island_(California)"
+    }
+  ],
+  "note": "",
+  "source": "OSM relation 7047043 (Angel Island Perimeter Road); CA State Parks (parks.ca.gov page 1313) describes it as a 5-mile loop"
+}

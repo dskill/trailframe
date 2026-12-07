@@ -1,0 +1,74 @@
+{
+  "id": "bay-area/briones-crest",
+  "kind": "route",
+  "collection": "bay-area",
+  "area": "East Bay",
+  "activity": "hike",
+  "title": "Briones Crest",
+  "subtitle": "Briones Crest loop · Briones Regional Park",
+  "loop": true,
+  "out_and_back": false,
+  "difficulty": "moderate",
+  "tags": [
+    "ridge",
+    "views",
+    "wildflowers"
+  ],
+  "route": {
+    "via": [
+      [
+        -122.158901,
+        37.9273314
+      ],
+      [
+        -122.148253,
+        37.933331
+      ],
+      [
+        -122.1530757,
+        37.9357838
+      ],
+      [
+        -122.1502971,
+        37.9426383
+      ],
+      [
+        -122.14515,
+        37.9451865
+      ],
+      [
+        -122.133054,
+        37.939012
+      ],
+      [
+        -122.124787,
+        37.9315563
+      ],
+      [
+        -122.135218,
+        37.924385
+      ],
+      [
+        -122.144226,
+        37.92288
+      ],
+      [
+        -122.158901,
+        37.9273314
+      ]
+    ],
+    "profile": "hiking-mountain"
+  },
+  "links": [
+    {
+      "label": "Briones Regional Park (East Bay Regional Park District)",
+      "url": "https://www.ebparks.org/parks/briones"
+    },
+    {
+      "label": "Briones Regional Park on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Briones_Regional_Park"
+    }
+  ],
+  "note": "",
+  "source": "BRouter via OSM Briones Crest Trail way 96531713 (Bear Creek staging lot), Old Briones Road Trail way 32078495, Black Oak Trail way 31975286, Mott Peak Trail way 31975288, Briones Crest Trail ways 29250599 + 29250778 (past Briones Peak), Table Top Trail way 31974236, Briones Crest Trail way 29250800 and Seaborg Trail way 31929783; Weekend Sherpa lists this Bear Creek / Briones Crest / Table Top / Seaborg loop at 7.6 mi"
+}

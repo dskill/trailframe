@@ -48,6 +48,11 @@ def check(path: Path) -> bool:
         other = total - t.length
         if other > 0.05 * total:
             warn.append(f"{len(chains)} pieces; {other / KM:.1f} km not in the main line")
+    if "via" in entry["route"]:
+        mode = "bicycle" if entry.get("activity") in ("mtb", "bike-tour") else "foot"
+        bad = osm.closed_ways(entry["route"]["via"], entry["route"].get("profile", "hiking-mountain"), CACHE, mode)
+        if bad:
+            warn.append(f"{sum(m for m, _ in bad):.0f} m on ways closed to {mode} (e.g. {bad[0][1]})")
     if entry.get("loop") and gap > 300:
         warn.append(f"marked loop but ends {gap:.0f} m apart")
     print(

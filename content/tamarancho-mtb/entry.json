@@ -1,0 +1,98 @@
+{
+  "id": "bay-area/tamarancho-mtb",
+  "kind": "route",
+  "collection": "bay-area",
+  "area": "Marin",
+  "activity": "mtb",
+  "title": "Camp Tamarancho",
+  "subtitle": "Tamarancho loop · Fairfax",
+  "loop": true,
+  "out_and_back": false,
+  "difficulty": "hard",
+  "tags": [
+    "flowy",
+    "technical",
+    "classic"
+  ],
+  "route": {
+    "via": [
+      [
+        -122.5883693,
+        37.9870008
+      ],
+      [
+        -122.6013747,
+        37.993047
+      ],
+      [
+        -122.6094248,
+        37.994516
+      ],
+      [
+        -122.6067222,
+        37.9905119
+      ],
+      [
+        -122.6080755,
+        37.9897836
+      ],
+      [
+        -122.6137828,
+        37.9877586
+      ],
+      [
+        -122.619539,
+        37.987915
+      ],
+      [
+        -122.6206547,
+        37.9937929
+      ],
+      [
+        -122.6259293,
+        37.9994519
+      ],
+      [
+        -122.625306,
+        37.999823
+      ],
+      [
+        -122.6233714,
+        37.9989027
+      ],
+      [
+        -122.6183718,
+        37.9987427
+      ],
+      [
+        -122.6110992,
+        37.9949478
+      ],
+      [
+        -122.6065707,
+        37.9921834
+      ],
+      [
+        -122.6013747,
+        37.993047
+      ],
+      [
+        -122.5883693,
+        37.9870008
+      ]
+    ],
+    "profile": "mtb"
+  },
+  "links": [
+    {
+      "label": "Camp Tamarancho trail permits",
+      "url": "https://www.tamarancho.org/"
+    },
+    {
+      "label": "Camp Tamarancho Loop on MTB Project",
+      "url": "https://www.mtbproject.com/trail/808937/camp-tamarancho-loop"
+    }
+  ],
+  "note": "",
+  "source": "BRouter mtb from downtown Fairfax (Broadway) up Iron Springs Road, then via OSM ways of Alchemist, Goldman, Serpentine, Wagon Wheel, B-17, B-17 Extension, Endor, Broken Dam and Caballo Rojo trails; MTB Project 'Camp Tamarancho Loop' lists 10.8 mi"
+}

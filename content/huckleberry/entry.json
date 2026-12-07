@@ -1,0 +1,60 @@
+{
+  "id": "bay-area/huckleberry",
+  "kind": "route",
+  "collection": "bay-area",
+  "area": "East Bay",
+  "activity": "hike",
+  "title": "Huckleberry Botanic Preserve",
+  "subtitle": "Huckleberry loop · Huckleberry Botanic Regional Preserve",
+  "loop": true,
+  "out_and_back": false,
+  "difficulty": "easy",
+  "tags": [
+    "wildflowers"
+  ],
+  "route": {
+    "via": [
+      [
+        -122.1949622,
+        37.8427616
+      ],
+      [
+        -122.191043,
+        37.8403946
+      ],
+      [
+        -122.1870344,
+        37.8388736
+      ],
+      [
+        -122.1868858,
+        37.8394154
+      ],
+      [
+        -122.1884788,
+        37.839819
+      ],
+      [
+        -122.1923936,
+        37.8429532
+      ],
+      [
+        -122.1949622,
+        37.8427616
+      ]
+    ],
+    "profile": "hiking-mountain"
+  },
+  "links": [
+    {
+      "label": "Huckleberry Botanic Regional Preserve (East Bay Regional Park District)",
+      "url": "https://www.ebparks.org/parks/huckleberry"
+    },
+    {
+      "label": "Huckleberry Botanic Regional Preserve on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Huckleberry_Botanic_Regional_Preserve"
+    }
+  ],
+  "note": "",
+  "source": "BRouter via OSM Huckleberry Path way 866778930 (from the preserve parking), Upper Huckleberry Loop Trail way 27852928, connector path 223356793 and Lower Huckleberry Loop Trail ways 27852922 + 907167969; the East Bay Regional Park District map lists the self-guided interpretive loop at 1.7 mi"
+}

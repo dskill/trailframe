@@ -1,0 +1,69 @@
+{
+  "id": "bay-area/redwood-regional",
+  "kind": "route",
+  "collection": "bay-area",
+  "area": "East Bay",
+  "activity": "hike",
+  "title": "Redwood Regional Park",
+  "subtitle": "East Ridge, Prince and Stream Trail loop · Redwood Regional Park",
+  "loop": true,
+  "out_and_back": false,
+  "difficulty": "easy",
+  "tags": [
+    "redwoods",
+    "ridge"
+  ],
+  "route": {
+    "via": [
+      [
+        -122.1852152,
+        37.831423
+      ],
+      [
+        -122.183659,
+        37.83278
+      ],
+      [
+        -122.17827,
+        37.83115
+      ],
+      [
+        -122.1725177,
+        37.8274156
+      ],
+      [
+        -122.1684166,
+        37.8227269
+      ],
+      [
+        -122.1714707,
+        37.8227663
+      ],
+      [
+        -122.1778404,
+        37.826837
+      ],
+      [
+        -122.1846431,
+        37.8292851
+      ],
+      [
+        -122.1852152,
+        37.831423
+      ]
+    ],
+    "profile": "hiking-mountain"
+  },
+  "links": [
+    {
+      "label": "Redwood Regional Park (East Bay Regional Park District)",
+      "url": "https://www.ebparks.org/parks/reinhardt-redwood"
+    },
+    {
+      "label": "Redwood Regional Park on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Redwood_Regional_Park"
+    }
+  ],
+  "note": "",
+  "source": "BRouter via OSM East Ridge Trail ways 132995504 + 227231024 (from Skyline Gate Staging Area, way 22893782), Prince Trail way 30063066 and Stream Trail ways 1415487198, 27989091, 1415487200; The Outbound lists the Stream, Prince and East Ridge Trails Loop at 3.01 mi, 502 ft"
+}

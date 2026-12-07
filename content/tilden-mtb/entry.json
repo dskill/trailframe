@@ -1,0 +1,70 @@
+{
+  "id": "bay-area/tilden-mtb",
+  "kind": "route",
+  "collection": "bay-area",
+  "area": "East Bay",
+  "activity": "mtb",
+  "title": "Tilden Park",
+  "subtitle": "Inspiration Point loop · Tilden Regional Park",
+  "loop": true,
+  "out_and_back": false,
+  "difficulty": "moderate",
+  "tags": [
+    "fire-road",
+    "ridge",
+    "views"
+  ],
+  "route": {
+    "via": [
+      [
+        -122.2449527,
+        37.9048793
+      ],
+      [
+        -122.2522796,
+        37.9136269
+      ],
+      [
+        -122.2768446,
+        37.9293509
+      ],
+      [
+        -122.2797966,
+        37.9237507
+      ],
+      [
+        -122.2620966,
+        37.9132706
+      ],
+      [
+        -122.2590646,
+        37.9040136
+      ],
+      [
+        -122.2533661,
+        37.9004774
+      ],
+      [
+        -122.2527842,
+        37.9019367
+      ],
+      [
+        -122.2449527,
+        37.9048793
+      ]
+    ],
+    "profile": "mtb"
+  },
+  "links": [
+    {
+      "label": "Tilden Regional Park (EBRPD)",
+      "url": "https://www.ebparks.org/parks/tilden"
+    },
+    {
+      "label": "Tilden Park Inspiration Loop on MTB Project",
+      "url": "https://www.mtbproject.com/trail/7012594/tilden-park-inspiration-loop"
+    }
+  ],
+  "note": "",
+  "source": "BRouter mtb from Inspiration Point via OSM ways of Nimitz Way, Conlon Trail, Wildcat Creek Trail, Loop Road, Wildcat Gorge Trail and Curran Trail (counterclockwise); MTB Project 'Tilden Park Inspiration Loop' lists 8.7 mi"
+}

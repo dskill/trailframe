@@ -1,0 +1,90 @@
+{
+  "id": "bay-area/saratoga-gap-mtb",
+  "kind": "route",
+  "collection": "bay-area",
+  "area": "Peninsula",
+  "activity": "mtb",
+  "title": "Saratoga Gap and Long Ridge",
+  "subtitle": "Saratoga Gap to Long Ridge loop · Skyline Boulevard",
+  "loop": true,
+  "out_and_back": false,
+  "difficulty": "moderate",
+  "tags": [
+    "ridge",
+    "flowy",
+    "views"
+  ],
+  "route": {
+    "via": [
+      [
+        -122.121299,
+        37.2586715
+      ],
+      [
+        -122.1274864,
+        37.2595486
+      ],
+      [
+        -122.1380583,
+        37.2683025
+      ],
+      [
+        -122.148903,
+        37.2693218
+      ],
+      [
+        -122.1569521,
+        37.2781477
+      ],
+      [
+        -122.1595359,
+        37.2825956
+      ],
+      [
+        -122.1595962,
+        37.2888894
+      ],
+      [
+        -122.1581857,
+        37.2855813
+      ],
+      [
+        -122.1507611,
+        37.2789667
+      ],
+      [
+        -122.1536689,
+        37.2756423
+      ],
+      [
+        -122.148903,
+        37.2693218
+      ],
+      [
+        -122.1380583,
+        37.2683025
+      ],
+      [
+        -122.1274864,
+        37.2595486
+      ],
+      [
+        -122.121299,
+        37.2586715
+      ]
+    ],
+    "profile": "mtb"
+  },
+  "links": [
+    {
+      "label": "Long Ridge Preserve (Midpen)",
+      "url": "https://www.openspace.org/preserves/long-ridge"
+    },
+    {
+      "label": "Saratoga Gap and Long Ridge on Bay Area Mountain Bike Rides",
+      "url": "https://bayarearides.com/rides/saratogagap/"
+    }
+  ],
+  "note": "",
+  "source": "BRouter mtb from the Saratoga Gap trailhead (Hwy 9 at Skyline) via OSM ways of Saratoga Gap Trail, Hickory Oaks Trail, Long Ridge Road, Long Ridge Trail and Peters Creek Trail, returning the same way; bayarearides.com 'Saratoga Gap and Long Ridge' lists 10 mi"
+}

@@ -1,0 +1,70 @@
+{
+  "id": "bay-area/purisima-creek",
+  "kind": "route",
+  "collection": "bay-area",
+  "area": "Peninsula",
+  "activity": "hike",
+  "title": "Purisima Creek Redwoods",
+  "subtitle": "Harkins Ridge and Craig Britton loop · Purisima Creek Redwoods Open Space Preserve",
+  "loop": true,
+  "out_and_back": false,
+  "difficulty": "moderate",
+  "tags": [
+    "redwoods",
+    "ridge",
+    "views"
+  ],
+  "route": {
+    "via": [
+      [
+        -122.3706572,
+        37.4375297
+      ],
+      [
+        -122.3637387,
+        37.4392162
+      ],
+      [
+        -122.3478017,
+        37.4413916
+      ],
+      [
+        -122.3475498,
+        37.4373864
+      ],
+      [
+        -122.340127,
+        37.4333605
+      ],
+      [
+        -122.336092,
+        37.4304677
+      ],
+      [
+        -122.3417198,
+        37.4325033
+      ],
+      [
+        -122.3596266,
+        37.4366789
+      ],
+      [
+        -122.3706572,
+        37.4375297
+      ]
+    ],
+    "profile": "hiking-mountain"
+  },
+  "links": [
+    {
+      "label": "Purisima Creek Redwoods (Midpen)",
+      "url": "https://www.openspace.org/purisima-creek-redwoods"
+    },
+    {
+      "label": "Purisima Creek Redwoods on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Purisima_Creek_Redwoods_Open_Space_Preserve"
+    }
+  ],
+  "note": "",
+  "source": "BRouter via OSM Purisima Creek Trail way 38904167 (Higgins Canyon Road trailhead), Harkins Ridge Trail way 38903950, Craig Britton Trail ways 357285281 + 357285280, Purisima Creek Trail ways 1083095633 + 1083095629; The Outbound lists the Purisima Creek Trail and Craig Britton Trail Loop at 6.95 mi, 1,411 ft"
+}

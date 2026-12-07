@@ -1,0 +1,71 @@
+{
+  "id": "bay-area/marin-headlands-wolf-ridge",
+  "kind": "route",
+  "collection": "bay-area",
+  "area": "Marin",
+  "activity": "hike",
+  "title": "Marin Headlands: Wolf Ridge",
+  "subtitle": "Miwok, Wolf Ridge & Coastal Trail loop · Golden Gate National Recreation Area",
+  "loop": true,
+  "out_and_back": false,
+  "difficulty": "moderate",
+  "tags": [
+    "coast",
+    "views",
+    "ridge",
+    "history"
+  ],
+  "route": {
+    "via": [
+      [
+        -122.5264695,
+        37.8327876
+      ],
+      [
+        -122.5222,
+        37.83425
+      ],
+      [
+        -122.522311,
+        37.842301
+      ],
+      [
+        -122.530903,
+        37.843434
+      ],
+      [
+        -122.539523,
+        37.842009
+      ],
+      [
+        -122.54474,
+        37.840638
+      ],
+      [
+        -122.544168,
+        37.835538
+      ],
+      [
+        -122.533704,
+        37.831699
+      ],
+      [
+        -122.5264695,
+        37.8327876
+      ]
+    ],
+    "profile": "hiking-mountain"
+  },
+  "links": [
+    {
+      "label": "Self-Guided Hike: Rodeo Valley (Parks Conservancy)",
+      "url": "https://www.parksconservancy.org/activities/hikes-self-guided/self-guided-hike-rodeo-valley"
+    },
+    {
+      "label": "Marin Headlands on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Marin_Headlands"
+    }
+  ],
+  "note": "",
+  "source": "BRouter via OSM node 3451307793 (Miwok Trail trailhead) + Miwok Trail ways 12173438, 24655600, Wolf Ridge Trail way 169760657, Coastal Trail ways 24655604, 24655596, 12170456 (Battery Townsley), Mitchell Road way 255330052; Golden Gate National Parks Conservancy lists this Rodeo Valley loop as 4.5 mi"
+}

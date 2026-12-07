@@ -1,0 +1,55 @@
+{
+  "id": "bay-area/lands-end",
+  "kind": "route",
+  "collection": "bay-area",
+  "area": "San Francisco",
+  "activity": "hike",
+  "title": "Lands End",
+  "subtitle": "Sutro Baths to Eagle's Point · Golden Gate National Recreation Area",
+  "loop": false,
+  "out_and_back": true,
+  "difficulty": "easy",
+  "tags": [
+    "coast",
+    "views",
+    "history",
+    "classic"
+  ],
+  "route": {
+    "via": [
+      [
+        -122.5117102,
+        37.7809525
+      ],
+      [
+        -122.5116827,
+        37.7824476
+      ],
+      [
+        -122.5075934,
+        37.7846534
+      ],
+      [
+        -122.4977551,
+        37.7868335
+      ],
+      [
+        -122.4939086,
+        37.7863648
+      ]
+    ],
+    "profile": "hiking-mountain"
+  },
+  "links": [
+    {
+      "label": "Lands End (NPS)",
+      "url": "https://www.nps.gov/goga/planyourvisit/landsend.htm"
+    },
+    {
+      "label": "Lands End on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lands_End_(San_Francisco)"
+    }
+  ],
+  "note": "",
+  "source": "BRouter via OSM Lands End Trail way 250220741 (Sutro Baths end) and Coastal Trail ways 23866672, 27553452, 701721611, 1190723713 (Eagle's Point end); NPS (Lands End Trailhead page) lists the Coastal Trail from Merrie Way as a 2.9 mi out-and-back"
+}

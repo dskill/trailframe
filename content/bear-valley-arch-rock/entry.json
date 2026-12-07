@@ -1,0 +1,54 @@
+{
+  "id": "bay-area/bear-valley-arch-rock",
+  "kind": "route",
+  "collection": "bay-area",
+  "area": "Point Reyes",
+  "activity": "hike",
+  "title": "Bear Valley to Arch Rock",
+  "subtitle": "Bear Valley Trailhead to Arch Rock · Point Reyes National Seashore",
+  "loop": false,
+  "out_and_back": true,
+  "difficulty": "hard",
+  "tags": [
+    "coast",
+    "views",
+    "classic"
+  ],
+  "route": {
+    "via": [
+      [
+        -122.799804,
+        38.0395886
+      ],
+      [
+        -122.8008802,
+        38.0191278
+      ],
+      [
+        -122.7987877,
+        37.999432
+      ],
+      [
+        -122.8103849,
+        37.9906989
+      ],
+      [
+        -122.813463,
+        37.987557
+      ]
+    ],
+    "profile": "hiking-mountain"
+  },
+  "links": [
+    {
+      "label": "Hike to Miller Point (Arch Rock) – NPS",
+      "url": "https://www.nps.gov/thingstodo/hike-to-miller-point.htm"
+    },
+    {
+      "label": "Point Reyes National Seashore on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Point_Reyes_National_Seashore"
+    }
+  ],
+  "note": "",
+  "source": "BRouter via OSM relation 16675729 (Bear Valley Trail) way endpoints + end of OSM way 1381620006 (Arch Rock Trail); NPS lists 4.1 mi to the Coast Trail junction plus 0.4 mi to Miller Point, 9 mi round trip"
+}

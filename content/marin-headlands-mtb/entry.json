@@ -1,0 +1,66 @@
+{
+  "id": "bay-area/marin-headlands-mtb",
+  "kind": "route",
+  "collection": "bay-area",
+  "area": "Marin",
+  "activity": "mtb",
+  "title": "Marin Headlands",
+  "subtitle": "Marincello, Bobcat and Miwok loop · Golden Gate National Recreation Area",
+  "loop": true,
+  "out_and_back": false,
+  "difficulty": "moderate",
+  "tags": [
+    "fire-road",
+    "views",
+    "ridge"
+  ],
+  "route": {
+    "via": [
+      [
+        -122.5363448,
+        37.8603599
+      ],
+      [
+        -122.5314912,
+        37.8636296
+      ],
+      [
+        -122.5211536,
+        37.8581435
+      ],
+      [
+        -122.5109551,
+        37.855315
+      ],
+      [
+        -122.5068212,
+        37.847265
+      ],
+      [
+        -122.5223108,
+        37.8423005
+      ],
+      [
+        -122.5326522,
+        37.8553531
+      ],
+      [
+        -122.5363448,
+        37.8603599
+      ]
+    ],
+    "profile": "mtb"
+  },
+  "links": [
+    {
+      "label": "Golden Gate National Recreation Area",
+      "url": "https://www.nps.gov/goga/index.htm"
+    },
+    {
+      "label": "Headlands Marincello Bobcat Miwok Old Springs on MTB Project",
+      "url": "https://www.mtbproject.com/trail/7066705/headlands-marincello-bobcat-miwok-old-springs"
+    }
+  ],
+  "note": "",
+  "source": "BRouter mtb via OSM ways of Marincello Trail, Bobcat Trail, Miwok Trail (bike-legal southern part) and Old Springs Trail from the Tennessee Valley trailhead; MTB Project 'Headlands Marincello Bobcat Miwok Old Springs' lists 7.3 mi"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "bay-area/cataract-falls",
+  "kind": "route",
+  "collection": "bay-area",
+  "area": "Marin",
+  "activity": "hike",
+  "title": "Cataract Falls",
+  "subtitle": "Alpine Lake to Rock Spring · Mt Tamalpais Watershed",
+  "loop": false,
+  "out_and_back": false,
+  "difficulty": "moderate",
+  "tags": [
+    "waterfall",
+    "redwoods"
+  ],
+  "route": {
+    "relation": 19109026
+  },
+  "links": [
+    {
+      "label": "Mt Tam Watershed (Marin Water)",
+      "url": "https://marinwater.org/mt-tam-watershed/"
+    },
+    {
+      "label": "Cataract Trail (One Tam)",
+      "url": "https://www.onetam.org/maps-trails/cataract-trail"
+    }
+  ],
+  "note": "",
+  "source": "OSM relation 19109026 (Cataract Trail, Alpine Lake to Rock Spring); Hiking Project lists the trail as 3.0 mi point to point"
+}

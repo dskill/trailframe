@@ -1,0 +1,55 @@
+{
+  "id": "bay-area/chimney-rock",
+  "kind": "route",
+  "collection": "bay-area",
+  "area": "Point Reyes",
+  "activity": "hike",
+  "title": "Chimney Rock",
+  "subtitle": "Chimney Rock Trailhead · Point Reyes National Seashore",
+  "loop": false,
+  "out_and_back": true,
+  "difficulty": "easy",
+  "tags": [
+    "coast",
+    "wildflowers",
+    "wildlife",
+    "views"
+  ],
+  "route": {
+    "via": [
+      [
+        -122.9794575,
+        37.9950863
+      ],
+      [
+        -122.97726,
+        37.994269
+      ],
+      [
+        -122.972183,
+        37.993268
+      ],
+      [
+        -122.967077,
+        37.99146
+      ],
+      [
+        -122.96613,
+        37.990774
+      ]
+    ],
+    "profile": "hiking-mountain"
+  },
+  "links": [
+    {
+      "label": "Hike the Chimney Rock Trail – NPS",
+      "url": "https://www.nps.gov/thingstodo/hike-the-chimney-rock-trail.htm"
+    },
+    {
+      "label": "Point Reyes National Seashore on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Point_Reyes_National_Seashore"
+    }
+  ],
+  "note": "",
+  "source": "BRouter via OSM node 11387981506 (Chimney Rock Trailhead) along Chimney Rock Trail ways 28917904, 28917915, 28917873 to its end; NPS lists 1.8 mi round trip"
+}

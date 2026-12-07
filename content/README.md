@@ -47,5 +47,7 @@ Check every new or changed entry before committing:
 cd renderer && uv run python tools/check_entry.py ../content/<slug>/entry.json
 ```
 
-It prints distance, climb and endpoints and draws `out/check/<slug>.png`. The
+It prints distance, climb and endpoints, warns about routed ways closed to the
+activity (BRouter's `mtb` profile does NOT avoid `bicycle=no`; add waypoints until
+the warning is gone), and draws `out/check/<slug>.png`. The
 distance should be within about 10% of the published figure named in `source`.

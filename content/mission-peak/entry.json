@@ -1,0 +1,58 @@
+{
+  "id": "bay-area/mission-peak",
+  "kind": "route",
+  "collection": "bay-area",
+  "area": "East Bay",
+  "activity": "hike",
+  "title": "Mission Peak",
+  "subtitle": "Stanford Avenue Staging Area · Mission Peak Regional Preserve",
+  "loop": false,
+  "out_and_back": true,
+  "difficulty": "hard",
+  "tags": [
+    "summit",
+    "views",
+    "classic"
+  ],
+  "route": {
+    "via": [
+      [
+        -121.9089069,
+        37.5042993
+      ],
+      [
+        -121.903678,
+        37.5046809
+      ],
+      [
+        -121.8933891,
+        37.5032223
+      ],
+      [
+        -121.8821097,
+        37.5047332
+      ],
+      [
+        -121.8795523,
+        37.5115165
+      ],
+      [
+        -121.8809081,
+        37.5125462
+      ]
+    ],
+    "profile": "hiking-mountain"
+  },
+  "links": [
+    {
+      "label": "Mission Peak (East Bay Regional Park District)",
+      "url": "https://www.ebparks.org/parks/mission-peak"
+    },
+    {
+      "label": "Mission Peak on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mission_Peak"
+    }
+  ],
+  "note": "",
+  "source": "BRouter via OSM Stanford Avenue Staging Area Parking way 97345506, track 97345870, Peak Meadow Trail way 97347000 (the Hidden Valley route), Horse Heaven Trail way 97346338, Peak Trail way 346728758 and Mission Peak node 358770877; Modern Hiker lists the Stanford Avenue route as 6.2 mi round trip, 2,100 ft"
+}

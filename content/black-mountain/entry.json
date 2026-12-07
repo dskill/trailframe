@@ -1,0 +1,65 @@
+{
+  "id": "bay-area/black-mountain",
+  "kind": "route",
+  "collection": "bay-area",
+  "area": "South Bay",
+  "activity": "hike",
+  "title": "Black Mountain",
+  "subtitle": "Rancho San Antonio to Black Mountain · Rancho San Antonio Open Space Preserve",
+  "loop": false,
+  "out_and_back": true,
+  "difficulty": "hard",
+  "tags": [
+    "summit",
+    "views"
+  ],
+  "route": {
+    "via": [
+      [
+        -122.0839584,
+        37.3337326
+      ],
+      [
+        -122.092512,
+        37.3296617
+      ],
+      [
+        -122.1123935,
+        37.3299808
+      ],
+      [
+        -122.1325036,
+        37.3305465
+      ],
+      [
+        -122.1360719,
+        37.3275721
+      ],
+      [
+        -122.1440837,
+        37.3279752
+      ],
+      [
+        -122.1482287,
+        37.3249811
+      ],
+      [
+        -122.1479009,
+        37.3173747
+      ]
+    ],
+    "profile": "hiking-mountain"
+  },
+  "links": [
+    {
+      "label": "Rancho San Antonio (Midpen)",
+      "url": "https://www.openspace.org/rancho-san-antonio"
+    },
+    {
+      "label": "Rancho San Antonio on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Rancho_San_Antonio_Open_Space_Preserve"
+    }
+  ],
+  "note": "",
+  "source": "BRouter via OSM parking node 12708185016 (Rancho San Antonio County Park lots), Stephen E. Abbors Trail way 38903766 (formerly the PG&E Trail), Quarry Trail way 38311563, Black Mountain Trail way 28867725 and Black Mountain peak node 2398117018; The Outbound lists Black Mountain via PG&E, Quarry and Black Mountain Trail as an 11.72 mi out-and-back"
+}

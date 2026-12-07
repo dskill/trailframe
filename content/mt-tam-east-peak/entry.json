@@ -1,0 +1,62 @@
+{
+  "id": "bay-area/mt-tam-east-peak",
+  "kind": "route",
+  "collection": "bay-area",
+  "area": "Marin",
+  "activity": "hike",
+  "title": "Mt Tam East Peak",
+  "subtitle": "Mountain Home to East Peak · Mt Tamalpais State Park",
+  "loop": false,
+  "out_and_back": true,
+  "difficulty": "moderate",
+  "tags": [
+    "summit",
+    "views",
+    "fire-road"
+  ],
+  "route": {
+    "via": [
+      [
+        -122.57728,
+        37.910994
+      ],
+      [
+        -122.580087,
+        37.914971
+      ],
+      [
+        -122.581171,
+        37.918114
+      ],
+      [
+        -122.582865,
+        37.919497
+      ],
+      [
+        -122.582818,
+        37.925592
+      ],
+      [
+        -122.578799,
+        37.928046
+      ],
+      [
+        -122.577824,
+        37.929123
+      ]
+    ],
+    "profile": "hiking-mountain"
+  },
+  "links": [
+    {
+      "label": "Mount Tamalpais State Park",
+      "url": "https://www.parks.ca.gov/?page_id=471"
+    },
+    {
+      "label": "Mount Tamalpais on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mount_Tamalpais"
+    }
+  ],
+  "note": "",
+  "source": "BRouter via OSM Hogback Road ways 88160075 + 12189538 (from Panoramic Hwy at Mountain Home Inn), Old Railroad Grade way 12181044, Fern Creek Trail ways 88159989 + 118385621, Plank Walk Trail ways to the end of way 118385595 at East Peak (node 312912379); onX (formerly Outdoor Project) lists East Peak via Hogback + Fern Creek as 4.1 mi round trip, 1,610 ft"
+}

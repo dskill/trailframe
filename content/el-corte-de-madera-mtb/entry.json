@@ -1,0 +1,115 @@
+{
+  "id": "bay-area/el-corte-de-madera-mtb",
+  "kind": "route",
+  "collection": "bay-area",
+  "area": "Peninsula",
+  "activity": "mtb",
+  "title": "El Corte de Madera Creek",
+  "subtitle": "El Corte de Madera loop · Skyline Boulevard, Woodside",
+  "loop": true,
+  "out_and_back": false,
+  "difficulty": "hard",
+  "tags": [
+    "flowy",
+    "redwoods",
+    "technical",
+    "classic"
+  ],
+  "route": {
+    "via": [
+      [
+        -122.3040432,
+        37.4056602
+      ],
+      [
+        -122.3070417,
+        37.4066393
+      ],
+      [
+        -122.311425,
+        37.408915
+      ],
+      [
+        -122.3169829,
+        37.4071575
+      ],
+      [
+        -122.317832,
+        37.407813
+      ],
+      [
+        -122.3236823,
+        37.4104971
+      ],
+      [
+        -122.3277212,
+        37.4089745
+      ],
+      [
+        -122.3291274,
+        37.4078241
+      ],
+      [
+        -122.3321979,
+        37.4095166
+      ],
+      [
+        -122.3321119,
+        37.4055116
+      ],
+      [
+        -122.3323695,
+        37.4008575
+      ],
+      [
+        -122.3191742,
+        37.4005143
+      ],
+      [
+        -122.3155944,
+        37.3994745
+      ],
+      [
+        -122.311251,
+        37.396668
+      ],
+      [
+        -122.3078245,
+        37.3983449
+      ],
+      [
+        -122.305562,
+        37.400126
+      ],
+      [
+        -122.3008264,
+        37.4013557
+      ],
+      [
+        -122.3007946,
+        37.4017236
+      ],
+      [
+        -122.3041478,
+        37.4034963
+      ],
+      [
+        -122.3040432,
+        37.4056602
+      ]
+    ],
+    "profile": "mtb"
+  },
+  "links": [
+    {
+      "label": "El Corte de Madera Creek Preserve (Midpen)",
+      "url": "https://www.openspace.org/preserves/el-corte-de-madera-creek"
+    },
+    {
+      "label": "El Corte Madera Open Space Loop on MTB Project",
+      "url": "https://www.mtbproject.com/trail/491142"
+    }
+  ],
+  "note": "",
+  "source": "BRouter mtb via OSM ways of Sierra Morena, Fir, Tafoni, El Corte de Madera Creek, North Leaf, Methuselah, Manzanita, Timberview, Crosscut, Crossover and Gordon Mill trails from the Sierra Morena lot on Skyline Blvd; MTB Project 'El Corte Madera Open Space Loop' lists 11.5 mi"
+}

@@ -1,0 +1,183 @@
+{
+  "id": "bay-area/mt-diablo-mtb",
+  "kind": "route",
+  "collection": "bay-area",
+  "area": "East Bay",
+  "activity": "mtb",
+  "title": "Mount Diablo",
+  "subtitle": "Mitchell Canyon summit loop · Mount Diablo State Park",
+  "loop": true,
+  "out_and_back": false,
+  "difficulty": "expert",
+  "tags": [
+    "summit",
+    "fire-road",
+    "views",
+    "classic"
+  ],
+  "route": {
+    "via": [
+      [
+        -121.941944,
+        37.921806
+      ],
+      [
+        -121.946865,
+        37.916386
+      ],
+      [
+        -121.9391728,
+        37.8939998
+      ],
+      [
+        -121.938169,
+        37.886044
+      ],
+      [
+        -121.9361904,
+        37.8808575
+      ],
+      [
+        -121.928927,
+        37.875176
+      ],
+      [
+        -121.9243577,
+        37.8759742
+      ],
+      [
+        -121.9187125,
+        37.877729
+      ],
+      [
+        -121.9171596,
+        37.8790417
+      ],
+      [
+        -121.9155777,
+        37.8792555
+      ],
+      [
+        -121.9143255,
+        37.8794838
+      ],
+      [
+        -121.9141253,
+        37.8796855
+      ],
+      [
+        -121.9160502,
+        37.8796481
+      ],
+      [
+        -121.918018,
+        37.8798096
+      ],
+      [
+        -121.9192282,
+        37.8787744
+      ],
+      [
+        -121.9203277,
+        37.879355
+      ],
+      [
+        -121.92086,
+        37.880917
+      ],
+      [
+        -121.918962,
+        37.881306
+      ],
+      [
+        -121.9176582,
+        37.8809113
+      ],
+      [
+        -121.9154345,
+        37.8812352
+      ],
+      [
+        -121.91639,
+        37.881407
+      ],
+      [
+        -121.9176582,
+        37.8809113
+      ],
+      [
+        -121.918962,
+        37.881306
+      ],
+      [
+        -121.92086,
+        37.880917
+      ],
+      [
+        -121.9203277,
+        37.879355
+      ],
+      [
+        -121.9192282,
+        37.8787744
+      ],
+      [
+        -121.918018,
+        37.8798096
+      ],
+      [
+        -121.9160502,
+        37.8796481
+      ],
+      [
+        -121.9141253,
+        37.8796855
+      ],
+      [
+        -121.912636,
+        37.8802072
+      ],
+      [
+        -121.9096899,
+        37.8833539
+      ],
+      [
+        -121.915249,
+        37.89096
+      ],
+      [
+        -121.926827,
+        37.9060042
+      ],
+      [
+        -121.92292,
+        37.908893
+      ],
+      [
+        -121.924211,
+        37.917957
+      ],
+      [
+        -121.9364969,
+        37.921541
+      ],
+      [
+        -121.941944,
+        37.921806
+      ]
+    ],
+    "profile": "mtb"
+  },
+  "links": [
+    {
+      "label": "Mount Diablo State Park",
+      "url": "https://www.parks.ca.gov/?page_id=517"
+    },
+    {
+      "label": "Mount Diablo (Mitchell Canyon) on Bay Area Mountain Bike Rides",
+      "url": "https://bayarearides.com/rides/mtdiablo1/"
+    }
+  ],
+  "note": "",
+  "source": "BRouter mtb from the Mitchell Canyon staging area via OSM ways of Mitchell Canyon Road, Meridian Ridge Road, Deer Flat Road, Summit Road to the summit, North Peak Trail, Prospector's Gap Road, Meridian Ridge Road and Donner Canyon Road; bayarearides.com 'Mount Diablo' (Mitchell Canyon to the peak) lists 15 mi"
+}

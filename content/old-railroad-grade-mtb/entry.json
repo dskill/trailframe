@@ -1,0 +1,79 @@
+{
+  "id": "bay-area/old-railroad-grade-mtb",
+  "kind": "route",
+  "collection": "bay-area",
+  "area": "Marin",
+  "activity": "mtb",
+  "title": "Old Railroad Grade",
+  "subtitle": "Blithedale Park to East Peak · Mt Tamalpais",
+  "loop": false,
+  "out_and_back": true,
+  "difficulty": "moderate",
+  "tags": [
+    "fire-road",
+    "summit",
+    "views",
+    "classic"
+  ],
+  "route": {
+    "via": [
+      [
+        -122.5554362,
+        37.9210464
+      ],
+      [
+        -122.5604375,
+        37.9262776
+      ],
+      [
+        -122.5625363,
+        37.9200598
+      ],
+      [
+        -122.5627992,
+        37.9183036
+      ],
+      [
+        -122.5631073,
+        37.9183633
+      ],
+      [
+        -122.5715324,
+        37.9197701
+      ],
+      [
+        -122.5777988,
+        37.9200018
+      ],
+      [
+        -122.594161,
+        37.9167238
+      ],
+      [
+        -122.5904758,
+        37.9240224
+      ],
+      [
+        -122.5840068,
+        37.9288464
+      ],
+      [
+        -122.581242,
+        37.927405
+      ]
+    ],
+    "profile": "mtb"
+  },
+  "links": [
+    {
+      "label": "Mount Tamalpais State Park",
+      "url": "https://www.parks.ca.gov/?page_id=471"
+    },
+    {
+      "label": "Old Railroad Grade on MTB Project",
+      "url": "https://www.mtbproject.com/trail/7007743/old-railroad-grade"
+    }
+  ],
+  "note": "",
+  "source": "BRouter mtb via OSM ways of Old Railroad Grade Fire Road (with the paved Fern Canyon Road link) from the end of West Blithedale Ave past West Point Inn to the East Peak lot, ridden out and back; MTB Project 'Old Railroad Grade' lists 7.1 mi one way"
+}

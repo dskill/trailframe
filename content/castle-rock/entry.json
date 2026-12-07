@@ -1,0 +1,94 @@
+{
+  "id": "bay-area/castle-rock",
+  "kind": "route",
+  "collection": "bay-area",
+  "area": "South Bay",
+  "activity": "hike",
+  "title": "Castle Rock",
+  "subtitle": "Castle Rock, Saratoga Gap and Ridge Trail loop · Castle Rock State Park",
+  "loop": true,
+  "out_and_back": false,
+  "difficulty": "moderate",
+  "tags": [
+    "waterfall",
+    "views",
+    "ridge"
+  ],
+  "route": {
+    "via": [
+      [
+        -122.0986009,
+        37.2320991
+      ],
+      [
+        -122.0967827,
+        37.2312295
+      ],
+      [
+        -122.0948375,
+        37.2297252
+      ],
+      [
+        -122.0941203,
+        37.2284023
+      ],
+      [
+        -122.0984673,
+        37.2279147
+      ],
+      [
+        -122.1003754,
+        37.2290683
+      ],
+      [
+        -122.1079274,
+        37.2264849
+      ],
+      [
+        -122.118513,
+        37.2307261
+      ],
+      [
+        -122.1210271,
+        37.2344142
+      ],
+      [
+        -122.1188882,
+        37.2317684
+      ],
+      [
+        -122.1096426,
+        37.2305167
+      ],
+      [
+        -122.1062477,
+        37.2277245
+      ],
+      [
+        -122.0963043,
+        37.2302417
+      ],
+      [
+        -122.0967827,
+        37.2312295
+      ],
+      [
+        -122.0986009,
+        37.2320991
+      ]
+    ],
+    "profile": "hiking-mountain"
+  },
+  "links": [
+    {
+      "label": "Castle Rock State Park",
+      "url": "https://www.parks.ca.gov/?page_id=538"
+    },
+    {
+      "label": "Castle Rock State Park on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Castle_Rock_State_Park"
+    }
+  ],
+  "note": "",
+  "source": "BRouter via OSM Kirkwood entrance parking way 723300188, Castle Rock Trail ways 38852599 + 400701881 (relation 14068166), Saratoga Gap Trail ways 349934989, 349934985, 513183338 (relation 14068088; past Castle Rock Falls node 773115181) and Ridge Trail ways 39947760 + 42009755; the CA State Parks brochure lists the Saratoga Gap and Ridge Trail Loop at 5.6 mi (this version adds the Castle Rock spur and starts at the newer Kirkwood lot)"
+}

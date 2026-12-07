@@ -1,0 +1,70 @@
+{
+  "id": "bay-area/windy-hill",
+  "kind": "route",
+  "collection": "bay-area",
+  "area": "Peninsula",
+  "activity": "hike",
+  "title": "Windy Hill",
+  "subtitle": "Spring Ridge and Hamms Gulch loop · Windy Hill Open Space Preserve",
+  "loop": true,
+  "out_and_back": false,
+  "difficulty": "moderate",
+  "tags": [
+    "summit",
+    "views",
+    "ridge"
+  ],
+  "route": {
+    "via": [
+      [
+        -122.2234279,
+        37.3752671
+      ],
+      [
+        -122.226005,
+        37.3675882
+      ],
+      [
+        -122.2462823,
+        37.3659427
+      ],
+      [
+        -122.2463977,
+        37.3622922
+      ],
+      [
+        -122.2455142,
+        37.3586013
+      ],
+      [
+        -122.2334589,
+        37.3604395
+      ],
+      [
+        -122.2219505,
+        37.3635693
+      ],
+      [
+        -122.2190467,
+        37.366909
+      ],
+      [
+        -122.2234279,
+        37.3752671
+      ]
+    ],
+    "profile": "hiking-mountain"
+  },
+  "links": [
+    {
+      "label": "Windy Hill (Midpen)",
+      "url": "https://www.openspace.org/windy-hill"
+    },
+    {
+      "label": "Windy Hill on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Windy_Hill_Open_Space_Preserve"
+    }
+  ],
+  "note": "",
+  "source": "BRouter via OSM Spring Ridge Trail way 573377333 (from the Lower Windy Hill lot on Portola Road), Anniversary Trail ways 141456927 + 334072336, Lost Trail way 69844556, Hamms Gulch Trail ways 38904128 + 38904140 and Spring Ridge Trail way 69844557; Midpeninsula Regional Open Space District lists the Windy Hill Loop (Spring Ridge, Lost, Hamm's Gulch) at 7.2 mi"
+}

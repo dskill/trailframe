@@ -1,0 +1,54 @@
+{
+  "id": "bay-area/tennessee-valley",
+  "kind": "route",
+  "collection": "bay-area",
+  "area": "Marin",
+  "activity": "hike",
+  "title": "Tennessee Valley",
+  "subtitle": "Tennessee Valley Trailhead to Tennessee Beach · Golden Gate National Recreation Area",
+  "loop": false,
+  "out_and_back": true,
+  "difficulty": "easy",
+  "tags": [
+    "beach",
+    "coast",
+    "wildlife"
+  ],
+  "route": {
+    "via": [
+      [
+        -122.5363789,
+        37.8603282
+      ],
+      [
+        -122.539384,
+        37.855997
+      ],
+      [
+        -122.540135,
+        37.849528
+      ],
+      [
+        -122.549825,
+        37.84515
+      ],
+      [
+        -122.551938,
+        37.842095
+      ]
+    ],
+    "profile": "hiking-mountain"
+  },
+  "links": [
+    {
+      "label": "Tennessee Valley Trail – NPS",
+      "url": "https://www.nps.gov/goga/planyourvisit/tennessee-valley-trail.htm"
+    },
+    {
+      "label": "Tennessee Valley on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tennessee_Valley"
+    }
+  ],
+  "note": "",
+  "source": "BRouter via OSM node 12881300811 (Tennessee Valley Trail Trailhead) + Tennessee Valley Trail ways 149343437, 244647060, 169760651 to the end of way 1436722600 at Tennessee Beach; NPS lists the trail as 1.75 mi one way"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "bay-area/sweeney-ridge",
+  "kind": "route",
+  "collection": "bay-area",
+  "area": "Peninsula",
+  "activity": "hike",
+  "title": "Sweeney Ridge",
+  "subtitle": "Sneath Lane Trailhead · Golden Gate National Recreation Area",
+  "loop": false,
+  "out_and_back": true,
+  "difficulty": "moderate",
+  "tags": [
+    "ridge",
+    "views",
+    "history"
+  ],
+  "route": {
+    "via": [
+      [
+        -122.4539371,
+        37.6192503
+      ],
+      [
+        -122.4507805,
+        37.6097111
+      ],
+      [
+        -122.4578847,
+        37.6046037
+      ]
+    ],
+    "profile": "hiking-mountain"
+  },
+  "links": [
+    {
+      "label": "Sneath Lane Trail (NPS)",
+      "url": "https://www.nps.gov/goga/planyourvisit/sneath-lane-trail.htm"
+    },
+    {
+      "label": "Sweeney Ridge on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Sweeney_Ridge"
+    }
+  ],
+  "note": "",
+  "source": "BRouter via OSM Sneath Lane Trailhead node 4455511155, Sneath Lane Trail way 24314683 and Portola Discovery Site node 529912463 (OSM relation 3541201 also bundles Mori Ridge and the ridge north/south, so not used); NPS lists the Sneath Lane Trail to the ridge crest at 1.8 mi, about 600 ft"
+}

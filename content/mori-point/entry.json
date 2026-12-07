@@ -1,0 +1,62 @@
+{
+  "id": "bay-area/mori-point",
+  "kind": "route",
+  "collection": "bay-area",
+  "area": "Peninsula",
+  "activity": "hike",
+  "title": "Mori Point",
+  "subtitle": "Bootlegger's Steps loop · Golden Gate National Recreation Area",
+  "loop": true,
+  "out_and_back": false,
+  "difficulty": "easy",
+  "tags": [
+    "coast",
+    "views",
+    "wildflowers"
+  ],
+  "route": {
+    "via": [
+      [
+        -122.486407,
+        37.6192122
+      ],
+      [
+        -122.490535,
+        37.6198067
+      ],
+      [
+        -122.4951896,
+        37.6207009
+      ],
+      [
+        -122.4964412,
+        37.6201096
+      ],
+      [
+        -122.494481,
+        37.618287
+      ],
+      [
+        -122.489881,
+        37.617598
+      ],
+      [
+        -122.486407,
+        37.6192122
+      ]
+    ],
+    "profile": "hiking-mountain"
+  },
+  "links": [
+    {
+      "label": "Mori Point (NPS)",
+      "url": "https://www.nps.gov/goga/planyourvisit/moripoint.htm"
+    },
+    {
+      "label": "Mori Point on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mori_Point"
+    }
+  ],
+  "note": "",
+  "source": "BRouter via OSM Old Mori Road ways 111300822 + 1280245370, Bootlegger's Steps way 111426904, Coastal Trail way 111426909 and Timigtac Trail way 111426897, from the Old Mori Road trailhead at Bradford Way; Golden Gate National Parks Conservancy lists the Mori Point Peak Loop at 1.41 mi"
+}

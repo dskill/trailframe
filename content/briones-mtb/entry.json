@@ -1,0 +1,70 @@
+{
+  "id": "bay-area/briones-mtb",
+  "kind": "route",
+  "collection": "bay-area",
+  "area": "East Bay",
+  "activity": "mtb",
+  "title": "Briones Crest",
+  "subtitle": "Briones Crest loop · Briones Regional Park",
+  "loop": true,
+  "out_and_back": false,
+  "difficulty": "moderate",
+  "tags": [
+    "fire-road",
+    "ridge",
+    "views"
+  ],
+  "route": {
+    "via": [
+      [
+        -122.158901,
+        37.9273314
+      ],
+      [
+        -122.144226,
+        37.92288
+      ],
+      [
+        -122.135218,
+        37.924385
+      ],
+      [
+        -122.127093,
+        37.931722
+      ],
+      [
+        -122.133054,
+        37.939012
+      ],
+      [
+        -122.148377,
+        37.9485675
+      ],
+      [
+        -122.1627862,
+        37.9356628
+      ],
+      [
+        -122.1605942,
+        37.9298006
+      ],
+      [
+        -122.158901,
+        37.9273314
+      ]
+    ],
+    "profile": "mtb"
+  },
+  "links": [
+    {
+      "label": "Briones Regional Park (EBRPD)",
+      "url": "https://www.ebparks.org/parks/briones"
+    },
+    {
+      "label": "Briones on Bay Area Mountain Bike Rides",
+      "url": "https://bayarearides.com/rides/briones/"
+    }
+  ],
+  "note": "",
+  "source": "BRouter mtb from the Bear Creek staging area via OSM ways of Seaborg Trail and Briones Crest Trail (counterclockwise); bayarearides.com 'Briones' lists 8 mi"
+}
