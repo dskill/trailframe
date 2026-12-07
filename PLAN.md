@@ -310,6 +310,14 @@ at wake) in ~10 h: about 0.7%/h, roughly 6 days per charge. Awake time is only ~
 so most of the drain happens in deep sleep: an estimated 10–15 mA (should be < 1 mA).
 Suspects: an LED, the SD card, the HAT on always-on 3V3, the regulator or audio amp;
 the RLCD itself is unlikely (ST7305 idles at tens of µA).
+Planned (Drew agreed, not yet started): an automated sleep-current session. Meter in
+series with the battery on the mA jack (check its fuse rating first), a camera on the
+display (Mac has ffmpeg + FaceTime/iPhone cameras: `ffmpeg -f avfoundation -i "0"`).
+Test firmware steps through configs on timer wakes every 2–3 min, Wi-Fi off the whole
+run (fuse), logging which config is active; Claude photographs the meter during each
+sleep. Configs: RLCD LPM vs sleep-in; HAT signal pins floating vs held; SD lines/idle;
+audio codec/amp off (find pins); RTC-domain power options. Physical-only checks (HAT
+unplugged, SD out, LEDs) if those don't explain it.
 Next: measure sleep current with a multimeter in series with the battery, then with the
 HAT unplugged, the SD card out, and `POST /settings?panel_sleep=off` (v0.6.1: RLCD off in
 sleep; `keep` restores the always-on back panel).
@@ -352,7 +360,9 @@ the battery leads gives the real sleep current).
 - [ ] **Mat covers some pixels** (mounted 2026-12-06): measure the mat window (or how many
   mm it hides on each side) and add a safe-area inset to the renderer so the cartouche,
   scale bar and credits stay visible; re-render.
-- [ ] **Bumpers + hanging**: the RLCD stands ~1/4" proud of the frame's back. Frame: 3/4"
+- [x] **French cleat + spacers** (2026-12-07): `enclosure/cleat.py` → `cleat_frame.stl`,
+  `cleat_wall.stl`, `spacer.stl` (×2). 12 mm off the wall; #4×1" screws into the moulding.
+- [ ] Print and hang: the RLCD stands ~1/4" proud of the frame's back. Frame: 3/4"
   deep, 1/2" wide moulding all round (measured 2026-12-07). Bumpers of
   that depth at the bottom corners (printed or stacked felt) plus a hanger that clears it.
 - [ ] Test-fit: panel in pocket, HAT through the window (then tighten it), frame clips
