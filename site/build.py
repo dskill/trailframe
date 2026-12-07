@@ -116,14 +116,16 @@ def footer() -> str:
 def entry_page(entry: dict, d: dict) -> str:
     collection = SITE["collections"].get(d["collection"], d["collection"] or "")
     ski = d["activity"] == "ski"
-    stats = [("Distance", mi(d["distance_m"]))]
-    stats.append(("Vertical", ft(d["vertical_m"])) if ski else ("Elevation gain", ft(d["gain_m"])))
+    oab = d.get("out_and_back")
+    trip_m, trip_gain = d.get("trip_m", d["distance_m"]), d.get("trip_gain_m", d["gain_m"])
+    stats = [("Round trip" if oab else ("Loop" if d.get("loop") else "Distance"), mi(trip_m))]
+    stats.append(("Vertical", ft(d["vertical_m"])) if ski else ("Elevation gain", ft(trip_gain)))
     stats.append(("High point", ft(d["high_m"])))
     if d.get("days"):
         stats.append(("Days", str(d["days"])))
     stats_html = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in stats)
     lat, lon = d["start"][1], d["start"][0]
-    start_label = d["start_name"] or "the start"
+    start_label = d["start_name"] if d.get("end_name") else "the trailhead"
     links = [(f"Directions to {start_label}", f"https://www.google.com/maps/dir/?api=1&destination={lat},{lon}")]
     links += [(link["label"], link["url"]) for link in d.get("links") or []]
     links.append(("Route on OpenStreetMap", d["osm_url"]))
@@ -134,17 +136,31 @@ def entry_page(entry: dict, d: dict) -> str:
         note = note_md.read_text().strip()
     note_html = "".join(f"<p>{e(p.strip())}</p>" for p in note.split("\n\n") if p.strip())
     note_block = f'<section class="note">{note_html}</section>' if note_html else ""
-    desc = f"{d['title']}: {d['places']}. {mi(d['distance_m'])}, {stats[1][1]} {'vertical' if ski else 'gain'}."
+    desc = f"{d['title']}: {d['places']}. {mi(trip_m)}, {stats[1][1]} {'vertical' if ski else 'gain'}."
+    chips = [SITE["activities"].get(d["activity"], d["activity"])]
+    if d.get("difficulty"):
+        chips.append(SITE["difficulty"].get(d["difficulty"], d["difficulty"]))
+    chips += [SITE["tags"].get(tg, tg) for tg in d.get("tags") or []]
+    chips_html = "".join(f"<li>{e(c)}</li>" for c in chips)
+    poster_html = (
+        f'''<figure class="poster">
+    <img src="poster.png" width="784" height="1120" alt="The {e(d['title'])} map as it appears on the frame: stacked ridgelines with the route in red">
+    <figcaption>As it hangs on the frame.</figcaption>
+  </figure>'''
+        if d.get("_poster")
+        else ""
+    )
     leaflet = f'<link rel="stylesheet" href="{LEAFLET}/leaflet.css">'
     geo = json.dumps({"route": d["route"], "start": d["start"], "end": d["end"]})
     return (
-        head(f"{d['title']} · {SITE['name']}", desc, "../", d["page_url"] + "poster.png", leaflet)
+        head(f"{d['title']} · {SITE['name']}", desc, "../", d["page_url"] + "poster.png" if d.get("_poster") else None, leaflet)
         + f"""<body>
-<header class="bar"><a href="../" class="brand">{e(SITE['name'].upper())}</a><span>{e(collection)} · {e(ACTIVITY.get(d['activity'], d['activity']))}</span></header>
+<header class="bar"><a href="../" class="brand">{e(SITE['name'].upper())}</a><span>{e(collection)}{(" · " + e(d["area"])) if d.get("area") else ""}</span></header>
 <main>
   <section class="hero">
     <h1>{e(d['title'])}</h1>
     <p class="places">{e(d['places'])}</p>
+    <ul class="chips">{chips_html}</ul>
     <dl class="stats">{stats_html}</dl>
   </section>
   <figure class="profile">{profile_svg(d)}</figure>
@@ -154,10 +170,7 @@ def entry_page(entry: dict, d: dict) -> str:
     <p class="hint">Yellow dot: start. White dot: finish.</p>
   </section>
   <section class="links"><h2>Go there</h2><ul>{links_html}</ul></section>
-  <figure class="poster">
-    <img src="poster.png" width="784" height="1120" alt="The {e(d['title'])} map as it appears on the frame: stacked ridgelines with the route in red">
-    <figcaption>As it hangs on the frame.</figcaption>
-  </figure>
+  {poster_html}
 </main>
 {footer()}
 <script src="{LEAFLET}/leaflet.js"></script>
@@ -180,21 +193,101 @@ map.fitBounds(L.latLngBounds(ll), {{ padding: [24, 24] }});
     )
 
 
+def route_sketch(d: dict) -> str:
+    """Small SVG of the route line, for cards that have no frame picture yet."""
+    pts = d["route"]
+    lat0 = math.radians(sum(p[1] for p in pts) / len(pts))
+    xs = [p[0] * math.cos(lat0) for p in pts]
+    ys = [-p[1] for p in pts]
+    W_, H_, pad = 200, 286, 26
+    span = max(max(xs) - min(xs), (max(ys) - min(ys)) * W_ / H_, 1e-9)
+    k = (W_ - 2 * pad) / span
+    ox = W_ / 2 - k * (max(xs) + min(xs)) / 2
+    oy = H_ / 2 - k * (max(ys) + min(ys)) / 2
+    line = " ".join(f"{ox + k * x:.1f},{oy + k * y:.1f}" for x, y in zip(xs, ys))
+    sx, sy = ox + k * xs[0], oy + k * ys[0]
+    return (
+        f'<svg viewBox="0 0 {W_} {H_}" class="sketch" aria-hidden="true"><polyline points="{line}"/>'
+        f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="5"/></svg>'
+    )
+
+
 def index_page(items: list[tuple[dict, dict]]) -> str:
-    groups: dict[str, list] = {}
-    for entry, d in items:
-        groups.setdefault(d["collection"] or "", []).append(d)
-    order = list(SITE["collections"]) + sorted(k for k in groups if k not in SITE["collections"])
-    sections = []
-    for key in order:
-        if key not in groups:
-            continue
-        cards = "".join(
-            f'<li><a href="{e(d["slug"])}/"><img src="{e(d["slug"])}/poster.png" width="784" height="1120" loading="lazy" alt="">'
-            f'<span class="t">{e(d["title"])}</span><span class="s">{e(mi(d["distance_m"]))} · {e(d["places"])}</span></a></li>'
-            for d in sorted(groups[key], key=lambda d: d["title"])
+    def facet(key, label, values, names):
+        if len(values) < 2:
+            return ""
+        chips = "".join(
+            f'<button type="button" aria-pressed="false" data-facet="{key}" data-value="{e(v)}">{e(names.get(v, v))}</button>' for v in values
         )
-        sections.append(f'<section class="group"><h2>{e(SITE["collections"].get(key, key))}</h2><ul class="cards">{cards}</ul></section>')
+        return f'<div class="facet"><span class="flabel">{e(label)}</span><div class="fchips">{chips}</div></div>'
+
+    present = lambda f: sorted({v for _, d in items for v in ([d.get(f)] if f != "tags" else d.get("tags") or []) if v})  # noqa: E731
+    region_order = [k for k in SITE["collections"] if k in present("collection")]
+    area_order = [a for r in region_order for a in SITE["areas"].get(r, []) if a in present("area")]
+    act_order = [k for k in SITE["activities"] if k in present("activity")]
+    diff_order = [k for k in SITE["difficulty"] if k in present("difficulty")]
+    tag_order = [k for k in SITE["tags"] if k in present("tags")]
+    filters = (
+        facet("activity", "Activity", act_order, SITE["activities"])
+        + facet("collection", "Region", region_order, SITE["collections"])
+        + facet("area", "Area", area_order, {})
+        + facet("difficulty", "Difficulty", diff_order, SITE["difficulty"])
+        + facet("tags", "Tags", tag_order, SITE["tags"])
+    )
+
+    groups: dict[str, list] = {}
+    for _, d in items:
+        groups.setdefault(d["collection"] or "", []).append(d)
+    sections = []
+    for key in region_order + sorted(k for k in groups if k not in SITE["collections"]):
+        cards = []
+        for d in sorted(groups[key], key=lambda d: (d.get("area") or "", d["title"])):
+            pic = (
+                f'<img src="{e(d["slug"])}/poster.png" width="784" height="1120" loading="lazy" alt="">' if d.get("_poster") else route_sketch(d)
+            )
+            meta = " · ".join(x for x in (mi(d.get("trip_m", d["distance_m"])), d.get("area") or "", SITE["activities"].get(d["activity"], "")) if x)
+            attrs = " ".join(
+                f'data-{k}="{e(v)}"'
+                for k, v in (("activity", d["activity"]), ("collection", d["collection"]), ("area", d.get("area") or ""),
+                             ("difficulty", d.get("difficulty") or ""), ("tags", " ".join(d.get("tags") or [])))
+            )
+            cards.append(
+                f'<li class="card" {attrs}><a href="{e(d["slug"])}/">{pic}'
+                f'<span class="t">{e(d["title"])}</span><span class="s">{e(meta)}</span></a></li>'
+            )
+        sections.append(
+            f'<section class="group" data-group="{e(key)}"><h2>{e(SITE["collections"].get(key, key))}</h2><ul class="cards">{"".join(cards)}</ul></section>'
+        )
+    script = """<script>
+const sel = {};
+const cards = [...document.querySelectorAll('.card')];
+const count = document.getElementById('count');
+function apply() {
+  let shown = 0;
+  for (const c of cards) {
+    const ok = Object.entries(sel).every(([k, vals]) => !vals.size ||
+      (k === 'tags' ? c.dataset.tags.split(' ').some(t => vals.has(t)) : vals.has(c.dataset[k])));
+    c.hidden = !ok; if (ok) shown++;
+  }
+  for (const g of document.querySelectorAll('.group')) g.hidden = !g.querySelector('.card:not([hidden])');
+  count.textContent = shown === cards.length ? `${cards.length} entries` : `${shown} of ${cards.length} entries`;
+  document.getElementById('clear').hidden = !Object.values(sel).some(v => v.size);
+}
+document.querySelectorAll('.facet button').forEach(b => b.addEventListener('click', () => {
+  const k = b.dataset.facet, v = b.dataset.value;
+  (sel[k] ??= new Set());
+  const on = b.getAttribute('aria-pressed') !== 'true';
+  b.setAttribute('aria-pressed', on);
+  on ? sel[k].add(v) : sel[k].delete(v);
+  apply();
+}));
+document.getElementById('clear').addEventListener('click', () => {
+  for (const k in sel) sel[k].clear();
+  document.querySelectorAll('.facet button').forEach(b => b.setAttribute('aria-pressed', 'false'));
+  apply();
+});
+apply();
+</script>"""
     return (
         head(SITE["name"], "Trails, rides and places from a picture frame of maps.", "")
         + f"""<body>
@@ -204,31 +297,49 @@ def index_page(items: list[tuple[dict, dict]]) -> str:
     <h1>{e(SITE['name'])}</h1>
     <p class="places">Trails, rides and places from a picture frame of maps. Each map on the frame has a QR code that leads to its page here.</p>
   </section>
+  <section class="filters" aria-label="Filter entries">
+    {filters}
+    <div class="fstatus"><span id="count" aria-live="polite"></span><button type="button" id="clear" hidden>Clear filters</button></div>
+  </section>
   {''.join(sections)}
 </main>
 {footer()}
+{script}
 </body>
 </html>
 """
     )
 
 
+FIELDS = ("id", "kind", "collection", "area", "title", "subtitle", "activity", "days", "note", "links", "loop", "out_and_back",
+          "difficulty", "tags")
+
+
 def main():
     items = []
     for p in sorted(CONTENT.glob("*/entry.json")):
         entry = json.loads(p.read_text())
-        out = ROOT / "renderer" / "out" / STYLE / entry["id"]
-        if not (out / "site.json").exists():
-            print(f"skip {entry['id']}: not exported (run tools/styles.py --export {STYLE})")
+        styled = ROOT / "renderer" / "out" / STYLE / entry["id"]
+        data = ROOT / "renderer" / "out" / "data" / entry["id"]
+        src = next((x / "site.json" for x in (data, styled) if (x / "site.json").exists()), None)
+        if not src:
+            print(f"skip {entry['id']}: no data (cd renderer && uv run python tools/styles.py --data ../content/{p.parent.name}/entry.json)")
             continue
-        d = json.loads((out / "site.json").read_text())
-        slug = d["slug"]
-        dest = DOCS / slug
+        d = json.loads(src.read_text())
+        d.update({k: entry.get(k) for k in FIELDS})  # content is authoritative for facts
+        d["slug"] = p.parent.name
+        dest = DOCS / d["slug"]
         dest.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(out / "poster.png", dest / "poster.png")
+        d["_poster"] = (styled / "poster.png").exists()
+        if d["_poster"]:
+            shutil.copyfile(styled / "poster.png", dest / "poster.png")
+        elif (dest / "poster.png").exists():
+            (dest / "poster.png").unlink()
         (dest / "index.html").write_text(entry_page(entry, d))
         items.append((entry, d))
-        print("page", slug)
+    for old in DOCS.iterdir():  # pages whose entry was removed or renamed
+        if old.is_dir() and old.name != "assets" and not (CONTENT / old.name / "entry.json").exists():
+            shutil.rmtree(old)
     (DOCS / "assets").mkdir(parents=True, exist_ok=True)
     shutil.copyfile(Path(__file__).parent / "site.css", DOCS / "assets" / "site.css")
     (DOCS / "index.html").write_text(index_page(items))

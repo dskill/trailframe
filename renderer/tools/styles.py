@@ -688,6 +688,43 @@ def smoothed(e: np.ndarray, frac: float = 1 / 160) -> np.ndarray:
     return np.convolve(np.pad(e, win, mode="edge"), np.ones(2 * win + 1) / (2 * win + 1), mode="valid")
 
 
+def site_data(t: "Trail", dists=None, e=None, es=None, gain=None, vertical=None) -> dict:
+    """Everything the website needs for an entry (no rendering, no map context)."""
+    spec = t.spec
+    if dists is None:
+        dists, e, _ = t.profile()
+        es = smoothed(e)
+        gain = climb(smoothed(e, 1 / 400))
+        vertical = float(e.max() - e.min())
+    n = min(240, len(es))
+    idx = np.linspace(0, len(es) - 1, n).round().astype(int)
+    route = sample_line(t.main, max(10.0, t.length / 500))
+    site = {
+        **{k: spec.get(k) for k in ("id", "kind", "collection", "area", "title", "subtitle", "activity", "days", "note", "links",
+                                   "loop", "out_and_back", "difficulty", "tags")},
+        "slug": spec["id"].split("/")[-1],
+        "places": t.places,
+        "start_name": t.start_name,
+        "end_name": t.end_name,
+        "distance_m": round(t.length),
+        "gain_m": round(gain),
+        "vertical_m": round(vertical),
+        # Out-and-back routes are drawn one way; the trip is twice the distance, and
+        # the climb is the climb out plus the climb back.
+        "trip_m": round(t.length * (2 if spec.get("out_and_back") else 1)),
+        "trip_gain_m": round(gain + (climb(smoothed(e[::-1], 1 / 400)) if spec.get("out_and_back") else 0)),
+        "high_m": round(float(es.max())),
+        "low_m": round(float(es.min())),
+        "profile": [[round(float(dists[i])), round(float(es[i]), 1)] for i in idx],
+        "route": [[round(lon, 5), round(lat, 5)] for lon, lat in route],
+        "start": [round(t.main[0][0], 5), round(t.main[0][1], 5)],
+        "end": [round(t.main[-1][0], 5), round(t.main[-1][1], 5)],
+        "osm_url": osm_url(t),
+        "page_url": page_url(t),
+    }
+    return site
+
+
 def export(t: Trail, img: Image.Image, style: str) -> Path:
     """For the frame: map.bin + meta.json + thumb.png. For the site: site.json + poster.png.
     All in out/<style>/<id>/."""
@@ -724,32 +761,20 @@ def export(t: Trail, img: Image.Image, style: str) -> Path:
     }
     (out / "meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False))
 
-    n = min(240, len(es))
-    idx = np.linspace(0, len(es) - 1, n).round().astype(int)
-    route = sample_line(t.main, max(10.0, t.length / 500))
-    site = {
-        **{k: spec.get(k) for k in ("id", "kind", "collection", "title", "subtitle", "activity", "days", "note", "links")},
-        "slug": spec["id"].split("/")[-1],
-        "places": t.places,
-        "start_name": t.start_name,
-        "end_name": t.end_name,
-        "distance_m": round(t.length),
-        "gain_m": round(gain),
-        "vertical_m": round(vertical),
-        "high_m": round(float(es.max())),
-        "low_m": round(float(es.min())),
-        "profile": [[round(float(dists[i])), round(float(es[i]), 1)] for i in idx],
-        "route": [[round(lon, 5), round(lat, 5)] for lon, lat in route],
-        "start": [round(t.main[0][0], 5), round(t.main[0][1], 5)],
-        "end": [round(t.main[-1][0], 5), round(t.main[-1][1], 5)],
-        "osm_url": osm_url(t),
-        "page_url": page_url(t),
-    }
+    site = site_data(t, dists, e, es, gain, vertical)
     (out / "site.json").write_text(json.dumps(site, ensure_ascii=False))
     return out
 
 
 def main():
+    if sys.argv[1] == "--data":  # styles.py --data entry.json...: site data only, no picture
+        for sp in sys.argv[2:]:
+            t = Trail(json.loads(Path(sp).read_text()))
+            out = ROOT / "out" / "data" / t.spec["id"]
+            out.mkdir(parents=True, exist_ok=True)
+            (out / "site.json").write_text(json.dumps(site_data(t), ensure_ascii=False))
+            print("data", t.spec["id"])
+        return
     if sys.argv[1] == "--export":  # styles.py --export <style> spec.json...
         style = sys.argv[2]
         for sp in sys.argv[3:]:
