@@ -334,6 +334,14 @@ Reading it: refreshes cost roughly 2 mA averaged; if the rate drops to ~0.1%/h t
 sleep drain is fixed. If it helps, bisect with `lp` (one night each, or a few hours
 apiece with rotate=daily so only sleep counts).
 
+**Early result (2026-12-07 13:00):** v0.7.0 savings made no visible difference
+(~7.5 mV/h at wake vs ~4.7 mV/h the night before; a fix would be < 1 mV/h).
+**A/B test 1 (v0.7.1, started 2026-12-07 ~13:10):** `panel_sleep=alt` turns the back
+panel fully off (ST7305 sleep-in) during odd 3-hour blocks of local time (15-18, 21-24,
+03-06, 09-12) and keeps it in low-power mode otherwise; `rotate=daily` so no refreshes
+muddy it. Each sleep line logs `panel=on|off`. Compare the mV slope per block; if the
+off blocks are clearly flatter, the RLCD is the drain. Next: unplug the HAT for a block.
+
 **If the drain looks too high, things to try:** wake every 3–6 h instead of hourly (the
 daily map only needs one wake); skip the RLCD redraw on timer wakes; check whether the
 RLCD in low-power mode or the SD card dominates sleep current (a USB power meter on
