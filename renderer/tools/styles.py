@@ -1,0 +1,454 @@
+"""Style exploration: one route rendered several ways, to pick a direction.
+
+    cd renderer && uv run python tools/styles.py specs/bay-area/dipsea.json
+
+Writes out/styles/<slug>/<style>.png (simulated panel colors, 784x1120) and a
+contact sheet. Uses the same cache as the main renderer (no new downloads for a
+route that has been rendered before). Every image uses only the six inks.
+"""
+
+import json
+import math
+import sys
+from pathlib import Path
+
+import contourpy
+import numpy as np
+from PIL import Image, ImageDraw
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from trailmap import dem, osm  # noqa: E402
+from trailmap.geo import Viewport, bbox_of, haversine_m, line_length_m  # noqa: E402
+from trailmap.palette import BLACK, BLUE, GREEN, INKS, RED, WHITE, YELLOW, palette_bytes  # noqa: E402
+from trailmap.render import H, W, Units, area_rings, bayer_mask, climb, sample_line  # noqa: E402
+from trailmap.text import font  # noqa: E402
+
+CACHE = ROOT / "cache"
+U = Units()
+
+
+# ---------------------------------------------------------------- shared data
+
+
+class Trail:
+    def __init__(self, spec: dict):
+        self.spec = spec
+        data = osm.parse(osm.overpass(osm.route_query(spec["route"]), CACHE))
+        self.segs, _ = osm.route_segments(data)
+        self.main = max(osm.stitch(self.segs), key=line_length_m)
+        self.length = line_length_m(self.main)
+        # Context (lakes, peaks) once, for the main renderer's viewport: already cached
+        vp0 = Viewport.fit(bbox_of(self.segs), W, H, pad=0.12, min_span_m=3000)
+        self.ctx = osm.parse(osm.overpass(osm.context_query(vp0.lonlat_bbox, osm.detail_for(vp0.ground_width_m)), CACHE))
+        sub = spec.get("subtitle", "").split(" · ")[0]
+        self.start_name, _, self.end_name = sub.partition(" to ")
+
+    def area(self, w: int, h: int, pad: float = 0.12, min_span_m: float = 3000):
+        """Viewport, elevation grids, sea mask and context for a w x h map area."""
+        vp = Viewport.fit(bbox_of(self.segs), w, h, pad=pad, min_span_m=min_span_m)
+        ctx = self.ctx
+        elev = dem.elevation_grid(vp, CACHE)
+        elev_s = dem.blur(elev, 2)
+        sea = dem.blur(dem.blur(elev, 2) <= 0.5, 2) > 0.5
+        lakes = Image.new("L", (w, h), 0)
+        ld = ImageDraw.Draw(lakes)
+        for outers, inners in area_rings(ctx, lambda t: t.get("natural") == "water"):
+            for ring in outers:
+                ld.polygon(vp.pts(ring), fill=255) if len(ring) > 2 else None
+            for ring in inners:
+                ld.polygon(vp.pts(ring), fill=0) if len(ring) > 2 else None
+        sea |= np.asarray(lakes) > 127
+        return vp, ctx, elev, elev_s, sea
+
+    def profile(self, step_m: float = 15):
+        """(distance m, elevation m, lon/lat) along the main line, from a fine DEM grid."""
+        pts = sample_line(self.main, step_m)
+        vp = Viewport.fit(bbox_of([self.main]), 1200, 1200, pad=0.02)
+        e = dem.blur(dem.elevation_grid(vp, CACHE), 1)
+        px = np.array(vp.pts(pts))
+        xi = np.clip(px[:, 0].astype(int), 0, 1199)
+        yi = np.clip(px[:, 1].astype(int), 0, 1199)
+        d = np.concatenate([[0], np.cumsum([haversine_m(a, b) for a, b in zip(pts, pts[1:])])])
+        return d, e[yi, xi], pts
+
+
+def peaks(ctx, vp, w, h):
+    out = []
+    for n in ctx.nodes:
+        if n.tags.get("natural") == "peak" and n.tags.get("name"):
+            x, y = vp.px(n.lon, n.lat)
+            if 20 < x < w - 20 and 20 < y < h - 20:
+                try:
+                    ele = float(str(n.tags.get("ele", "")).split()[0])
+                except (ValueError, IndexError):
+                    ele = None
+                out.append((n.tags["name"], x, y, ele))
+    return out
+
+
+# ---------------------------------------------------------------- ink helpers
+
+
+def canvas_img(canvas: np.ndarray) -> tuple[Image.Image, ImageDraw.ImageDraw]:
+    img = Image.fromarray(canvas.astype(np.uint8), mode="P")
+    img.putpalette(palette_bytes())
+    d = ImageDraw.Draw(img)
+    d.fontmode = "1"
+    return img, d
+
+
+def sim(i: int) -> np.ndarray:
+    return np.array(INKS[i].sim, dtype=np.float32)
+
+
+def diffuse(rgb: np.ndarray, inks: list[int]) -> np.ndarray:
+    """Floyd-Steinberg onto a subset of inks, matching in simulated panel color."""
+    pal = []
+    for i in inks:
+        pal += list(INKS[i].sim)
+    pal += list(INKS[inks[0]].sim) * (256 - len(inks))
+    p = Image.new("P", (1, 1))
+    p.putpalette(pal)
+    q = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8), "RGB").quantize(palette=p, dither=Image.Dither.FLOYDSTEINBERG)
+    idx = np.minimum(np.asarray(q), len(inks) - 1)
+    return np.array(inks, dtype=np.uint8)[idx]
+
+
+def mix(stops: list[tuple[float, int]], t: np.ndarray) -> np.ndarray:
+    """Piecewise blend between inks (in simulated color) by t in [0, 1]."""
+    xs = [s for s, _ in stops]
+    cols = np.stack([sim(i) for _, i in stops])
+    return np.stack([np.interp(t, xs, cols[:, c]) for c in range(3)], axis=-1)
+
+
+def text(d, xy, s, size, style="Demi Bold", fill=BLACK, track=0.0, anchor="la"):
+    f = font(size, style)
+    if not track:
+        d.text(xy, s, font=f, fill=fill, anchor=anchor)
+        return d.textlength(s, font=f)
+    total = sum(d.textlength(c, font=f) for c in s) + track * (len(s) - 1)
+    x, y = xy
+    asc, desc = f.getmetrics()
+    y = {"t": y + asc, "a": y + asc, "m": y + (asc - desc) / 2, "s": y, "b": y - desc, "d": y - desc}[anchor[1]]
+    if anchor[0] == "m":
+        x -= total / 2
+    elif anchor[0] == "r":
+        x -= total
+    for c in s:
+        d.text((x, y), c, font=f, fill=fill, anchor="ls")
+        x += d.textlength(c, font=f) + track
+    return total
+
+
+def route_line(d, pts, color, width, casing=None, casing_w=0):
+    if casing is not None:
+        d.line(pts, fill=casing, width=width + casing_w * 2, joint="curve")
+    d.line(pts, fill=color, width=width, joint="curve")
+
+
+def dot(d, x, y, r, fill, outline=BLACK, ow=2):
+    d.ellipse((x - r - ow, y - r - ow, x + r + ow, y + r + ow), fill=outline)
+    d.ellipse((x - r, y - r, x + r, y + r), fill=fill)
+
+
+def stats(t: Trail):
+    d, e, _ = t.profile()
+    return U.dist(t.length), U.elev(climb(e)), U.elev(float(e.max()))
+
+
+# ---------------------------------------------------------------- styles
+
+
+def ridgelines(t: Trail) -> Image.Image:
+    """Stacked elevation slices, Unknown-Pleasures style, white on black."""
+    vp, ctx, elev, elev_s, sea = t.area(W, H, pad=0.22)
+    img, d = canvas_img(np.full((H, W), BLACK))
+    rows = 78
+    top, bottom = 150, H - 190
+    gap = (bottom - top) / rows
+    lo, hi = np.percentile(elev_s, 1), elev_s.max()
+    k = gap * 9 / max(hi - lo, 1)
+    xs = np.arange(0, W, 2)
+    route = vp.pts(t.main)
+
+    def lift(x, y):
+        yi, xi = int(np.clip(y, 0, H - 1)), int(np.clip(x, 0, W - 1))
+        return y - k * max(elev_s[yi, xi] - lo, 0)
+
+    prev_y = -1e9
+    for r in range(rows + 1):
+        y0 = top + r * gap
+        yi = int(np.clip(y0, 0, H - 1))
+        # route pieces that lie between the previous row and this one go behind this row
+        seg = [(x, lift(x, y)) for x, y in route if prev_y <= y < y0]
+        for a, b in zip(route, route[1:]):
+            if prev_y <= (a[1] + b[1]) / 2 < y0:
+                d.line([(a[0], lift(*a)), (b[0], lift(*b))], fill=RED, width=5)
+        ys = [y0 - k * max(elev_s[yi, int(x)] - lo, 0) for x in xs]
+        poly = list(zip(xs, ys)) + [(W, H), (0, H)]
+        d.polygon(poly, fill=BLACK)
+        on_sea = sea[yi, xs]
+        for i in range(len(xs) - 1):
+            d.line([(xs[i], ys[i]), (xs[i + 1], ys[i + 1])], fill=BLUE if on_sea[i] else WHITE, width=2 if not on_sea[i] else 1)
+        prev_y = y0
+        del seg
+    for (x, y), c in ((route[0], YELLOW), (route[-1], WHITE)):
+        dot(d, x, lift(x, y), 6, c, outline=BLACK, ow=2)
+
+    dist, gain, _ = stats(t)
+    d.rectangle((0, H - 170, W, H), fill=BLACK)
+    text(d, (W / 2, H - 140), t.spec["title"].upper(), 54, "Heavy", WHITE, track=14, anchor="mt")
+    text(d, (W / 2, H - 70), f"{t.start_name.upper()}  —  {t.end_name.upper()}", 17, "Demi Bold", WHITE, track=5, anchor="mt")
+    text(d, (W / 2, H - 40), f"{dist}   ·   {gain} GAIN", 17, "Demi Bold", YELLOW, track=4, anchor="mt")
+    return img
+
+
+def topo(t: Trail) -> Image.Image:
+    """Swiss minimal: dense contours, hatched sea, a poster title block."""
+    MH = 900
+    vp, ctx, elev, elev_s, sea = t.area(W, MH, pad=0.14)
+    canvas = np.full((H, W), WHITE)
+    sub = canvas[:MH]
+    yy = np.arange(MH)[:, None]
+    sub[sea & (yy % 5 < 2)] = BLUE
+    img, d = canvas_img(canvas)
+    gen = contourpy.contour_generator(z=np.where(sea, 0, elev_s), line_type="Separate")
+    step = 20
+    for lvl in range(step, int(elev_s.max()), step):
+        idx = lvl % 100 == 0
+        for line in gen.lines(float(lvl)):
+            if len(line) > 4:
+                d.line([tuple(p) for p in line], fill=BLACK, width=2 if idx else 1)
+    for line in gen.lines(1.0):
+        if len(line) > 4:
+            d.line([tuple(p) for p in line], fill=BLUE, width=2)
+    pts = vp.pts(t.main)
+    route_line(d, pts, RED, 6, WHITE, 3)
+    dot(d, *pts[0], 6, WHITE)
+    dot(d, *pts[-1], 6, BLACK, outline=WHITE)
+    for name, x, y, ele in peaks(ctx, vp, W, MH)[:6]:
+        d.polygon([(x, y - 6), (x - 6, y + 5), (x + 6, y + 5)], fill=BLACK)
+
+    dist, gain, high = stats(t)
+    d.rectangle((0, MH, W, H), fill=WHITE)
+    d.line((40, MH + 28, W - 40, MH + 28), fill=BLACK, width=2)
+    text(d, (40, MH + 46), t.spec["title"], 58, "Heavy", BLACK)
+    text(d, (42, MH + 118), f"{t.start_name} to {t.end_name}", 20, "Medium", BLACK)
+    cols = [("DISTANCE", dist), ("ELEVATION GAIN", gain), ("HIGH POINT", high)]
+    for i, (k, v) in enumerate(cols):
+        x = 40 + i * 245
+        text(d, (x, MH + 160), k, 12, "Demi Bold", RED, track=2.5)
+        text(d, (x, MH + 178), v, 26, "Demi Bold", BLACK)
+    return img
+
+
+def golden_hour(t: Trail) -> Image.Image:
+    """Painterly relief: low western sun, yellow light, blue shadow, error-diffused."""
+    vp, ctx, elev, elev_s, sea = t.area(W, H, pad=0.16)
+    shade = dem.hillshade(dem.blur(elev, 1), vp.ground_m_per_px, azimuth=250, altitude=30, z=1.0)
+    flat = math.sin(math.radians(30))
+    light = np.clip((shade - flat) / (1 - flat), 0, 1)
+    dark = np.clip((flat - shade) / flat, 0, 1)
+    tone = 0.5 + 0.5 * light - 0.5 * dark  # 0 = deep shadow, 0.5 = flat, 1 = full sun
+    rgb = mix([(0.0, BLACK), (0.12, BLUE), (0.38, WHITE), (0.62, WHITE), (1.0, YELLOW)], tone)
+    rgb[sea] = mix([(0, BLUE), (1, BLUE)], np.zeros(int(sea.sum())))
+    canvas = diffuse(rgb, [BLACK, WHITE, YELLOW, BLUE])
+    canvas[sea] = BLUE
+    img, d = canvas_img(canvas)
+    pts = vp.pts(t.main)
+    route_line(d, pts, RED, 5, BLACK, 2)
+    dot(d, *pts[0], 6, WHITE)
+    dot(d, *pts[-1], 6, WHITE)
+    dist, gain, _ = stats(t)
+    text(d, (40, H - 120), t.spec["title"].upper(), 44, "Heavy", WHITE, track=8)
+    text(d, (42, H - 64), f"{t.start_name} to {t.end_name}  ·  {dist}  ·  {gain} gain", 18, "Demi Bold", WHITE)
+    return img
+
+
+def park_poster(t: Trail) -> Image.Image:
+    """Vintage park poster: hypsometric bands, bold frame, title band."""
+    B, TB = 22, 210
+    MW, MH = W - 2 * B, H - 2 * B - TB
+    vp, ctx, elev, elev_s, sea = t.area(MW, MH, pad=0.1)
+    hi = float(np.percentile(elev_s, 99.5))
+    h = np.clip(elev_s / hi, 0, 1)
+    shade = dem.hillshade(dem.blur(elev, 1), vp.ground_m_per_px, azimuth=315, altitude=35, z=1.3)
+    flat = math.sin(math.radians(35))
+    s = np.clip((shade - flat) * 1.6, -1, 1)
+    band = np.floor(h * 6) / 6  # posterized elevation
+    base = mix([(0.0, GREEN), (0.5, GREEN), (0.67, YELLOW), (0.84, YELLOW), (1.0, WHITE)], band)
+    rgb = base * (1 + np.clip(s, -1, 0)[..., None] * 0.75) + (255 - base) * np.clip(s, 0, 1)[..., None] * 0.5
+    terrain = diffuse(rgb, [BLACK, WHITE, YELLOW, GREEN])
+    terrain[sea] = BLUE
+    canvas = np.full((H, W), BLACK)
+    canvas[B : B + MH, B : B + MW] = terrain
+    img, d = canvas_img(canvas)
+    off = lambda p: [(x + B, y + B) for x, y in p]  # noqa: E731
+    gen = contourpy.contour_generator(z=elev_s, line_type="Separate")
+    for line in gen.lines(1.0):
+        if len(line) > 4:
+            d.line(off(line.tolist()), fill=WHITE, width=3)
+    pts = off(vp.pts(t.main))
+    route_line(d, pts, RED, 6, WHITE, 3)
+    dot(d, *pts[0], 7, WHITE)
+    dot(d, *pts[-1], 7, WHITE)
+    d.rectangle((B, H - B - TB + 12, W - B, H - B), fill=BLACK)
+    text(d, (W / 2, H - B - TB + 40), t.spec["title"].upper(), 66, "Heavy", YELLOW, track=6, anchor="mt")
+    text(d, (W / 2, H - B - TB + 125), f"{t.start_name.upper()}  ·  {t.end_name.upper()}", 20, "Demi Bold", WHITE, track=5, anchor="mt")
+    dist, gain, _ = stats(t)
+    text(d, (W / 2, H - B - TB + 160), f"{dist}  ·  {gain} gain", 18, "Medium", WHITE, track=2, anchor="mt")
+    return img
+
+
+def profile_hero(t: Trail) -> Image.Image:
+    """Data-forward: a quiet stippled map above a large, annotated elevation profile."""
+    MH = 640
+    vp, ctx, elev, elev_s, sea = t.area(W, MH, pad=0.08)
+    shade = dem.hillshade(elev_s, vp.ground_m_per_px, z=1.2)
+    shadow = np.clip((math.sin(math.radians(40)) - shade) * 1.6, 0, 1)
+    canvas = np.full((H, W), WHITE)
+    m = canvas[:MH]
+    m[bayer_mask(np.clip(shadow * 0.55, 0, 0.5), (MH, W))] = BLACK
+    m[sea] = BLUE
+    img, d = canvas_img(canvas)
+    pts = vp.pts(t.main)
+    route_line(d, pts, RED, 5, WHITE, 3)
+
+    dists, e, lonlat = t.profile()
+    feet = e * 3.28084
+    x0, x1, y0, y1 = 70, W - 40, MH + 120, H - 110
+    fmax = math.ceil(feet.max() / 500) * 500
+    X = x0 + (x1 - x0) * dists / dists[-1]
+    Y = y1 - (y1 - y0) * feet / fmax
+    d.polygon(list(zip(X, Y)) + [(x1, y1), (x0, y1)], fill=GREEN)
+    for xv in range(int(x0), int(x1), 6):  # vertical hatching for texture
+        d.line((xv, y1, xv, y0 - 10), fill=WHITE, width=1)
+    d.polygon(list(zip(X, Y)) + [(x1, y1), (x0, y1)], outline=None)
+    d.line(list(zip(X, Y)), fill=BLACK, width=3)
+    # mask hatching above the profile
+    over = Image.new("L", (W, H), 0)
+    od = ImageDraw.Draw(over)
+    od.polygon(list(zip(X, Y)) + [(x1, y0 - 20), (x0, y0 - 20)], fill=255)
+    a = np.asarray(img).copy()
+    a[(np.asarray(over) > 0) & (a == WHITE)] = WHITE
+    a[(np.asarray(over) > 0) & (a == GREEN)] = WHITE
+    img, d = canvas_img(a)
+    d.line(list(zip(X, Y)), fill=BLACK, width=3)
+    for ft in range(0, fmax + 1, 500):
+        y = y1 - (y1 - y0) * ft / fmax
+        d.line((x0 - 6, y, x0, y), fill=BLACK, width=1)
+        text(d, (x0 - 10, y), f"{ft:,}", 12, "Medium", BLACK, anchor="rm")
+    miles = dists[-1] / 1609.344
+    for mi in range(0, int(miles) + 1):
+        x = x0 + (x1 - x0) * mi / miles
+        d.line((x, y1, x, y1 + 6), fill=BLACK, width=1)
+        text(d, (x, y1 + 10), f"{mi}", 12, "Medium", BLACK, anchor="mt")
+        # same mile on the map
+        j = int(np.searchsorted(dists, mi * 1609.344))
+        mx, my = vp.px(*lonlat[min(j, len(lonlat) - 1)])
+        if 0 < mi:
+            dot(d, mx, my, 3, WHITE, ow=2)
+    d.line((x0, y1, x1, y1), fill=BLACK, width=2)
+    i = int(np.argmax(e))
+    d.line((X[i], Y[i] - 8, X[i], y0 - 30), fill=RED, width=2)
+    text(d, (X[i], y0 - 34), f"High point {feet[i]:,.0f} ft", 14, "Demi Bold", RED, anchor="mb")
+    text(d, (x0, y1 + 30), t.start_name, 14, "Demi Bold", BLACK)
+    text(d, (x1, y1 + 30), t.end_name, 14, "Demi Bold", BLACK, anchor="ra")
+
+    dist, gain, _ = stats(t)
+    text(d, (40, MH + 22), t.spec["title"], 40, "Heavy", BLACK)
+    text(d, (W - 40, MH + 30), f"{dist}  ·  {gain} gain", 18, "Demi Bold", BLACK, anchor="ra")
+    text(d, (W / 2, H - 40), "MILES", 11, "Demi Bold", BLACK, track=3, anchor="mm")
+    return img
+
+
+def gesture(t: Trail) -> Image.Image:
+    """The line as the art: route colored by grade (red climbs, blue descends), mile marks."""
+    vp, ctx, elev, elev_s, sea = t.area(W, H, pad=0.07, min_span_m=0)
+    canvas = np.full((H, W), WHITE)
+    gen = contourpy.contour_generator(z=elev_s, line_type="Separate")
+    img, d = canvas_img(canvas)
+    for lvl in range(100, int(elev_s.max()), 100):
+        for line in gen.lines(float(lvl)):
+            if len(line) > 4:
+                d.line([tuple(p) for p in line], fill=128, width=1)
+    a = np.asarray(img).copy()
+    a[(a == 128) & ~bayer_mask(0.5)] = WHITE
+    a[a == 128] = BLACK
+    coast = np.zeros_like(sea)
+    coast[1:-1, 1:-1] = sea[1:-1, 1:-1] & ~(sea[:-2, 1:-1] & sea[2:, 1:-1] & sea[1:-1, :-2] & sea[1:-1, 2:])
+    yy = np.arange(H)[:, None]
+    a[sea & (yy % 8 == 0)] = BLUE
+    a[coast] = BLUE
+    a[:170, :] = WHITE
+    img, d = canvas_img(a)
+
+    dists, e, lonlat = t.profile(10)
+    px = vp.pts(lonlat)
+    win = 8  # ~80 m grade window
+    for i in range(len(px) - 1):
+        j0, j1 = max(0, i - win), min(len(e) - 1, i + win)
+        g = (e[j1] - e[j0]) / max(dists[j1] - dists[j0], 1)
+        col = RED if g > 0.03 else BLUE if g < -0.03 else BLACK
+        w = 7 + int(10 * (e[i] - e.min()) / max(e.max() - e.min(), 1))
+        d.line([px[i], px[i + 1]], fill=col, width=w)
+        r = w / 2
+        d.ellipse((px[i + 1][0] - r, px[i + 1][1] - r, px[i + 1][0] + r, px[i + 1][1] + r), fill=col)
+    for mi in range(1, int(dists[-1] / 1609.344) + 1):
+        j = int(np.searchsorted(dists, mi * 1609.344))
+        x, y = px[min(j, len(px) - 1)]
+        dot(d, x, y, 9, WHITE, ow=2)
+        text(d, (x, y + 1), str(mi), 12, "Bold", BLACK, anchor="mm")
+    for (x, y), label in ((px[0], t.start_name), (px[-1], t.end_name)):
+        dot(d, x, y, 7, BLACK, outline=WHITE)
+        anchor = "rb" if x > W / 2 else "lb"
+        text(d, (x + (10 if x < W / 2 else -10), y - 16), label.upper(), 14, "Demi Bold", BLACK, track=3, anchor=anchor)
+
+    dist, gain, _ = stats(t)
+    text(d, (44, 50), t.spec["title"], 50, "Ultra Light", BLACK)
+    text(d, (46, 120), f"{dist}  ·  {gain} gain", 18, "Medium", BLACK)
+    ly = H - 60
+    d.line((44, ly, 84, ly), fill=RED, width=8)
+    text(d, (92, ly), "climbing", 14, "Medium", BLACK, anchor="lm")
+    d.line((200, ly, 240, ly), fill=BLUE, width=8)
+    text(d, (248, ly), "descending", 14, "Medium", BLACK, anchor="lm")
+    text(d, (390, ly), "line weight = elevation", 14, "Medium", BLACK, anchor="lm")
+    return img
+
+
+STYLES = {
+    "ridgelines": ridgelines,
+    "topo": topo,
+    "golden-hour": golden_hour,
+    "park-poster": park_poster,
+    "profile": profile_hero,
+    "gesture": gesture,
+}
+
+
+def main():
+    spec = json.loads(Path(sys.argv[1]).read_text())
+    only = sys.argv[2:] or list(STYLES)
+    t = Trail(spec)
+    out = ROOT / "out" / "styles" / spec["id"].split("/")[-1]
+    out.mkdir(parents=True, exist_ok=True)
+    tiles = []
+    for name in only:
+        img = STYLES[name](t)
+        s = img.copy()
+        s.putpalette(palette_bytes(sim=True))
+        s = s.convert("RGB")
+        s.save(out / f"{name}.png")
+        img.save(out / f"{name}.index.png")
+        tiles.append(s)
+        print("ok", out / f"{name}.png")
+    sheet = Image.new("RGB", (len(tiles) * (W // 2 + 10), H // 2), (255, 255, 255))
+    for i, s in enumerate(tiles):
+        sheet.paste(s.resize((W // 2, H // 2), Image.Resampling.LANCZOS), (i * (W // 2 + 10), 0))
+    sheet.save(out / "sheet.png")
+
+
+if __name__ == "__main__":
+    main()
