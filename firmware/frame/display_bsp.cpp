@@ -188,6 +188,11 @@ void DisplayPort::RLCD_LowPowerMode() {
   RLCD_SendCommand(0x39);
 }
 
+void DisplayPort::RLCD_SleepIn() {
+  RLCD_SendCommand(0x28);  // display off
+  RLCD_SendCommand(0x10);  // sleep in
+}
+
 void DisplayPort::RLCD_ColorClear(uint8_t color) {
   memset(DispBuffer, color, DisplayLen);
 }

@@ -62,7 +62,7 @@
 #include "display_bsp.h"
 #include "secrets.h"
 
-#define FW_VERSION "0.6.0"
+#define FW_VERSION "0.6.1"
 
 static const char *HOSTNAME = "trailframe";
 static const char *MAP_ROOT = "/frame/maps";
@@ -759,6 +759,7 @@ static void statusJson(JsonObject o) {
   o["wake"] = wakeName;
   o["sleeps"] = sleepCount;
   o["rotate"] = prefs.getString("rotate", "daily");
+  o["panel_sleep"] = prefs.getString("panelsleep", "keep");
   o["uptime_s"] = millis() / 1000;
   o["ip"] = WiFi.localIP().toString();
 }
@@ -807,6 +808,13 @@ static void handleSettings() {
     if (idx < 0) return server.send(400, "text/plain", "rotate must be daily, hourly, 10min or 5min\n");
     setRotate(idx);
     msg += "rotate=" + r + " ";
+  }
+  if (server.hasArg("panel_sleep")) {  // keep = back panel shows Home while asleep; off = blank (power test)
+    String v = server.arg("panel_sleep");
+    if (v != "keep" && v != "off") return server.send(400, "text/plain", "panel_sleep must be keep or off\n");
+    prefs.putString("panelsleep", v);
+    logEvent("setting", "panel_sleep=" + v);
+    msg += "panel_sleep=" + v + " ";
   }
   if (server.hasArg("collection")) {
     String c = server.arg("collection");
@@ -1274,7 +1282,8 @@ static void goToSleep() {
   logEvent("sleep", until);
   Serial.printf("Deep sleep for %lu s (KEY wakes)\n", (unsigned long)secs);
   Serial.flush();
-  rlcd.RLCD_LowPowerMode();
+  if (prefs.getString("panelsleep", "keep") == "off") rlcd.RLCD_SleepIn();  // power test: blank in sleep
+  else rlcd.RLCD_LowPowerMode();
   delay(50);
   SD_MMC.end();
   // Keep the back panel's reset and chip-select high so it holds its image.

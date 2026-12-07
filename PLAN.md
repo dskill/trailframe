@@ -304,6 +304,16 @@ wake and refresh quickly; use hourly overnight for drain numbers; set Daily when
 4. Then: `curl -4 -X POST "http://trailframe.local/settings?code=NNNN&rotate=daily"`
    (or keep hourly another day for more data). Record the results in §1.
 
+**Results, night of 2026-12-06 (log: `notes/power-2026-12-07.csv`):** hourly wakes ran
+21:36–07:00 without a miss; refresh 51–52 s; no resets. Battery 76% → 69% (4.002 → 3.960 V
+at wake) in ~10 h: about 0.7%/h, roughly 6 days per charge. Awake time is only ~52 s/h,
+so most of the drain happens in deep sleep: an estimated 10–15 mA (should be < 1 mA).
+Suspects: an LED, the SD card, the HAT on always-on 3V3, the regulator or audio amp;
+the RLCD itself is unlikely (ST7305 idles at tens of µA).
+Next: measure sleep current with a multimeter in series with the battery, then with the
+HAT unplugged, the SD card out, and `POST /settings?panel_sleep=off` (v0.6.1: RLCD off in
+sleep; `keep` restores the always-on back panel).
+
 **If the drain looks too high, things to try:** wake every 3–6 h instead of hourly (the
 daily map only needs one wake); skip the RLCD redraw on timer wakes; check whether the
 RLCD in low-power mode or the SD card dominates sleep current (a USB power meter on
@@ -342,7 +352,8 @@ the battery leads gives the real sleep current).
 - [ ] **Mat covers some pixels** (mounted 2026-12-06): measure the mat window (or how many
   mm it hides on each side) and add a safe-area inset to the renderer so the cartouche,
   scale bar and credits stay visible; re-render.
-- [ ] **Bumpers + hanging**: the RLCD stands ~1/4" proud of the frame's back. Bumpers of
+- [ ] **Bumpers + hanging**: the RLCD stands ~1/4" proud of the frame's back. Frame: 3/4"
+  deep, 1/2" wide moulding all round (measured 2026-12-07). Bumpers of
   that depth at the bottom corners (printed or stacked felt) plus a hanger that clears it.
 - [ ] Test-fit: panel in pocket, HAT through the window (then tighten it), frame clips
   still close over 3 mm, wall bumpers at the bottom corners (~stack depth) so it hangs flat.

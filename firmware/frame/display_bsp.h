@@ -49,7 +49,8 @@ public:
   void RLCD_Init();
   void RLCD_ColorClear(uint8_t color);
   void RLCD_Display();
-  void RLCD_LowPowerMode();  // ST7305 LPM (0x39): slower refresh, lower current; image kept
+  void RLCD_LowPowerMode();
+  void RLCD_SleepIn();  // display off + sleep in (image lost; RLCD_Init to wake)  // ST7305 LPM (0x39): slower refresh, lower current; image kept
 #if (AlgorithmOptimization != 3)
   void RLCD_SetPortraitPixel(uint16_t x, uint16_t y, uint8_t color);   //竖屏显示
   void RLCD_SetLandscapePixel(uint16_t x, uint16_t y, uint8_t color);  //横屏显示
