@@ -348,7 +348,8 @@ the battery leads gives the real sleep current).
 ## 8. Open questions
 
 - ~~Portrait or landscape?~~ **Portrait** (decided 2026-12-06): maps drawn 784×1120, panel
-  turned 90° clockwise with the ribbon on the left (seen from the front).
+  turned 90° clockwise with the ribbon on the left (seen from the front). Verified on
+  the panel 2026-12-06.
 - Distances in Japan: miles/feet like everywhere else, or km/m to match signs?
 - Weather: probably not (Wi-Fi is off by default); revisit if wanted.
 - Which personal notes / memories to attach to which trails.

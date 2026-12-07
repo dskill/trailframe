@@ -18,7 +18,7 @@ VERSION = "0.2.0"
 # The frame hangs in portrait. Maps are drawn at 784x1120; map.bin is in the panel's
 # native 1120x784 order, so pack_4bpp rotates. The panel is mounted turned 90° clockwise
 # (seen from the front), ribbon cable on the left; np.rot90(k=1) maps portrait to native.
-# If maps come out upside down on the frame, use PANEL_ROT90 = 3.
+# Verified on the real panel 2026-12-06. (If it were mounted the other way: PANEL_ROT90 = 3.)
 W, H = 784, 1120
 PANEL_ROT90 = 1
 
