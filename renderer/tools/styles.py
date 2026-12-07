@@ -162,13 +162,18 @@ def stats(t: Trail):
 # ---------------------------------------------------------------- styles
 
 
-def qr_tile(url: str, module: int = 3, border: int = 2) -> np.ndarray:
-    """Black-on-white QR code as an ink array (white quiet zone included)."""
+def qr_tile(url: str, module: int = 3, border: int = 3, dark: bool = True) -> np.ndarray:
+    """QR code as an ink array. dark=True: light modules on black (inverted, which
+    phone cameras read), with the three finder eyes' centers in yellow."""
     q = segno.make(url, error="m", micro=False)
     m = np.array([[bool(v) for v in row] for row in q.matrix], dtype=bool)
-    m = np.pad(m, border, constant_values=False)
-    m = np.kron(m, np.ones((module, module), dtype=bool))
-    return np.where(m, BLACK, WHITE).astype(np.uint8)
+    n = m.shape[0]
+    ink = np.where(m, WHITE if dark else BLACK, BLACK if dark else WHITE).astype(np.uint8)
+    if dark:
+        for r, c in ((0, 0), (0, n - 7), (n - 7, 0)):
+            ink[r + 2 : r + 5, c + 2 : c + 5] = YELLOW
+    ink = np.pad(ink, border, constant_values=BLACK if dark else WHITE)
+    return np.kron(ink, np.ones((module, module), dtype=np.uint8))
 
 
 def source_url(spec: dict) -> str:
