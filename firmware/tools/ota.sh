@@ -11,7 +11,12 @@ FQBN="esp32:esp32:esp32s3:CDCOnBoot=cdc,FlashSize=16M,PartitionScheme=app3M_fat9
 HERE=$(cd "$(dirname "$0")/.." && pwd)
 BUILD="$HERE/frame/build"
 
-"$CLI" compile -b "$FQBN" --output-dir "$BUILD" "$HERE/frame" | grep -E 'Sketch uses|error' || true
+if ! OUT=$("$CLI" compile -b "$FQBN" --output-dir "$BUILD" "$HERE/frame" 2>&1); then
+  echo "$OUT" | grep -E 'error' || echo "$OUT" | tail -20
+  echo "Build failed; nothing uploaded."
+  exit 1
+fi
+echo "$OUT" | grep -E 'Sketch uses' || true
 echo "Frame before: $(curl -4 -s --max-time 5 "http://$HOST/status" || echo unreachable)"
 curl -4 --fail-with-body -sS --max-time 120 -F "firmware=@$BUILD/frame.ino.bin" "http://$HOST/update?code=$CODE"
 echo "Waiting for the new firmware to reboot and rejoin Wi-Fi (same code)..."

@@ -3,7 +3,7 @@
 // Back panel (RLCD) + KEY button (short press = next item, long press = select):
 //   Home    battery %, the map on the frame, active collection, Wi-Fi state.
 //           Any press opens the menu.
-//   Menu    Browse maps / Collection / Wi-Fi on-off / Info / Back
+//   Menu    Browse maps / Collection / Map change / Wi-Fi on-off / Info / Back
 //   Browse  one map at a time (name, description, stats); long press puts it on
 //           the e-paper (~50 s). The last entry goes back.
 //   The panel returns to Home after 30 s without a press.
@@ -62,7 +62,7 @@
 #include "display_bsp.h"
 #include "secrets.h"
 
-#define FW_VERSION "0.5.5"
+#define FW_VERSION "0.6.0"
 
 static const char *HOSTNAME = "trailframe";
 static const char *MAP_ROOT = "/frame/maps";
@@ -124,11 +124,25 @@ int current = -1;      // library index on the e-paper (-1 = unknown)
 int pendingShow = -1;  // library index to show after the current request finishes
 bool validated = false, verifyingUpdate = false;
 
-enum class Screen { Home, Menu, Browse, Collection, Info };
+enum class Screen { Home, Menu, Browse, Collection, Interval, Info };
 Screen screen = Screen::Home;
-int menuPos = 0, browsePos = 0, collectionPos = 0;
+int menuPos = 0, browsePos = 0, collectionPos = 0, intervalPos = 0;
 uint32_t lastPress = 0;
 String flash;  // one-line notice on Home (e.g. "Couldn't read map")
+
+// How often the e-paper map changes. "daily" changes at ROTATE_HOUR; the others on
+// the clock's interval boundaries (and wake that often). Short ones are for testing.
+struct RotateOption {
+  const char *key, *label;
+  uint32_t seconds;  // 0 = daily
+};
+static const RotateOption ROTATE_OPTIONS[] = {
+    {"daily", "Daily (6 am)", 0},
+    {"hourly", "Every hour", 3600},
+    {"10min", "Every 10 min (test)", 600},
+    {"5min", "Every 5 min (test)", 300},
+};
+static const int ROTATE_COUNT = 4;
 
 // Kept in RTC memory across deep sleep (reset by power loss).
 RTC_DATA_ATTR uint32_t bootCount = 0;
@@ -176,6 +190,21 @@ static String localTimeStr() {
 // A computer is attached over USB (SOF frames seen recently). The raw check can
 // flap false for a few ms on a healthy link, so it must stay false for 3 s.
 static uint32_t lastUsbSeen = 0;
+static void logEvent(const char *event, const String &detail = "");
+
+static int rotateIndex() {
+  String k = prefs.getString("rotate", "daily");
+  for (int i = 0; i < ROTATE_COUNT; i++)
+    if (k == ROTATE_OPTIONS[i].key) return i;
+  return 0;
+}
+
+static void setRotate(int i) {
+  prefs.putString("rotate", ROTATE_OPTIONS[i].key);
+  prefs.remove("rotday");  // short intervals: next change right away
+  logEvent("setting", String("rotate=") + ROTATE_OPTIONS[i].key);
+}
+
 static bool usbHost() {
   if (Serial.isPlugged()) lastUsbSeen = millis() | 1;
   return lastUsbSeen && millis() - lastUsbSeen < 3000;
@@ -183,7 +212,7 @@ static bool usbHost() {
 
 // One CSV line per event: local time, seconds since boot, boot #, event, battery
 // mV, %, USB attached, detail. Readings during Wi-Fi or a refresh are under load.
-static void logEvent(const char *event, const String &detail = "") {
+static void logEvent(const char *event, const String &detail) {
   if (!sdOk) return;
   if (SD_MMC.exists(LOG_PATH)) {
     File chk = SD_MMC.open(LOG_PATH);
@@ -411,8 +440,8 @@ static void deleteMap(const String &id) {
 
 // ------------------------------------------------------------------ screens
 
-static const char *MENU_ITEMS[] = {"Browse maps", "Collection", "Wi-Fi", "Info", "Back"};
-static const int MENU_COUNT = 5;
+static const char *MENU_ITEMS[] = {"Browse maps", "Collection", "Map change", "Wi-Fi", "Info", "Back"};
+static const int MENU_COUNT = 6;
 
 static void drawMapBlock(const MapInfo &m, int y) {
   title(14, y + 30, m.title, W - 28);
@@ -444,7 +473,7 @@ static void drawHome() {
     text(14, y + 46, &FreeSansBold9pt7b, "Wi-Fi failed: check secrets.h");
     text(14, y + 68, &FreeSans9pt7b, failReason);
   } else {
-    text(14, y + 46, &FreeSans9pt7b, "Wi-Fi off");
+    text(14, y + 46, &FreeSans9pt7b, String("Wi-Fi off    Map change: ") + ROTATE_OPTIONS[rotateIndex()].label);
   }
   if (flash.length()) text(14, y + 92, &FreeSansBold9pt7b, flash);
   footer("Press: menu");
@@ -455,15 +484,16 @@ static void drawMenu() {
   canvas.fillScreen(PAPER);
   header("MENU");
   for (int i = 0; i < MENU_COUNT; i++) {
-    int y = 40 + i * 44;
+    int y = 36 + i * 39;
     String label = MENU_ITEMS[i];
     if (i == 1) label += ": " + collectionName(activeCollection);
-    if (i == 2) label += net == Net::Off ? ": off (select to turn on)" : ": on (select to turn off)";
+    if (i == 2) label += String(": ") + ROTATE_OPTIONS[rotateIndex()].label;
+    if (i == 3) label += net == Net::Off ? ": off (select to turn on)" : ": on (select to turn off)";
     if (i == menuPos) {
-      canvas.fillRect(8, y, W - 16, 38, INK);
-      text(20, y + 26, &FreeSansBold12pt7b, fit(&FreeSansBold12pt7b, label, W - 40), PAPER);
+      canvas.fillRect(8, y, W - 16, 35, INK);
+      text(20, y + 25, &FreeSansBold12pt7b, fit(&FreeSansBold12pt7b, label, W - 40), PAPER);
     } else {
-      text(20, y + 26, &FreeSans12pt7b, fit(&FreeSans12pt7b, label, W - 40));
+      text(20, y + 25, &FreeSans12pt7b, fit(&FreeSans12pt7b, label, W - 40));
     }
   }
   footer("Press: next    Hold: select");
@@ -510,6 +540,25 @@ static void drawCollection() {
   push();
 }
 
+static void drawInterval() {
+  canvas.fillScreen(PAPER);
+  header("MAP CHANGE");
+  int cur = rotateIndex();
+  for (int i = 0; i < ROTATE_COUNT; i++) {
+    String label = String(ROTATE_OPTIONS[i].label) + (i == cur ? "  *" : "");
+    int y = 40 + i * 44;
+    if (i == intervalPos) {
+      canvas.fillRect(8, y, W - 16, 38, INK);
+      text(20, y + 26, &FreeSansBold12pt7b, label, PAPER);
+    } else {
+      text(20, y + 26, &FreeSans12pt7b, label);
+    }
+  }
+  if (!clockSet()) text(14, 232, &FreeSans9pt7b, "Clock not set: turn Wi-Fi on once");
+  footer("Press: next    Hold: choose");
+  push();
+}
+
 static void drawInfo() {
   canvas.fillScreen(PAPER);
   header("INFO");
@@ -538,6 +587,7 @@ static void redraw() {
     case Screen::Menu: drawMenu(); break;
     case Screen::Browse: drawBrowse(); break;
     case Screen::Collection: drawCollection(); break;
+    case Screen::Interval: drawInterval(); break;
     case Screen::Info: drawInfo(); break;
   }
   lastDraw = millis();
@@ -602,6 +652,7 @@ static void onShort() {
     case Screen::Menu: menuPos = (menuPos + 1) % MENU_COUNT; break;
     case Screen::Browse: browsePos = (browsePos + 1) % (int)(visible().size() + 1); break;
     case Screen::Collection: collectionPos = (collectionPos + 1) % (int)(collections.size() + 1); break;
+    case Screen::Interval: intervalPos = (intervalPos + 1) % ROTATE_COUNT; break;
     case Screen::Info: screen = Screen::Menu; break;
   }
   redraw();
@@ -621,11 +672,14 @@ static void onLong() {
         collectionPos = activeCollection == "" || it == collections.end() ? 0 : (it - collections.begin()) + 1;
         screen = Screen::Collection;
       } else if (menuPos == 2) {
+        intervalPos = rotateIndex();
+        screen = Screen::Interval;
+      } else if (menuPos == 3) {
         screen = Screen::Home;
         if (net == Net::Off) wifiStart();
         else wifiStop();
         return;
-      } else if (menuPos == 3) {
+      } else if (menuPos == 4) {
         screen = Screen::Info;
       } else {
         screen = Screen::Home;
@@ -644,6 +698,10 @@ static void onLong() {
     case Screen::Collection:
       activeCollection = collectionPos == 0 ? "" : collections[collectionPos - 1];
       prefs.putString("collection", activeCollection);
+      screen = Screen::Home;
+      break;
+    case Screen::Interval:
+      setRotate(intervalPos);
       screen = Screen::Home;
       break;
     case Screen::Info: screen = Screen::Menu; break;
@@ -737,16 +795,17 @@ static void handleThumb() {
   f.close();
 }
 
-// POST /settings?rotate=daily|hourly&collection=<id>|all
+// POST /settings?rotate=daily|hourly|10min|5min&collection=<id>|all
 static void handleSettings() {
   if (!authorized()) return;
   String msg;
   if (server.hasArg("rotate")) {
     String r = server.arg("rotate");
-    if (r != "daily" && r != "hourly") return server.send(400, "text/plain", "rotate must be daily or hourly\n");
-    prefs.putString("rotate", r);
-    prefs.remove("rotday");  // hourly: next change within a minute of Wi-Fi off
-    logEvent("setting", "rotate=" + r);
+    int idx = -1;
+    for (int i = 0; i < ROTATE_COUNT; i++)
+      if (r == ROTATE_OPTIONS[i].key) idx = i;
+    if (idx < 0) return server.send(400, "text/plain", "rotate must be daily, hourly, 10min or 5min\n");
+    setRotate(idx);
     msg += "rotate=" + r + " ";
   }
   if (server.hasArg("collection")) {
@@ -1161,20 +1220,23 @@ static void wifiTick() {
 // Next map in the active collection, once a day from ROTATE_HOUR (needs the clock).
 static bool rotateDue() {
   if (!clockSet() || library.empty()) return false;
+  const RotateOption &opt = ROTATE_OPTIONS[rotateIndex()];
   time_t t = time(nullptr);
-  struct tm lt;
-  localtime_r(&t, &lt);
-  bool hourly = prefs.getString("rotate", "daily") == "hourly";  // battery test mode
-  if (!hourly && lt.tm_hour < ROTATE_HOUR) return false;
-  char today[16];
-  strftime(today, sizeof today, hourly ? "%Y-%m-%d %H" : "%Y-%m-%d", &lt);
-  String last = prefs.getString("rotday", "");
-  if (last == today) return false;
-  if (last == "" && !hourly) {  // first day with a clock: start tomorrow, don't surprise anyone
-    prefs.putString("rotday", today);
-    return false;
+  String period;
+  if (opt.seconds) {
+    period = String(opt.key) + ":" + String((uint32_t)(t / opt.seconds));
+  } else {
+    struct tm lt;
+    localtime_r(&t, &lt);
+    if (lt.tm_hour < ROTATE_HOUR) return false;
+    char today[12];
+    strftime(today, sizeof today, "%Y-%m-%d", &lt);
+    period = today;
   }
-  prefs.putString("rotday", today);
+  String last = prefs.getString("rotday", "");
+  if (last == period) return false;
+  prefs.putString("rotday", period);
+  if (last == "" && !opt.seconds) return false;  // daily, first day with a clock: start tomorrow
   return true;
 }
 
@@ -1187,11 +1249,13 @@ static void rotateMap() {
   showMap(next);
 }
 
-// Seconds to the next timer wake: on the hour when the clock is set.
+// Seconds to the next timer wake: on the interval boundary when the clock is set.
 static uint32_t secondsToNextWake() {
-  if (!clockSet()) return WAKE_INTERVAL_S;
+  uint32_t every = ROTATE_OPTIONS[rotateIndex()].seconds;
+  if (!every) every = WAKE_INTERVAL_S;  // daily: still wake hourly to log
+  if (!clockSet()) return every;
   time_t t = time(nullptr);
-  return WAKE_INTERVAL_S - (uint32_t)(t % WAKE_INTERVAL_S) + 5;  // 5 s past the hour, even if that's soon
+  return every - (uint32_t)(t % every) + 5;  // 5 s past the boundary, even if that's soon
 }
 
 static void goToSleep() {

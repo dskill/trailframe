@@ -283,6 +283,10 @@ map on the e-paper (~50 s), logs, and deep-sleeps. About 24 refreshes a day, aga
 Home (ST7305 low-power mode, RST/CS pins held). If it goes blank or garbled, the
 pin hold or low-power command needs fixing.
 
+**Test intervals (v0.6.0):** back panel Menu → Map change: Daily (6 am) / Every hour /
+Every 10 min / Every 5 min (also `POST /settings?rotate=...`). Use 5 or 10 min to check
+wake and refresh quickly; use hourly overnight for drain numbers; set Daily when done.
+
 **Checking back (2026-12-07):**
 1. On the frame: KEY → menu → Wi-Fi. Then `curl -4 "http://trailframe.local/log?lines=500"`
    (or the MCP `power_log` tool) and `/status`.

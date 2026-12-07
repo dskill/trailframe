@@ -7,7 +7,7 @@ Libraries (pinned, ≥ 4 weeks old when chosen): Adafruit GFX 1.13.0, Adafruit B
 ## Back panel (KEY button: short press = next item, long press ≥ 0.7 s = select)
 - **Home**: battery %, the map on the frame (name, description, stats), the active
   collection, Wi-Fi state (code, IP, countdown when on). Any press opens the menu.
-- **Menu**: Browse maps · Collection · Wi-Fi on/off · Info · Back.
+- **Menu**: Browse maps · Collection · Map change (daily at 6 am / hourly / every 10 or 5 min for testing) · Wi-Fi on/off · Info · Back.
 - **Browse**: one map at a time; long press puts it on the e-paper (~50 s).
 - Returns to Home after 30 s without a press.
 
@@ -39,7 +39,7 @@ the Mac: `cd renderer && uv run python tools/sync_sd.py "/Volumes/NO NAME" --all
 3. HTTP (pairing code as `?code=NNNN` or header `X-Pair-Code`; `/status` needs none):
    - `GET    /status` JSON: firmware, slot, battery, SD, current map, clock, boot/wake
    - `GET    /log?lines=N` power log (CSV)
-   - `POST   /settings?rotate=daily|hourly&collection=<id>|all` (hourly = battery test)
+   - `POST   /settings?rotate=daily|hourly|10min|5min&collection=<id>|all`
    - `POST   /mcp` MCP server (JSON-RPC over HTTP)
    - `POST   /maps?id=<collection/slug>` multipart: `map.bin meta.json [thumb.png]`
    - `DELETE /maps?id=...`, `POST /show?id=...`, `GET /thumb?id=...`
