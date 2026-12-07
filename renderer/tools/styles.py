@@ -213,7 +213,7 @@ def ridgelines(t: Trail) -> Image.Image:
     detail = elev_s - trend
     spread = max(float(np.percentile(np.abs(detail[~sea]), 99)) if (~sea).any() else 1.0, 1.0)
     # No clipping: valleys dip below their row instead of flattening out.
-    lift_px = gap * 6 * (elev_s - lo) / max(hi - lo, 1) + gap * 3.5 * detail / spread
+    lift_px = gap * 3 * (elev_s - lo) / max(hi - lo, 1) + gap * 1.75 * detail / spread
     lift_px = np.where(sea, 0, lift_px)
     xs = np.arange(0, W, 2)
     eh, ew = elev_s.shape

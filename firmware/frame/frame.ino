@@ -63,7 +63,7 @@
 #include "display_bsp.h"
 #include "secrets.h"
 
-#define FW_VERSION "0.7.0"
+#define FW_VERSION "0.7.1"
 
 static const char *HOSTNAME = "trailframe";
 static const char *MAP_ROOT = "/frame/maps";
@@ -896,7 +896,7 @@ static void handleSettings() {
   }
   if (server.hasArg("panel_sleep")) {  // keep = back panel shows Home while asleep; off = blank (power test)
     String v = server.arg("panel_sleep");
-    if (v != "keep" && v != "off") return server.send(400, "text/plain", "panel_sleep must be keep or off\n");
+    if (v != "keep" && v != "off" && v != "alt") return server.send(400, "text/plain", "panel_sleep must be keep, off or alt\n");
     prefs.putString("panelsleep", v);
     logEvent("setting", "panel_sleep=" + v);
     msg += "panel_sleep=" + v + " ";
@@ -1372,10 +1372,20 @@ static void goToSleep() {
     strftime(b, sizeof b, "%H:%M", &lt);
     until += String(" until ") + b;
   }
-  logEvent("sleep", until + " lp=" + String(lpMask()));
+  // panel_sleep: keep (back panel shows Home while asleep), off (blank), or alt:
+  // A/B power test, off during odd 3-hour blocks of local time (03-06, 09-12, ...).
+  String ps = prefs.getString("panelsleep", "keep");
+  bool panelOff = ps == "off";
+  if (ps == "alt" && clockSet()) {
+    time_t now = time(nullptr);
+    struct tm lt;
+    localtime_r(&now, &lt);
+    panelOff = (lt.tm_hour / 3) % 2 == 1;
+  }
+  logEvent("sleep", until + " lp=" + String(lpMask()) + " panel=" + (panelOff ? "off" : "on"));
   Serial.printf("Deep sleep for %lu s (KEY wakes)\n", (unsigned long)secs);
   Serial.flush();
-  if (prefs.getString("panelsleep", "keep") == "off") rlcd.RLCD_SleepIn();  // power test: blank in sleep
+  if (panelOff) rlcd.RLCD_SleepIn();
   else rlcd.RLCD_LowPowerMode();
   delay(50);
   SD_MMC.end();
