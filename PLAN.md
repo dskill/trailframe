@@ -322,6 +322,18 @@ Next: measure sleep current with a multimeter in series with the battery, then w
 HAT unplugged, the SD card out, and `POST /settings?panel_sleep=off` (v0.6.1: RLCD off in
 sleep; `keep` restores the always-on back panel).
 
+**No-meter A/B (v0.7.0, 2026-12-07):** the multimeter can't reach the battery terminals,
+so instead: turn every sleep-current saving on and repeat last night's run (rotate=hourly,
+Wi-Fi off, USB unplugged) to compare against the 0.7%/h baseline. Savings, as bits of
+`POST /settings?lp=N` (default 15 = all):
+1 HAT (hold e-paper PWR GPIO0 + signal pins LOW; GPIO0's pull-up likely kept the HAT
+powered), 2 amp (PA enable GPIO46 LOW), 4 codecs (ES8311 0x18 + ES7210 0x40 powered down,
+SHTC3 0x70 asleep), 8 SD lines held. The cold-boot log line includes an I2C scan.
+Board pins from Waveshare's examples: I2C 13/14, I2S mclk 16 bclk 9 ws 45 din 10 dout 8.
+Reading it: refreshes cost roughly 2 mA averaged; if the rate drops to ~0.1%/h the
+sleep drain is fixed. If it helps, bisect with `lp` (one night each, or a few hours
+apiece with rotate=daily so only sleep counts).
+
 **If the drain looks too high, things to try:** wake every 3–6 h instead of hourly (the
 daily map only needs one wake); skip the RLCD redraw on timer wakes; check whether the
 RLCD in low-power mode or the SD card dominates sleep current (a USB power meter on

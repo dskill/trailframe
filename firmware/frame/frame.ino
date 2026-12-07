@@ -47,6 +47,7 @@
 #include <Update.h>
 #include <WebServer.h>
 #include <WiFi.h>
+#include <Wire.h>
 #include <driver/gpio.h>
 #include <esp_ota_ops.h>
 #include <esp_sleep.h>
@@ -62,7 +63,7 @@
 #include "display_bsp.h"
 #include "secrets.h"
 
-#define FW_VERSION "0.6.1"
+#define FW_VERSION "0.7.0"
 
 static const char *HOSTNAME = "trailframe";
 static const char *MAP_ROOT = "/frame/maps";
@@ -92,6 +93,7 @@ GFXcanvas1 canvas(W, H);
 WebServer server(80);
 Preferences prefs;
 
+
 // Big JSON documents (MCP responses with images) live in PSRAM, not internal RAM.
 struct SpiRamAllocator : ArduinoJson::Allocator {
   void *allocate(size_t n) override { return heap_caps_malloc(n, MALLOC_CAP_SPIRAM); }
@@ -109,6 +111,88 @@ struct MapInfo {
   int days = 0;
   bool loop = false;
 };
+
+// ------------------------------------------------------------------ sleep current
+// Things that can draw current while the ESP32 deep-sleeps, each a bit of pref "lp"
+// (all on by default; POST /settings?lp=N to A/B them):
+//   HAT:   hold the e-paper PWR (GPIO0) and signal pins LOW. Unheld, GPIO0's own
+//          pull-up can fight the HAT's weak pull-down and leave the HAT powered.
+//   AMP:   speaker amp enable (GPIO46) LOW, awake and asleep.
+//   CODEC: ES8311 + ES7210 audio codecs powered down, SHTC3 sensor asleep (I2C).
+//   SD:    defined levels on the SD lines instead of floating.
+static const uint8_t LP_HAT = 1, LP_AMP = 2, LP_CODEC = 4, LP_SD = 8, LP_ALL = 15;
+static const int PA_PIN = 46, I2C_SDA = 13, I2C_SCL = 14;
+static const int SD_CLK = 38, SD_CMD = 21, SD_D0 = 39;
+static const int EPD_OUT_PINS[] = {EPD_PWR_PIN, EPD_RST_PIN, EPD_CS_PIN, EPD_DC_PIN, EPD_SCK_PIN, EPD_MOSI_PIN};
+static const int HELD_PINS[] = {EPD_PWR_PIN, EPD_RST_PIN, EPD_CS_PIN, EPD_DC_PIN, EPD_SCK_PIN, EPD_MOSI_PIN,
+                                PA_PIN, SD_CLK, SD_CMD, SD_D0, 40, 41};
+
+static uint8_t lpMask() { return prefs.getUChar("lp", LP_ALL); }
+
+static bool i2cWrite(uint8_t addr, uint8_t reg, uint8_t v) {
+  Wire.beginTransmission(addr);
+  Wire.write(reg);
+  Wire.write(v);
+  return Wire.endTransmission() == 0;
+}
+
+// Run at every boot (cheap; the codecs keep this state while the 3V3 rail stays up).
+// Returns a short report for the log, plus an I2C scan when asked.
+static String quietPeripherals(bool scan) {
+  uint8_t lp = lpMask();
+  String r = "lp=" + String(lp);
+  if (lp & LP_AMP) {
+    pinMode(PA_PIN, OUTPUT);
+    digitalWrite(PA_PIN, LOW);
+  }
+  if (!(lp & LP_CODEC) && !scan) return r;
+  Wire.begin(I2C_SDA, I2C_SCL, 100000);
+  if (scan) {
+    r += " i2c=";
+    for (uint8_t a = 0x08; a < 0x78; a++) {
+      Wire.beginTransmission(a);
+      if (Wire.endTransmission() == 0) r += String(a, HEX) + ",";
+    }
+  }
+  if (lp & LP_CODEC) {
+    // Suspend sequences from Espressif's esp_codec_dev drivers (es8311_suspend, es7210_stop)
+    static const uint8_t ES8311[][2] = {{0x32, 0x00}, {0x17, 0x00}, {0x0E, 0xFF}, {0x12, 0x02}, {0x14, 0x00},
+                                        {0x0D, 0xFA}, {0x15, 0x00}, {0x02, 0x10}, {0x00, 0x00}, {0x00, 0x1F},
+                                        {0x01, 0x30}, {0x01, 0x00}, {0x45, 0x00}, {0x0D, 0xFC}, {0x02, 0x00}};
+    static const uint8_t ES7210[][2] = {{0x47, 0xFF}, {0x48, 0xFF}, {0x49, 0xFF}, {0x4A, 0xFF}, {0x4B, 0xFF},
+                                        {0x4C, 0xFF}, {0x40, 0xC0}, {0x01, 0x7F}, {0x06, 0x07}};
+    bool a = true, b = true;
+    for (auto &w : ES8311) a &= i2cWrite(0x18, w[0], w[1]);
+    for (auto &w : ES7210) b &= i2cWrite(0x40, w[0], w[1]);
+    Wire.beginTransmission(0x70);  // SHTC3 sleep command 0xB098
+    Wire.write(0xB0);
+    Wire.write(0x98);
+    bool c = Wire.endTransmission() == 0;
+    r += String(" es8311=") + (a ? "off" : "fail") + " es7210=" + (b ? "off" : "fail") + " shtc3=" + (c ? "sleep" : "fail");
+  }
+  Wire.end();
+  return r;
+}
+
+// Just before deep sleep: put the pins in their low-power states and hold them.
+static void holdPinsForSleep() {
+  uint8_t lp = lpMask();
+  if (lp & LP_HAT) {
+    for (int p : EPD_OUT_PINS) {
+      pinMode(p, OUTPUT);
+      digitalWrite(p, LOW);
+      gpio_hold_en((gpio_num_t)p);
+    }
+  }
+  if (lp & LP_AMP) gpio_hold_en((gpio_num_t)PA_PIN);  // already driven LOW at boot
+  if (lp & LP_SD) {
+    pinMode(SD_CLK, OUTPUT);
+    digitalWrite(SD_CLK, LOW);
+    pinMode(SD_CMD, INPUT_PULLUP);
+    pinMode(SD_D0, INPUT_PULLUP);
+    for (int p : {SD_CLK, SD_CMD, SD_D0}) gpio_hold_en((gpio_num_t)p);
+  }
+}
 std::vector<MapInfo> library;
 std::vector<String> collections;  // distinct collection ids, sorted
 String activeCollection;          // "" = all
@@ -760,6 +844,7 @@ static void statusJson(JsonObject o) {
   o["sleeps"] = sleepCount;
   o["rotate"] = prefs.getString("rotate", "daily");
   o["panel_sleep"] = prefs.getString("panelsleep", "keep");
+  o["lp"] = lpMask();
   o["uptime_s"] = millis() / 1000;
   o["ip"] = WiFi.localIP().toString();
 }
@@ -815,6 +900,14 @@ static void handleSettings() {
     prefs.putString("panelsleep", v);
     logEvent("setting", "panel_sleep=" + v);
     msg += "panel_sleep=" + v + " ";
+  }
+  if (server.hasArg("lp")) {  // sleep-current savings bitmask: 1 HAT, 2 amp, 4 codecs, 8 SD
+    int v = server.arg("lp").toInt();
+    if (v < 0 || v > LP_ALL || (v == 0 && server.arg("lp") != "0"))
+      return server.send(400, "text/plain", "lp must be 0-15 (1 HAT, 2 amp, 4 codecs, 8 SD)\n");
+    prefs.putUChar("lp", v);
+    logEvent("setting", "lp=" + String(v));
+    msg += "lp=" + String(v) + " ";
   }
   if (server.hasArg("collection")) {
     String c = server.arg("collection");
@@ -1279,16 +1372,17 @@ static void goToSleep() {
     strftime(b, sizeof b, "%H:%M", &lt);
     until += String(" until ") + b;
   }
-  logEvent("sleep", until);
+  logEvent("sleep", until + " lp=" + String(lpMask()));
   Serial.printf("Deep sleep for %lu s (KEY wakes)\n", (unsigned long)secs);
   Serial.flush();
   if (prefs.getString("panelsleep", "keep") == "off") rlcd.RLCD_SleepIn();  // power test: blank in sleep
   else rlcd.RLCD_LowPowerMode();
   delay(50);
   SD_MMC.end();
+  holdPinsForSleep();
   // Keep the back panel's reset and chip-select high so it holds its image.
-  // (GPIO0, the e-paper PWR, is left to the HAT's pull-down: holding a strapping
-  // pin low across wake would be asking for trouble.)
+  // GPIO0 (a strapping pin) is only sampled at power-on/chip reset, not on a
+  // deep-sleep wake, so holding it LOW here is safe.
   gpio_hold_en((gpio_num_t)41);
   gpio_hold_en((gpio_num_t)40);
   gpio_deep_sleep_hold_en();
@@ -1305,8 +1399,7 @@ static bool maySleep() {
 // ------------------------------------------------------------------ main
 
 void setup() {
-  gpio_hold_dis((gpio_num_t)40);
-  gpio_hold_dis((gpio_num_t)41);
+  for (int p : HELD_PINS) gpio_hold_dis((gpio_num_t)p);
   gpio_deep_sleep_hold_dis();
   DEV_Module_Init();
   DEV_Module_Exit();  // keep the e-paper unpowered until needed
@@ -1338,6 +1431,7 @@ void setup() {
   prefs.putString("pair", code);
   strncpy(pairCode, code.c_str(), sizeof pairCode);
   activeCollection = prefs.getString("collection", "");
+  String quiet = quietPeripherals(!keyWake && !timerWake);
 
   mapBuf = (uint8_t *)ps_malloc(MAP_BYTES);
   SD_MMC.setPins(38, 21, 39);  // CLK, CMD, D0 (1-bit SD/MMC)
@@ -1349,7 +1443,7 @@ void setup() {
   verifyingUpdate = run && esp_ota_get_state_partition(run, &state) == ESP_OK && state == ESP_OTA_IMG_PENDING_VERIFY;
 
   logEvent(keyWake || timerWake ? "wake" : "boot",
-           String(wakeName) + " prev_awake_s=" + String(prevAwakeMs / 1000) + (keyWake || timerWake ? "" : String(" fw=") + FW_VERSION));
+           String(wakeName) + " prev_awake_s=" + String(prevAwakeMs / 1000) + (keyWake || timerWake ? "" : String(" fw=") + FW_VERSION + " " + quiet));
   prevAwakeMs = 0;
 
   rlcd.RLCD_Init();
