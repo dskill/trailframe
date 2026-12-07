@@ -341,6 +341,9 @@ panel fully off (ST7305 sleep-in) during odd 3-hour blocks of local time (15-18,
 03-06, 09-12) and keeps it in low-power mode otherwise; `rotate=daily` so no refreshes
 muddy it. Each sleep line logs `panel=on|off`. Compare the mV slope per block; if the
 off blocks are clearly flatter, the RLCD is the drain. Next: unplug the HAT for a block.
+Changed at Drew's request (2026-12-07 ~13:15): `panel_sleep=off` (always blank in sleep) for
+a faster signal against today's 10:00-12:52 panel-on data (~7.5 mV/h). Switch to `alt`
+or `keep` afterwards.
 
 **If the drain looks too high, things to try:** wake every 3–6 h instead of hourly (the
 daily map only needs one wake); skip the RLCD redraw on timer wakes; check whether the
