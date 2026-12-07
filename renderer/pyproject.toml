@@ -8,6 +8,7 @@ dependencies = [
     "pillow",
     "contourpy",
     "requests",
+    "segno>=1.6.6",
 ]
 
 [project.scripts]

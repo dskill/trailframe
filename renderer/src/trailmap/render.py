@@ -22,6 +22,15 @@ VERSION = "0.2.0"
 W, H = 784, 1120
 PANEL_ROT90 = 1
 
+# The mat hides the edges of the panel. Pixels hidden on each side of the portrait
+# canvas, measured on the hung frame 2026-12-07 against the Peak to Creek render
+# (cartouche top border y=10 just hidden, its right border x=774 just hidden, the
+# scale bar's "0.5 mi" text ending at y=1080 just visible, left edge flush).
+# Art can run under the mat; text, QR codes and anything important stay inside SAFE.
+MAT_LEFT, MAT_TOP, MAT_RIGHT, MAT_BOTTOM = 0, 20, 12, 37
+SAFE_PAD = 14
+SAFE = (MAT_LEFT + SAFE_PAD, MAT_TOP + SAFE_PAD, W - MAT_RIGHT - SAFE_PAD, H - MAT_BOTTOM - SAFE_PAD)  # x0, y0, x1, y1
+
 # ---------------------------------------------------------------- patterns
 
 

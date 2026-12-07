@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 
 import contourpy
+import segno
 import numpy as np
 from PIL import Image, ImageDraw
 
@@ -22,7 +23,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from trailmap import dem, osm  # noqa: E402
 from trailmap.geo import Viewport, bbox_of, haversine_m, line_length_m  # noqa: E402
 from trailmap.palette import BLACK, BLUE, GREEN, INKS, RED, WHITE, YELLOW, palette_bytes  # noqa: E402
-from trailmap.render import H, W, Units, area_rings, bayer_mask, climb, sample_line  # noqa: E402
+from trailmap.render import H, MAT_BOTTOM, MAT_LEFT, MAT_RIGHT, MAT_TOP, SAFE, W, Units, area_rings, bayer_mask, climb, sample_line  # noqa: E402
 from trailmap.text import font  # noqa: E402
 
 CACHE = ROOT / "cache"
@@ -161,48 +162,104 @@ def stats(t: Trail):
 # ---------------------------------------------------------------- styles
 
 
+def qr_tile(url: str, module: int = 3, border: int = 2) -> np.ndarray:
+    """Black-on-white QR code as an ink array (white quiet zone included)."""
+    q = segno.make(url, error="m", micro=False)
+    m = np.array([[bool(v) for v in row] for row in q.matrix], dtype=bool)
+    m = np.pad(m, border, constant_values=False)
+    m = np.kron(m, np.ones((module, module), dtype=bool))
+    return np.where(m, BLACK, WHITE).astype(np.uint8)
+
+
+def source_url(spec: dict) -> str:
+    if spec.get("link"):
+        return spec["link"]
+    r = spec["route"]
+    kind = "relation" if "relation" in r else "way"
+    return f"https://www.openstreetmap.org/{kind}/{r[kind]}"
+
+
 def ridgelines(t: Trail) -> Image.Image:
-    """Stacked elevation slices, Unknown-Pleasures style, white on black."""
-    vp, ctx, elev, elev_s, sea = t.area(W, H, pad=0.22)
+    """Stacked elevation slices, white on black; title block with the trail's own
+    profile drawn as one more red ridgeline, and a QR code to the source."""
+    x0, y0, x1, y1 = SAFE
+    block_top = y1 - 200  # title block
+    vp, ctx, elev, elev_s, sea = t.area(W, block_top + 40, pad=0.2)
     img, d = canvas_img(np.full((H, W), BLACK))
-    rows = 78
-    top, bottom = 150, H - 190
+    rows = 74
+    top, bottom = 140, block_top - 10
     gap = (bottom - top) / rows
     lo, hi = np.percentile(elev_s, 1), elev_s.max()
     k = gap * 9 / max(hi - lo, 1)
     xs = np.arange(0, W, 2)
+    eh, ew = elev_s.shape
     route = vp.pts(t.main)
 
     def lift(x, y):
-        yi, xi = int(np.clip(y, 0, H - 1)), int(np.clip(x, 0, W - 1))
+        yi, xi = int(np.clip(y, 0, eh - 1)), int(np.clip(x, 0, ew - 1))
         return y - k * max(elev_s[yi, xi] - lo, 0)
 
     prev_y = -1e9
     for r in range(rows + 1):
-        y0 = top + r * gap
-        yi = int(np.clip(y0, 0, H - 1))
-        # route pieces that lie between the previous row and this one go behind this row
-        seg = [(x, lift(x, y)) for x, y in route if prev_y <= y < y0]
+        yr = top + r * gap
+        yi = int(np.clip(yr, 0, eh - 1))
         for a, b in zip(route, route[1:]):
-            if prev_y <= (a[1] + b[1]) / 2 < y0:
+            if prev_y <= (a[1] + b[1]) / 2 < yr:
                 d.line([(a[0], lift(*a)), (b[0], lift(*b))], fill=RED, width=5)
-        ys = [y0 - k * max(elev_s[yi, int(x)] - lo, 0) for x in xs]
-        poly = list(zip(xs, ys)) + [(W, H), (0, H)]
-        d.polygon(poly, fill=BLACK)
+        ys = [yr - k * max(elev_s[yi, int(x)] - lo, 0) for x in xs]
+        d.polygon(list(zip(xs, ys)) + [(W, H), (0, H)], fill=BLACK)
         on_sea = sea[yi, xs]
         for i in range(len(xs) - 1):
-            d.line([(xs[i], ys[i]), (xs[i + 1], ys[i + 1])], fill=BLUE if on_sea[i] else WHITE, width=2 if not on_sea[i] else 1)
-        prev_y = y0
-        del seg
+            d.line([(xs[i], ys[i]), (xs[i + 1], ys[i + 1])], fill=BLUE if on_sea[i] else WHITE, width=1 if on_sea[i] else 2)
+        prev_y = yr
     for (x, y), c in ((route[0], YELLOW), (route[-1], WHITE)):
         dot(d, x, lift(x, y), 6, c, outline=BLACK, ow=2)
+    d.rectangle((0, block_top, W, H), fill=BLACK)
 
-    dist, gain, _ = stats(t)
-    d.rectangle((0, H - 170, W, H), fill=BLACK)
-    text(d, (W / 2, H - 140), t.spec["title"].upper(), 54, "Heavy", WHITE, track=14, anchor="mt")
-    text(d, (W / 2, H - 70), f"{t.start_name.upper()}  —  {t.end_name.upper()}", 17, "Demi Bold", WHITE, track=5, anchor="mt")
-    text(d, (W / 2, H - 40), f"{dist}   ·   {gain} GAIN", 17, "Demi Bold", YELLOW, track=4, anchor="mt")
+    # Title block: title, places, then the trail's profile as a small red ridgeline
+    dists, e, _ = t.profile()
+    gain = climb(e)
+    feet = e * 3.28084
+    qr = qr_tile(source_url(t.spec))
+    qs = qr.shape[0]
+    tx = x0 + 22
+    text(d, (tx, block_top + 22), t.spec["title"].upper(), 40, "Heavy", WHITE, track=9)
+    text(d, (tx + 2, block_top + 76), f"{t.start_name.upper()}  —  {t.end_name.upper()}", 13, "Demi Bold", WHITE, track=4)
+    px0, px1 = tx + 2, x1 - qs - 34
+    py1, ph = y1 - 34, 54
+    fx = px0 + (px1 - px0) * dists / dists[-1]
+    fy = py1 - ph * (feet - feet.min()) / max(feet.max() - feet.min(), 1)
+    d.polygon(list(zip(fx, fy)) + [(px1, py1), (px0, py1)], fill=BLACK)
+    for x in range(int(px0), int(px1), 4):  # faint stipple under the curve
+        j = int(np.searchsorted(fx, x))
+        for y in range(int(fy[min(j, len(fy) - 1)]) + 4, int(py1), 4):
+            d.point((x, y), fill=WHITE)
+    d.line(list(zip(fx, fy)), fill=RED, width=3)
+    d.line((px0, py1, px1, py1), fill=WHITE, width=1)
+    i = int(np.argmax(feet))
+    d.ellipse((fx[i] - 3, fy[i] - 3, fx[i] + 3, fy[i] + 3), fill=WHITE)
+    text(d, (fx[i] + 8, fy[i] - 2), f"{feet[i]:,.0f} FT", 11, "Demi Bold", WHITE, track=1.5, anchor="lm")
+    text(d, (px0, py1 + 8), f"{U.dist(t.length).upper()}", 11, "Demi Bold", YELLOW, track=2)
+    text(d, (px1, py1 + 8), f"{U.elev(gain).upper()} GAIN", 11, "Demi Bold", YELLOW, track=2, anchor="ra")
+
+    a = np.asarray(img).copy()
+    qx, qy = x1 - qs, y1 - qs
+    a[qy : qy + qs, qx : qx + qs] = qr
+    img, d = canvas_img(a)
+    text(d, (qx + qs / 2, qy - 8), "MAP", 10, "Demi Bold", WHITE, track=3, anchor="mb")
     return img
+
+
+def framed(rgb: Image.Image) -> Image.Image:
+    """Preview with the mat drawn over the hidden edges."""
+    out = rgb.copy()
+    d = ImageDraw.Draw(out)
+    mat = (238, 236, 228)
+    for box in ((0, 0, W, MAT_TOP), (0, H - MAT_BOTTOM, W, H), (0, 0, MAT_LEFT, H), (W - MAT_RIGHT, 0, W, H)):
+        if box[2] > box[0] and box[3] > box[1]:
+            d.rectangle((box[0], box[1], box[2] - 1, box[3] - 1), fill=mat)
+    d.rectangle((MAT_LEFT, MAT_TOP, W - MAT_RIGHT - 1, H - MAT_BOTTOM - 1), outline=(200, 197, 186))
+    return out
 
 
 def topo(t: Trail) -> Image.Image:
@@ -441,6 +498,7 @@ def main():
         s.putpalette(palette_bytes(sim=True))
         s = s.convert("RGB")
         s.save(out / f"{name}.png")
+        framed(s).save(out / f"{name}.framed.png")
         img.save(out / f"{name}.index.png")
         tiles.append(s)
         print("ok", out / f"{name}.png")
