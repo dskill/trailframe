@@ -212,8 +212,9 @@ def ridgelines(t: Trail) -> Image.Image:
     trend = dem.blur(elev_s, 45)
     detail = elev_s - trend
     spread = max(float(np.percentile(np.abs(detail[~sea]), 99)) if (~sea).any() else 1.0, 1.0)
-    lift_px = gap * 2.5 * np.clip((elev_s - lo) / max(hi - lo, 1), 0, 1) + gap * 5 * detail / spread
-    lift_px = np.where(sea, 0, np.maximum(lift_px, 0))
+    # No clipping: valleys dip below their row instead of flattening out.
+    lift_px = gap * 6 * (elev_s - lo) / max(hi - lo, 1) + gap * 3.5 * detail / spread
+    lift_px = np.where(sea, 0, lift_px)
     xs = np.arange(0, W, 2)
     eh, ew = elev_s.shape
     route = vp.pts(t.main)
@@ -271,7 +272,6 @@ def ridgelines(t: Trail) -> Image.Image:
     qx, qy = x1 - qs, y1 - qs
     a[qy : qy + qs, qx : qx + qs] = qr
     img, d = canvas_img(a)
-    text(d, (qx + qs / 2, qy - 8), "MAP", 10, "Demi Bold", WHITE, track=3, anchor="mb")
     return img
 
 
