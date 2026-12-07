@@ -339,6 +339,11 @@ the battery leads gives the real sleep current).
   Front: 0.6 mm locating pocket for the panel (active area centered for the mat).
   Through-window for the ribbon fold + HAT (generous: hole positions unmeasured).
   RLCD on M2 standoffs beside it, countersunk under the panel. Back: RLCD outline, up arrow.
+- [ ] **Mat covers some pixels** (mounted 2026-12-06): measure the mat window (or how many
+  mm it hides on each side) and add a safe-area inset to the renderer so the cartouche,
+  scale bar and credits stay visible; re-render.
+- [ ] **Bumpers + hanging**: the RLCD stands ~1/4" proud of the frame's back. Bumpers of
+  that depth at the bottom corners (printed or stacked felt) plus a hanger that clears it.
 - [ ] Test-fit: panel in pocket, HAT through the window (then tighten it), frame clips
   still close over 3 mm, wall bumpers at the bottom corners (~stack depth) so it hangs flat.
 
