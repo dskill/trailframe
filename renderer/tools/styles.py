@@ -1,6 +1,7 @@
 """Style exploration: one route rendered several ways, to pick a direction.
 
-    cd renderer && uv run python tools/styles.py specs/bay-area/dipsea.json
+    cd renderer && uv run python tools/styles.py ../content/dipsea/entry.json
+    uv run python tools/styles.py --export ridgelines ../content/*/entry.json   # frame + site files
 
 Writes out/styles/<slug>/<style>.png (simulated panel colors, 784x1120) and a
 contact sheet. Uses the same cache as the main renderer (no new downloads for a
@@ -183,12 +184,16 @@ def qr_tile(url: str, module: int = 3, border: int = 3, dark: bool = True) -> np
     return np.kron(ink, np.ones((module, module), dtype=np.uint8))
 
 
-def source_url(t: "Trail") -> str:
-    """spec "link" if given, else the OSM relation, else an OSM map centered on the route."""
-    spec = t.spec
-    if spec.get("link"):
-        return spec["link"]
-    r = spec["route"]
+SITE = json.loads((ROOT.parent / "content" / "site.json").read_text())
+
+
+def page_url(t: "Trail") -> str:
+    """The entry's page on the site (what the QR code opens)."""
+    return SITE["base_url"] + t.spec["id"].split("/")[-1] + "/"
+
+
+def osm_url(t: "Trail") -> str:
+    r = t.spec["route"]
     if "relation" in r:
         return f"https://www.openstreetmap.org/relation/{r['relation']}"
     w, s_, e, n = bbox_of(t.segs)
@@ -242,10 +247,10 @@ def ridgelines(t: Trail) -> Image.Image:
 
     # Title block: title, places, then the trail's profile as a small red ridgeline
     dists, e, _ = t.profile()
-    gain = climb(e)
+    gain = climb(smoothed(e, 1 / 400))  # raw DEM noise (bridges, cliffs) inflates gain
     win = max(1, len(e) // 160)  # smooth DEM noise (bridges, cliffs) for the small chart
     feet = np.convolve(np.pad(e, win, mode="edge"), np.ones(2 * win + 1) / (2 * win + 1), mode="valid") * 3.28084
-    qr = qr_tile(source_url(t))
+    qr = qr_tile(page_url(t))
     qs = qr.shape[0]
     tx = x0 + 22
     text(d, (tx, block_top + 22), t.spec["title"].upper(), 40, "Heavy", WHITE, track=9)
@@ -510,24 +515,69 @@ STYLES = {
 }
 
 
+def smoothed(e: np.ndarray, frac: float = 1 / 160) -> np.ndarray:
+    win = max(1, int(len(e) * frac))
+    return np.convolve(np.pad(e, win, mode="edge"), np.ones(2 * win + 1) / (2 * win + 1), mode="valid")
+
+
 def export(t: Trail, img: Image.Image, style: str) -> Path:
-    """map.bin + meta.json + thumb.png for upload, in out/<style>/<id>/."""
-    from trailmap.render import pack_4bpp, write_thumb
+    """For the frame: map.bin + meta.json + thumb.png. For the site: site.json + poster.png.
+    All in out/<style>/<id>/."""
+    from trailmap.render import VERSION, pack_4bpp, write_thumb
 
     out = ROOT / "out" / style / t.spec["id"]
     out.mkdir(parents=True, exist_ok=True)
     (out / "map.bin").write_bytes(pack_4bpp(np.asarray(img)))
     write_thumb(img, out / "thumb.png")
-    meta = json.loads((ROOT / "out" / t.spec["id"] / "meta.json").read_text())
-    dists, e, _ = t.profile()
-    meta.update(
-        style=style,
-        distance_m=round(t.length),
-        elevation_gain_m=round(climb(e)),
-        profile_m=np.interp(np.linspace(0, len(e) - 1, 64), np.arange(len(e)), e).round(1).tolist(),
-        link=source_url(t),
-    )
+    poster = img.copy()
+    poster.putpalette(palette_bytes(sim=True))
+    poster.convert("RGB").save(out / "poster.png", optimize=True)
+
+    spec = t.spec
+    dists, e, pts = t.profile()
+    es = smoothed(e)
+    gain = climb(smoothed(e, 1 / 400))  # raw DEM noise (bridges, cliffs) inflates gain
+    vertical = float(e.max() - e.min())
+    meta = {
+        "id": spec["id"],
+        "collection": spec.get("collection"),
+        "title": spec["title"],
+        "subtitle": spec.get("subtitle", ""),
+        "activity": spec.get("activity", "hike"),
+        "distance_m": round(t.length),
+        "elevation_gain_m": round(vertical if t.ski else gain),
+        "days": spec.get("days"),
+        "note": spec.get("note", ""),
+        "profile_m": np.interp(np.linspace(0, len(es) - 1, 64), np.arange(len(es)), es).round(1).tolist(),
+        "link": page_url(t),
+        "style": style,
+        "sources": ["© OpenStreetMap contributors (ODbL)", "Terrain: Mapzen Terrain Tiles (USGS, SRTM, and others)"],
+        "renderer_version": VERSION,
+    }
     (out / "meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False))
+
+    n = min(240, len(es))
+    idx = np.linspace(0, len(es) - 1, n).round().astype(int)
+    route = sample_line(t.main, max(10.0, t.length / 500))
+    site = {
+        **{k: spec.get(k) for k in ("id", "kind", "collection", "title", "subtitle", "activity", "days", "note", "links")},
+        "slug": spec["id"].split("/")[-1],
+        "places": t.places,
+        "start_name": t.start_name,
+        "end_name": t.end_name,
+        "distance_m": round(t.length),
+        "gain_m": round(gain),
+        "vertical_m": round(vertical),
+        "high_m": round(float(es.max())),
+        "low_m": round(float(es.min())),
+        "profile": [[round(float(dists[i])), round(float(es[i]), 1)] for i in idx],
+        "route": [[round(lon, 5), round(lat, 5)] for lon, lat in route],
+        "start": [round(t.main[0][0], 5), round(t.main[0][1], 5)],
+        "end": [round(t.main[-1][0], 5), round(t.main[-1][1], 5)],
+        "osm_url": osm_url(t),
+        "page_url": page_url(t),
+    }
+    (out / "site.json").write_text(json.dumps(site, ensure_ascii=False))
     return out
 
 

@@ -1057,9 +1057,9 @@ static void handleUpdateUpload() {
 
 static const char *MCP_INSTRUCTIONS =
     "Trail frame: a 9.7-inch 6-color e-paper wall map, hung in portrait (maps are drawn 784x1120), with a small back panel. "
-    "Maps are made ONLY with the renderer in Drew's lydia-birthday-2026 repo (renderer/): write a spec "
-    "renderer/specs/<collection>/<slug>.json, run `uv run trailmap render <spec>`, look at "
-    "out/<id>/preview_panel.png, then upload it with the command from the add_map_instructions tool. "
+    "Maps are made ONLY with the renderer in Drew's trailframe repo: write content/<slug>/entry.json, "
+    "run `cd renderer && uv run python tools/styles.py --export ridgelines ../content/<slug>/entry.json`, look at "
+    "out/ridgelines/<id>/preview_framed.png, then upload it with the command from the add_map_instructions tool. "
     "Never create map images any other way (no AI image generation: it invents geography). "
     "Use list_maps and get_map_preview to compare with existing maps and avoid duplicates. "
     "show_map takes about 50 s, during which the frame does not answer. "
@@ -1152,12 +1152,12 @@ static void mcpCallTool(const String &name, JsonObject args, JsonObject result) 
   } else if (name == "add_map_instructions") {
     String ip = WiFi.localIP().toString();
     mcpText(result,
-            "1. In the lydia-birthday-2026 repo, write renderer/specs/<collection>/<slug>.json (copy an existing spec; "
-            "route by OSM relation id or ways_named + bbox).\n"
-            "2. cd renderer && uv run trailmap render specs/<collection>/<slug>.json\n"
-            "3. Check out/<collection>/<slug>/preview_panel.png.\n"
+            "1. In the trailframe repo, write content/<slug>/entry.json (copy an existing one; "
+            "route by OSM relation id or ways_named + bbox; id = <collection>/<slug>).\n"
+            "2. cd renderer && uv run python tools/styles.py --export ridgelines ../content/<slug>/entry.json\n"
+            "3. Check out/ridgelines/<collection>/<slug>/preview_framed.png. Rebuild the site: python3 site/build.py\n"
             "4. Upload (use -4: macOS is slow resolving .local over IPv6):\n"
-            "   D=out/<collection>/<slug>; curl -4 -F map.bin=@$D/map.bin -F meta.json=@$D/meta.json "
+            "   D=out/ridgelines/<collection>/<slug>; curl -4 -F map.bin=@$D/map.bin -F meta.json=@$D/meta.json "
             "-F thumb.png=@$D/thumb.png \"http://" +
                 ip + "/maps?code=" + pairCode + "&id=<collection>/<slug>\"\n"
                                                 "5. Then show_map to display it.");

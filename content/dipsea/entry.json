@@ -1,0 +1,22 @@
+{
+  "id": "bay-area/dipsea",
+  "kind": "route",
+  "collection": "bay-area",
+  "title": "Dipsea Trail",
+  "subtitle": "Mill Valley to Stinson Beach · Marin",
+  "activity": "hike",
+  "route": {
+    "relation": 1709551
+  },
+  "note": "",
+  "links": [
+    {
+      "label": "Dipsea Trail on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Dipsea_Trail"
+    },
+    {
+      "label": "The Dipsea Race",
+      "url": "https://www.dipsea.org/"
+    }
+  ]
+}

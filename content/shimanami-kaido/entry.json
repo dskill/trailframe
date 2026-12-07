@@ -1,0 +1,23 @@
+{
+  "id": "japan/shimanami-kaido",
+  "kind": "route",
+  "collection": "japan",
+  "title": "Shimanami Kaido",
+  "subtitle": "Onomichi to Imabari · Seto Inland Sea",
+  "activity": "bike-tour",
+  "days": 2,
+  "route": {
+    "relation": 2236106
+  },
+  "note": "",
+  "links": [
+    {
+      "label": "Shimanami Kaido on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Shimanami_Kaido"
+    },
+    {
+      "label": "Shimanami cycling guide (official)",
+      "url": "https://shimanami-cycle.or.jp/"
+    }
+  ]
+}

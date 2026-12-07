@@ -1,9 +1,0 @@
-{
-  "id": "ski/whistler-peak-to-creek",
-  "collection": "ski",
-  "title": "Peak to Creek",
-  "subtitle": "Whistler Mountain · British Columbia",
-  "activity": "ski",
-  "route": {"ways_named": "^Peak to Creek - (Upper|Lower)$", "bbox": [-123.05, 50.0, -122.85, 50.15]},
-  "note": ""
-}

@@ -1,0 +1,9 @@
+{
+  "name": "Trailframe",
+  "base_url": "https://dskill.github.io/trailframe/",
+  "collections": {
+    "bay-area": "Bay Area",
+    "ski": "Ski",
+    "japan": "Japan"
+  }
+}

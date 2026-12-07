@@ -1,0 +1,28 @@
+{
+  "id": "ski/peak-to-creek",
+  "kind": "route",
+  "collection": "ski",
+  "title": "Peak to Creek",
+  "subtitle": "Whistler Mountain · British Columbia",
+  "activity": "ski",
+  "route": {
+    "ways_named": "^Peak to Creek - (Upper|Lower)$",
+    "bbox": [
+      -123.05,
+      50.0,
+      -122.85,
+      50.15
+    ]
+  },
+  "note": "",
+  "links": [
+    {
+      "label": "Whistler Blackcomb",
+      "url": "https://www.whistlerblackcomb.com/"
+    },
+    {
+      "label": "Whistler Blackcomb on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Whistler_Blackcomb"
+    }
+  ]
+}

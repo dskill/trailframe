@@ -98,6 +98,6 @@ After `Panel asleep and powered off`, unplug everything: the image stays.
 
 ```
 cd renderer
-uv run trailmap render specs/bay-area/dipsea.json
+uv run trailmap render ../content/dipsea/entry.json
 uv run python tools/bin_to_header.py out/bay-area/dipsea/map.bin ../firmware/epd-test/map_dipsea.h MAP_DIPSEA
 ```
