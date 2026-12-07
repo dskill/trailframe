@@ -3,7 +3,78 @@
   "base_url": "https://dskill.github.io/trailframe/",
   "collections": {
     "bay-area": "Bay Area",
+    "japan": "Japan",
+    "whistler": "Whistler Blackcomb",
+    "palisades": "Palisades Tahoe",
+    "snoqualmie": "Summit at Snoqualmie"
+  },
+  "areas": {
+    "bay-area": [
+      "Marin",
+      "Point Reyes",
+      "San Francisco",
+      "Peninsula",
+      "South Bay",
+      "East Bay"
+    ],
+    "japan": [
+      "Seto Inland Sea",
+      "Kansai",
+      "Kanto",
+      "Hokkaido",
+      "Chubu",
+      "Shikoku",
+      "Chugoku"
+    ],
+    "whistler": [
+      "Whistler Mountain",
+      "Blackcomb Mountain"
+    ],
+    "palisades": [
+      "Palisades",
+      "Alpine Meadows"
+    ],
+    "snoqualmie": [
+      "Alpental",
+      "Summit West",
+      "Summit Central",
+      "Summit East"
+    ]
+  },
+  "activities": {
+    "hike": "Hike",
+    "mtb": "Mountain bike",
     "ski": "Ski",
-    "japan": "Japan"
+    "bike-tour": "Bike tour"
+  },
+  "difficulty": {
+    "easy": "Easy",
+    "moderate": "Moderate",
+    "hard": "Hard",
+    "expert": "Expert"
+  },
+  "tags": {
+    "coast": "Coast",
+    "beach": "Beach",
+    "redwoods": "Redwoods",
+    "summit": "Summit",
+    "waterfall": "Waterfall",
+    "lake": "Lake",
+    "island": "Island",
+    "ridge": "Ridgeline",
+    "wildflowers": "Wildflowers",
+    "wildlife": "Wildlife",
+    "views": "Big views",
+    "history": "History",
+    "bridges": "Bridges",
+    "flowy": "Flowy singletrack",
+    "technical": "Technical",
+    "fire-road": "Fire roads",
+    "bowl": "Bowl",
+    "chute": "Chute",
+    "groomer": "Groomer",
+    "trees": "Tree skiing",
+    "glacier": "Glacier",
+    "classic": "Classic"
   }
 }

@@ -184,8 +184,7 @@ def render(spec: dict, out_root: Path, cache: Path) -> Path:
     units = Units(imperial=spec.get("units", "imperial") == "imperial")
 
     # 1. Route geometry
-    route_data = osm.parse(osm.overpass(osm.route_query(spec["route"]), cache))
-    segs, route_tags = osm.route_segments(route_data)
+    segs, route_tags = osm.load_route(spec["route"], cache)
     if not segs:
         raise RuntimeError(f"no route geometry for {spec['id']}")
     chains = osm.stitch(segs)

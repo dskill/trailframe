@@ -1,10 +1,19 @@
 {
-  "id": "ski/peak-to-creek",
+  "id": "whistler/peak-to-creek",
   "kind": "route",
-  "collection": "ski",
+  "collection": "whistler",
+  "area": "Whistler Mountain",
+  "activity": "ski",
   "title": "Peak to Creek",
   "subtitle": "Whistler Mountain · British Columbia",
-  "activity": "ski",
+  "loop": false,
+  "out_and_back": false,
+  "difficulty": "moderate",
+  "tags": [
+    "groomer",
+    "classic",
+    "views"
+  ],
   "route": {
     "ways_named": "^Peak to Creek - (Upper|Lower)$",
     "bbox": [
@@ -14,7 +23,6 @@
       50.15
     ]
   },
-  "note": "",
   "links": [
     {
       "label": "Whistler Blackcomb",
@@ -24,5 +32,7 @@
       "label": "Whistler Blackcomb on Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Whistler_Blackcomb"
     }
-  ]
+  ],
+  "note": "",
+  "source": "OSM ways 'Peak to Creek - Upper/Lower'; Whistler Blackcomb lists 11 km. TODO: OSM pieces don't connect, only 5.4 km found"
 }

@@ -131,6 +131,39 @@ def route_query(sel: dict) -> str:
     raise ValueError(f"unknown route selector: {sel}")
 
 
+BROUTER_URL = "https://brouter.de/brouter"
+
+
+def brouter(via: list, profile: str, cache: Path) -> Coords:
+    """Route through waypoints along OSM ways with BRouter (cached). Waypoints should
+    sit on the intended trails (taken from OSM features), so the router can't wander."""
+    lonlats = "|".join(f"{lon:.6f},{lat:.6f}" for lon, lat in via)
+    key = hashlib.sha1(f"{profile}|{lonlats}".encode()).hexdigest()[:16]
+    path = cache / "brouter" / f"{key}.json"
+    if not path.exists():
+        r = requests.get(
+            BROUTER_URL,
+            params={"lonlats": lonlats, "profile": profile, "alternativeidx": 0, "format": "geojson"},
+            headers={"User-Agent": USER_AGENT},
+            timeout=120,
+        )
+        r.raise_for_status()
+        if not r.text.lstrip().startswith("{"):
+            raise RuntimeError(f"BRouter: {r.text.strip()[:200]}")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(r.text)
+    gj = json.loads(path.read_text())
+    return [(c[0], c[1]) for c in gj["features"][0]["geometry"]["coordinates"]]
+
+
+def load_route(sel: dict, cache: Path) -> tuple[list[Coords], dict]:
+    """Route geometry for any selector: {"relation": id}, {"ways_named": re, "bbox": ...},
+    or {"via": [[lon, lat], ...], "profile": "hiking-mountain" | "mtb" | "trekking"}."""
+    if "via" in sel:
+        return [brouter(sel["via"], sel.get("profile", "hiking-mountain"), cache)], {}
+    return route_segments(parse(overpass(route_query(sel), cache)))
+
+
 def route_segments(data: OsmData) -> tuple[list[Coords], dict]:
     """All way geometry of a route (deduplicated by way id) plus the top relation's tags."""
     seen: set[int] = set()

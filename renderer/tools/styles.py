@@ -39,14 +39,11 @@ U = Units()
 class Trail:
     def __init__(self, spec: dict):
         self.spec = spec
-        data = osm.parse(osm.overpass(osm.route_query(spec["route"]), CACHE))
-        self.segs, _ = osm.route_segments(data)
+        self.segs, _ = osm.load_route(spec["route"], CACHE)
         self.main = max(osm.stitch(self.segs), key=line_length_m)
         self.length = line_length_m(self.main)
         self.ski = spec.get("activity") == "ski"
-        # Context (lakes, peaks) once, for the main renderer's viewport: already cached
-        vp0 = Viewport.fit(bbox_of(self.segs), W, H, pad=0.12, min_span_m=3000)
-        self.ctx = osm.parse(osm.overpass(osm.context_query(vp0.lonlat_bbox, osm.detail_for(vp0.ground_width_m)), CACHE))
+        self._ctx = None
         sub = spec.get("subtitle", "").split(" · ")[0]
         self.start_name, _, self.end_name = sub.partition(" to ")
         parts = spec.get("subtitle", "").split(" · ")
@@ -55,6 +52,14 @@ class Trail:
             d, e, _ = self.profile()
             if e[0] < e[-1]:
                 self.main = self.main[::-1]
+
+    @property
+    def ctx(self):
+        """Context (lakes, peaks) for the main renderer's viewport: fetched on first use."""
+        if self._ctx is None:
+            vp0 = Viewport.fit(bbox_of(self.segs), W, H, pad=0.12, min_span_m=3000)
+            self._ctx = osm.parse(osm.overpass(osm.context_query(vp0.lonlat_bbox, osm.detail_for(vp0.ground_width_m)), CACHE))
+        return self._ctx
 
     def area(self, w: int, h: int, pad: float = 0.12, min_span_m: float = 3000):
         """Viewport, elevation grids, sea mask and context for a w x h map area."""

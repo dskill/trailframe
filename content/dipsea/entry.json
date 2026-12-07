@@ -2,13 +2,22 @@
   "id": "bay-area/dipsea",
   "kind": "route",
   "collection": "bay-area",
-  "title": "Dipsea Trail",
-  "subtitle": "Mill Valley to Stinson Beach · Marin",
+  "area": "Marin",
   "activity": "hike",
+  "title": "Dipsea Trail",
+  "subtitle": "Mill Valley to Stinson Beach · Mt Tamalpais",
+  "loop": false,
+  "out_and_back": false,
+  "difficulty": "hard",
+  "tags": [
+    "coast",
+    "redwoods",
+    "views",
+    "classic"
+  ],
   "route": {
     "relation": 1709551
   },
-  "note": "",
   "links": [
     {
       "label": "Dipsea Trail on Wikipedia",
@@ -18,5 +27,7 @@
       "label": "The Dipsea Race",
       "url": "https://www.dipsea.org/"
     }
-  ]
+  ],
+  "note": "",
+  "source": "OSM relation 1709551 (Dipsea Race route); dipsea.org lists the race course as 7.4 mi"
 }
