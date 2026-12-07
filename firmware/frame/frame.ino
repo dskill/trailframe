@@ -62,7 +62,7 @@
 #include "display_bsp.h"
 #include "secrets.h"
 
-#define FW_VERSION "0.5.4"
+#define FW_VERSION "0.5.5"
 
 static const char *HOSTNAME = "trailframe";
 static const char *MAP_ROOT = "/frame/maps";
@@ -1191,8 +1191,7 @@ static void rotateMap() {
 static uint32_t secondsToNextWake() {
   if (!clockSet()) return WAKE_INTERVAL_S;
   time_t t = time(nullptr);
-  uint32_t s = WAKE_INTERVAL_S - (uint32_t)(t % WAKE_INTERVAL_S) + 5;
-  return s < 60 ? s + WAKE_INTERVAL_S : s;
+  return WAKE_INTERVAL_S - (uint32_t)(t % WAKE_INTERVAL_S) + 5;  // 5 s past the hour, even if that's soon
 }
 
 static void goToSleep() {
