@@ -334,15 +334,21 @@ the battery leads gives the real sleep current).
   8×6 in × 3 mm, glued to the frame's backing board; RLCD on M2 brass standoffs
   (holes countersunk on the glue side for flat-head M2), wire slot under the RLCD,
   optional corner screws. Test fit, then decide laser-cut vs printed for the final.
-- [ ] Backing board (frame's own, or laser-cut): window for the HAT + folded ribbon,
-  hole under the plate's wire slot, wall bumpers so it hangs flat.
+- [x] **8×10 portrait backing board** (2026-12-06): `enclosure/backing_board.py` →
+  `enclosure/out/backing_board.stl`, 202.5×253×3 mm (fits the X1C's 256 mm bed, no brim).
+  Front: 0.6 mm locating pocket for the panel (active area centered for the mat).
+  Through-window for the ribbon fold + HAT (generous: hole positions unmeasured).
+  RLCD on M2 standoffs beside it, countersunk under the panel. Back: RLCD outline, up arrow.
+- [ ] Test-fit: panel in pocket, HAT through the window (then tighten it), frame clips
+  still close over 3 mm, wall bumpers at the bottom corners (~stack depth) so it hangs flat.
 
 ### TODO: gift
 - [ ] Final content pass, schedule for her (e.g. upcoming trips), gift wrap.
 
 ## 8. Open questions
 
-- Portrait or landscape hanging? (Renderer supports both; default landscape.)
+- ~~Portrait or landscape?~~ **Portrait** (decided 2026-12-06): maps drawn 784×1120, panel
+  turned 90° clockwise with the ribbon on the left (seen from the front).
 - Distances in Japan: miles/feet like everywhere else, or km/m to match signs?
 - Weather: probably not (Wi-Fi is off by default); revisit if wanted.
 - Which personal notes / memories to attach to which trails.

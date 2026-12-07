@@ -9,7 +9,7 @@
 //   The panel returns to Home after 30 s without a press.
 //
 // Maps live on the microSD card: /frame/maps/<collection>/<slug>/
-//   map.bin (1120x784, 4bpp panel codes), meta.json, thumb.png (optional, MCP previews)
+//   map.bin (panel-native 1120x784, 4bpp codes; the renderer draws portrait 784x1120 and rotates), meta.json, thumb.png (optional, MCP previews)
 //
 // Wi-Fi session: joins the network in secrets.h as trailframe.local; turns itself
 // off after 20 idle minutes. HTTP (pairing code via ?code=NNNN or X-Pair-Code,
@@ -955,7 +955,7 @@ static void handleUpdateUpload() {
 // ------------------------------------------------------------------ MCP
 
 static const char *MCP_INSTRUCTIONS =
-    "Trail frame: a 9.7-inch 6-color e-paper wall map (1120x784) with a small back panel. "
+    "Trail frame: a 9.7-inch 6-color e-paper wall map, hung in portrait (maps are drawn 784x1120), with a small back panel. "
     "Maps are made ONLY with the renderer in Drew's lydia-birthday-2026 repo (renderer/): write a spec "
     "renderer/specs/<collection>/<slug>.json, run `uv run trailmap render <spec>`, look at "
     "out/<id>/preview_panel.png, then upload it with the command from the add_map_instructions tool. "

@@ -1,4 +1,4 @@
-"""Render one map spec into a 6-ink 1120×784 image plus metadata."""
+"""Render one map spec into a 6-ink portrait 784×1120 image plus metadata."""
 
 import json
 import math
@@ -10,13 +10,17 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from . import dem, osm
-from .caption import write_caption
 from .geo import Viewport, bbox_of, haversine_m, line_length_m
 from .palette import BLACK, BLUE, GREEN, INKS, RED, WHITE, YELLOW, palette_bytes
 from .text import Placer, font, font_for
 
-VERSION = "0.1.0"
-W, H = 1120, 784
+VERSION = "0.2.0"
+# The frame hangs in portrait. Maps are drawn at 784x1120; map.bin is in the panel's
+# native 1120x784 order, so pack_4bpp rotates. The panel is mounted turned 90° clockwise
+# (seen from the front), ribbon cable on the left; np.rot90(k=1) maps portrait to native.
+# If maps come out upside down on the frame, use PANEL_ROT90 = 3.
+W, H = 784, 1120
+PANEL_ROT90 = 1
 
 # ---------------------------------------------------------------- patterns
 
@@ -423,13 +427,12 @@ def render(spec: dict, out_root: Path, cache: Path) -> Path:
         "renderer_version": VERSION,
     }
     (out_dir / "meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False))
-    write_caption(out_dir, meta, imperial=units.imperial)
     return out_dir
 
 
 def write_thumb(img: Image.Image, path: Path) -> None:
-    """280x196 preview as a small palette PNG (served to agents over MCP)."""
-    small = img.convert("RGB").resize((280, 196), Image.Resampling.BOX)
+    """196x280 preview as a small palette PNG (served to agents over MCP)."""
+    small = img.convert("RGB").resize((196, 280), Image.Resampling.BOX)
     small.quantize(colors=32, method=Image.Quantize.MEDIANCUT).save(path, optimize=True)
 
 
@@ -551,7 +554,9 @@ def draw_scale(draw, vp: Viewport, units: Units, left: bool):
 
 
 def pack_4bpp(indices: np.ndarray) -> bytes:
-    """Two pixels per byte, high nibble first, using the panel's color codes."""
+    """Two pixels per byte, high nibble first, using the panel's color codes, in the
+    panel's native 1120x784 orientation."""
     lut = np.array([ink.code for ink in INKS], dtype=np.uint8)
-    codes = lut[indices]
+    codes = lut[np.rot90(indices, PANEL_ROT90)]
+    assert codes.shape == (784, 1120), codes.shape
     return ((codes[:, 0::2] << 4) | codes[:, 1::2]).astype(np.uint8).tobytes()
