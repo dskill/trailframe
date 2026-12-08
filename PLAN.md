@@ -373,6 +373,10 @@ ETA6098 + TPS63020 and only supports the 13.3" panel; e-Paper ESP32 Driver Board
 0.7 mA without its LED (forum.arduino.cc/t/1198944). Proven option: Seeed XIAO ESP32-S3, 13.4 uA
 measured (qoitech.com/blog/esp32-s3-c3-c6-sleep-power-consumption) wired to the HAT, plus a small
 e-paper as the back panel. Keep HAT RST low in sleep (its level shifter draws otherwise).
+XIAO variants (Seeed wiki table, 3.8 V deep sleep): ESP32-S3 14 uA (forum-measured ~9 uA), Plus 33.5 uA,
+**Sense 3 mA** (camera LDOs always on, PWDN tied to 3V3; ~1 month on our cell, so skip it). Plain SD
+breakouts idle ~2 mA: switch the SD (and HAT) power with a load switch from one GPIO.
+Sources: wiki.seeedstudio.com/xiao_esp32s3_getting_started, forum.seeedstudio.com/t/271258, /t/274705, /t/276753
 Travel run (2026-12-08 ~08:00 onward): left as is (fw 0.7.1, rotate=daily, panel off, lp=15), battery 48%,
 expected to run flat in ~2-3 days; the time-to-empty in /log gives the average current.
 Battery is a DMEGC INR18650-26E (2600 mAh nominal, 2500 min). At ~0.8%/h that is roughly
