@@ -345,6 +345,15 @@ Changed at Drew's request (2026-12-07 ~13:15): `panel_sleep=off` (always blank i
 a faster signal against today's 10:00-12:52 panel-on data (~7.5 mV/h). Switch to `alt`
 or `keep` afterwards.
 
+**Result of test 1 (2026-12-08, log `notes/power-2026-12-08.csv`):** 17:00 → 07:00, Wi-Fi off,
+panel off, lp=15, one refresh at 06:00: 3.900 → 3.843 V at wake = **~4.1 mV/h**, about 0.8%/h.
+The 06-07 night (hourly refreshes, panel on, lp=0) was ~4.2 mV/h. So the RLCD, the codecs,
+the amp, the SD lines and GPIO0 together change nothing, and refreshes are a small share:
+nearly all the drain is sleep current from something firmware doesn't control (~6 days per
+charge). Next, physical checks: unplug the e-paper HAT for a night, look for a lit LED in a
+dark room, then the SD card out. If the HAT is it, switch its 3V3 with a load switch/MOSFET
+driven by a GPIO.
+
 **If the drain looks too high, things to try:** wake every 3–6 h instead of hourly (the
 daily map only needs one wake); skip the RLCD redraw on timer wakes; check whether the
 RLCD in low-power mode or the SD card dominates sleep current (a USB power meter on
