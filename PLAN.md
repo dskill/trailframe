@@ -381,6 +381,12 @@ Sources: wiki.seeedstudio.com/xiao_esp32s3_getting_started, forum.seeedstudio.co
 charge; v2 (later, swapped in after the birthday) = XIAO ESP32-S3 (base or Plus) + switched SD/HAT, ~1 year.**
 The firmware only stays awake for a USB host (SOF frames), so a power bank lets it sleep normally. The bank
 must stay on at ~15-20 mA (always-on / low-current mode); check by the log holding ~4.1-4.2 V for days.
+**v2 board pick (2026-12-08): ESP32-S3 PowerFeather V2** (docs.powerfeather.dev; Elecrow/Tindie). Deep sleep
+~19-24 uA measured with a PPK2 on battery; switchable 3V3 rail (1 A) to power the HAT + SD only during refresh;
+MAX17260 fuel gauge (real battery %); BQ25628E charger, 18650 profiles; 23 GPIO; 8 MB flash + 2 MB PSRAM;
+JST PH battery lead. No microSD: add a 3.3 V SPI breakout on the switched rail. Waveshare's ESP32-S3 catalog
+has no board with a stated low sleep current (survey 2026-12-08); XIAO ESP32-S3 (14 uA) is the runner-up
+(only 11 pins, needs its own load switch and battery divider).
 Travel run (2026-12-08 ~08:00 onward): left as is (fw 0.7.1, rotate=daily, panel off, lp=15), battery 48%,
 expected to run flat in ~2-3 days; the time-to-empty in /log gives the average current.
 Battery is a DMEGC INR18650-26E (2600 mAh nominal, 2500 min). At ~0.8%/h that is roughly
