@@ -367,6 +367,12 @@ Correction (2026-12-08): the timer idea is NOT simple. The board won't start fro
 Test: USB unplugged, pull and reinsert the battery, press KEY. If it wakes, a timer could pulse KEY;
 if not, any switch must sit after the protection and latch (trace cut). So (a) the pin-13 mod is first
 choice; also lift R41 if the battery LED glows in sleep.
+Alternatives researched (2026-12-08): no Waveshare board has a proven low sleep current. PhotoPainter
+(AXP2101) users report ~2-2.8 mA (trmnl-firmware PR #737); ESP32-S3-ePaper-13.3E6 uses the same
+ETA6098 + TPS63020 and only supports the 13.3" panel; e-Paper ESP32 Driver Board measured 1.4 mA,
+0.7 mA without its LED (forum.arduino.cc/t/1198944). Proven option: Seeed XIAO ESP32-S3, 13.4 uA
+measured (qoitech.com/blog/esp32-s3-c3-c6-sleep-power-consumption) wired to the HAT, plus a small
+e-paper as the back panel. Keep HAT RST low in sleep (its level shifter draws otherwise).
 Travel run (2026-12-08 ~08:00 onward): left as is (fw 0.7.1, rotate=daily, panel off, lp=15), battery 48%,
 expected to run flat in ~2-3 days; the time-to-empty in /log gives the average current.
 Battery is a DMEGC INR18650-26E (2600 mAh nominal, 2500 min). At ~0.8%/h that is roughly
