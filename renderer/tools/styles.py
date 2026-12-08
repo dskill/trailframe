@@ -30,6 +30,9 @@ from trailmap.render import H, MAT_BOTTOM, MAT_LEFT, MAT_RIGHT, MAT_TOP, SAFE, W
 from trailmap.text import font  # noqa: E402
 
 CACHE = ROOT / "cache"
+NO_CONTEXT = "--no-context" in sys.argv
+if NO_CONTEXT:
+    sys.argv.remove("--no-context")
 U = Units()
 
 
@@ -55,7 +58,10 @@ class Trail:
 
     @property
     def ctx(self):
-        """Context (lakes, peaks) for the main renderer's viewport: fetched on first use."""
+        """Context (lakes, peaks) for the main renderer's viewport: fetched on first use.
+        With --no-context (Overpass busy), an empty set: maps render without lakes."""
+        if self._ctx is None and NO_CONTEXT:
+            self._ctx = osm.OsmData()
         if self._ctx is None:
             vp0 = Viewport.fit(bbox_of(self.segs), W, H, pad=0.12, min_span_m=3000)
             self._ctx = osm.parse(osm.overpass(osm.context_query(vp0.lonlat_bbox, osm.detail_for(vp0.ground_width_m)), CACHE))
