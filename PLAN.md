@@ -362,6 +362,9 @@ VSYS: RT9193 LDO for A3V3 (~90 uA), BAT_ADC divider 200k+100k (~13 uA), and a ba
 (R31 1.2k + LED + R41 1k via Q5 AO3400) worth checking by eye. Fix options: (a) lift
 TPS63020 pin 13 and tie it to GND (fine-pitch VSON); (b) a TPL5110-style timer that cuts
 battery power between wakes; (c) feed 3V3 from our own low-Iq regulator.
+Battery is a DMEGC INR18650-26E (2600 mAh nominal, 2500 min). At ~0.8%/h that is roughly
+15-20 mA, more than the 6-7 mA reported, so something besides the TPS63020 may also draw
+(LED, HAT): keep the LED and HAT checks. A bigger cell can't fix it (best 18650s ~3500 mAh).
 
 **If the drain looks too high, things to try:** wake every 3–6 h instead of hourly (the
 daily map only needs one wake); skip the RLCD redraw on timer wakes; check whether the
