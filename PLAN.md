@@ -362,6 +362,13 @@ VSYS: RT9193 LDO for A3V3 (~90 uA), BAT_ADC divider 200k+100k (~13 uA), and a ba
 (R31 1.2k + LED + R41 1k via Q5 AO3400) worth checking by eye. Fix options: (a) lift
 TPS63020 pin 13 and tie it to GND (fine-pitch VSON); (b) a TPL5110-style timer that cuts
 battery power between wakes; (c) feed 3V3 from our own low-Iq regulator.
+Correction (2026-12-08): the timer idea is NOT simple. The board won't start from battery alone
+(issue #2): either the S8261 protection needs a charger to re-enable, or the U3 power latch needs KEY.
+Test: USB unplugged, pull and reinsert the battery, press KEY. If it wakes, a timer could pulse KEY;
+if not, any switch must sit after the protection and latch (trace cut). So (a) the pin-13 mod is first
+choice; also lift R41 if the battery LED glows in sleep.
+Travel run (2026-12-08 ~08:00 onward): left as is (fw 0.7.1, rotate=daily, panel off, lp=15), battery 48%,
+expected to run flat in ~2-3 days; the time-to-empty in /log gives the average current.
 Battery is a DMEGC INR18650-26E (2600 mAh nominal, 2500 min). At ~0.8%/h that is roughly
 15-20 mA, more than the 6-7 mA reported, so something besides the TPS63020 may also draw
 (LED, HAT): keep the LED and HAT checks. A bigger cell can't fix it (best 18650s ~3500 mAh).
