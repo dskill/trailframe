@@ -365,6 +365,12 @@ battery power between wakes; (c) feed 3V3 from our own low-Iq regulator.
 Battery is a DMEGC INR18650-26E (2600 mAh nominal, 2500 min). At ~0.8%/h that is roughly
 15-20 mA, more than the 6-7 mA reported, so something besides the TPS63020 may also draw
 (LED, HAT): keep the LED and HAT checks. A bigger cell can't fix it (best 18650s ~3500 mAh).
+Sources:
+- 6-7 mA deep sleep report: https://github.com/waveshareteam/ESP32-S3-RLCD-4.2/issues/10
+- Won't start from battery until USB is plugged in once (protection circuit; matters for a
+  timer that cuts power): https://github.com/waveshareteam/ESP32-S3-RLCD-4.2/issues/2
+- Board schematic: https://files.waveshare.com/wiki/ESP32-S3-RLCD-4.2/ESP32-S3-RLCD-4.2-schematic.pdf
+- Bare 9.7" Spectra 6 panel standby <0.01 uA: https://www.waveshare.com/9.7inch-e-paper-e.htm
 
 **If the drain looks too high, things to try:** wake every 3–6 h instead of hourly (the
 daily map only needs one wake); skip the RLCD redraw on timer wakes; check whether the
