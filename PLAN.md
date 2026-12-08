@@ -354,6 +354,15 @@ charge). Next, physical checks: unplug the e-paper HAT for a night, look for a l
 dark room, then the SD card out. If the HAT is it, switch its 3V3 with a load switch/MOSFET
 driven by a GPIO.
 
+**Likely cause found (2026-12-08, schematic):** the board's 3.3 V buck-boost U13 TPS63020 has
+EN, VINA and **PS/SYNC tied to VIN**. PS/SYNC high turns its power-save mode off (forced PWM),
+which costs a few mA at no load, whatever the firmware does. Another owner reports 6-7 mA
+in deep sleep (waveshareteam/ESP32-S3-RLCD-4.2 issue #10, no Waveshare reply). Also on
+VSYS: RT9193 LDO for A3V3 (~90 uA), BAT_ADC divider 200k+100k (~13 uA), and a battery LED
+(R31 1.2k + LED + R41 1k via Q5 AO3400) worth checking by eye. Fix options: (a) lift
+TPS63020 pin 13 and tie it to GND (fine-pitch VSON); (b) a TPL5110-style timer that cuts
+battery power between wakes; (c) feed 3V3 from our own low-Iq regulator.
+
 **If the drain looks too high, things to try:** wake every 3–6 h instead of hourly (the
 daily map only needs one wake); skip the RLCD redraw on timer wakes; check whether the
 RLCD in low-power mode or the SD card dominates sleep current (a USB power meter on
