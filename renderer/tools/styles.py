@@ -164,6 +164,11 @@ def text(d, xy, s, size, style="Demi Bold", fill=BLACK, track=0.0, anchor="la"):
     return total
 
 
+def tracked_width(d, s, size, style, track) -> float:
+    f = font(size, style)
+    return sum(d.textlength(c, font=f) for c in s) + track * max(len(s) - 1, 0)
+
+
 def route_line(d, pts, color, width, casing=None, casing_w=0):
     if casing is not None:
         d.line(pts, fill=casing, width=width + casing_w * 2, joint="curve")
@@ -217,7 +222,7 @@ def ridgelines(t: Trail) -> Image.Image:
     """Stacked elevation slices, white on black; title block with the trail's own
     profile drawn as one more red ridgeline, and a QR code to the source."""
     x0, y0, x1, y1 = SAFE
-    block_top = y1 - 200  # title block
+    block_top = y1 - title_layout(t)["block_h"]  # title block (taller when the title wraps)
     vp, ctx, elev, elev_s, sea = t.area(W, block_top + 40, pad=0.2)
     img, d = canvas_img(np.full((H, W), BLACK))
     rows = 74
@@ -259,6 +264,46 @@ def ridgelines(t: Trail) -> Image.Image:
     return title_block(img, t, block_top)
 
 
+def _wrap(d, s_, size, style, track, room):
+    words, lines, cur = s_.split(), [], ""
+    for w_ in words:
+        nxt = (cur + " " + w_).strip()
+        if cur and tracked_width(d, nxt, size, style, track) > room:
+            lines.append(cur)
+            cur = w_
+        else:
+            cur = nxt
+    return lines + [cur]
+
+
+def title_layout(t: "Trail") -> dict:
+    """Fit the title and places line beside the QR code: shrink a little, then wrap.
+    Returns the lines, sizes and how tall the title block must be."""
+    x0, y0, x1, y1 = SAFE
+    d = ImageDraw.Draw(Image.new("P", (1, 1)))
+    qs = qr_tile(page_url(t)).shape[0]
+    room = x1 - qs - 28 - (x0 + 22)
+    title = t.spec["title"].upper()
+    ts, tlines = 40, [title]
+    while ts > 30 and tracked_width(d, title, ts, "Heavy", 9 * ts / 40) > room:
+        ts -= 1
+    if tracked_width(d, title, ts, "Heavy", 9 * ts / 40) > room:
+        ts = 32
+        tlines = _wrap(d, title, ts, "Heavy", 9 * ts / 40, room)
+        while len(tlines) > 2 or any(tracked_width(d, ln, ts, "Heavy", 9 * ts / 40) > room for ln in tlines):
+            ts -= 1
+            tlines = _wrap(d, title, ts, "Heavy", 9 * ts / 40, room)
+    parts = t.places.upper().split("  —  ")
+    places, ps = t.places.upper(), 13
+    while ps > 11 and tracked_width(d, places, ps, "Demi Bold", 4 * ps / 13) > room:
+        ps -= 1
+    if tracked_width(d, places, ps, "Demi Bold", 4 * ps / 13) > room and not t.end_name and len(parts) > 1:
+        places = parts[0]  # drop the park name, keep the route
+    plines = _wrap(d, places, ps, "Demi Bold", 4 * ps / 13, room)[:2]
+    h = 22 + len(tlines) * ts * 1.2 + 14 - ts * 0.2 + len(plines) * (ps + 6) + 104
+    return {"title": tlines, "ts": ts, "places": plines, "ps": ps, "block_h": max(200, int(math.ceil(h)))}
+
+
 def title_block(img: Image.Image, t: "Trail", block_top: int) -> Image.Image:
     """Black band at the bottom: title, places, the trail's profile as a small red
     ridgeline, distance + gain, and the QR code to the entry's page."""
@@ -275,8 +320,15 @@ def title_block(img: Image.Image, t: "Trail", block_top: int) -> Image.Image:
     qr = qr_tile(page_url(t))
     qs = qr.shape[0]
     tx = x0 + 22
-    text(d, (tx, block_top + 22), t.spec["title"].upper(), 40, "Heavy", WHITE, track=9)
-    text(d, (tx + 2, block_top + 76), t.places.upper(), 13, "Demi Bold", WHITE, track=4)
+    lay = title_layout(t)
+    y = block_top + 22
+    for line in lay["title"]:
+        text(d, (tx, y), line, lay["ts"], "Heavy", WHITE, track=9 * lay["ts"] / 40)
+        y += lay["ts"] * 1.2
+    y += 14 - lay["ts"] * 0.2
+    for line in lay["places"]:
+        text(d, (tx + 2, y), line, lay["ps"], "Demi Bold", WHITE, track=4 * lay["ps"] / 13)
+        y += lay["ps"] + 6
     px0, px1 = tx + 2, x1 - qs - 34
     py1, ph = y1 - 34, 54
     fx = px0 + (px1 - px0) * dists / dists[-1]
@@ -569,7 +621,7 @@ def night_route(d, vp, t, width=5):
 def night_tiles(t: Trail) -> Image.Image:
     """The website's Leaflet view: OSM tiles, greyscale + inverted (the same CSS
     filter), dithered to black/white; water kept as blue."""
-    block_top = SAFE[3] - 200
+    block_top = SAFE[3] - title_layout(t)["block_h"]
     vp, ctx, elev, elev_s, sea = t.area(W, block_top + 30, pad=0.14)
     rgb = osm_tiles(vp)
     r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
@@ -598,7 +650,7 @@ PATHS = {"track", "path", "footway", "bridleway", "cycleway", "steps"}
 def night_vector(t: Trail, relief: bool = False) -> Image.Image:
     """Our own dark map from OSM vectors: grey (dithered) land cover, white roads,
     dotted trails, blue water, cream labels."""
-    block_top = SAFE[3] - 200
+    block_top = SAFE[3] - title_layout(t)["block_h"]
     MH = block_top + 30
     vp, ctx, elev, elev_s, sea = t.area(W, MH, pad=0.14)
     canvas = np.full((H, W), BLACK, dtype=np.uint8)

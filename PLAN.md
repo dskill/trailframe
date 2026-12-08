@@ -380,9 +380,12 @@ the battery leads gives the real sleep current).
   Front: 0.6 mm locating pocket for the panel (active area centered for the mat).
   Through-window for the ribbon fold + HAT (generous: hole positions unmeasured).
   RLCD on M2 standoffs beside it, countersunk under the panel. Back: RLCD outline, up arrow.
-- [ ] **Mat covers some pixels** (mounted 2026-12-06): measure the mat window (or how many
-  mm it hides on each side) and add a safe-area inset to the renderer so the cartouche,
-  scale bar and credits stay visible; re-render.
+- [x] **Mat covers some pixels**: measured 2026-12-07 against the Peak to Creek render;
+  the mat hides 0/20/12/37 px (left/top/right/bottom) of the 784x1120 canvas
+  (`MAT_*` and `SAFE` in renderer/src/trailmap/render.py). Text and QR stay inside SAFE.
+- [ ] **Dark mat** (Drew, 2026-12-07): the white mat out-contrasts the e-paper. Replace with
+  black or charcoal (black-core mat board, so the bevel isn't a white line). Keep the same
+  window size and position so the SAFE numbers still hold, or re-measure after.
 - [x] **French cleat + spacers** (2026-12-07): `enclosure/cleat.py` → `cleat_frame.stl`,
   `cleat_wall.stl`, `spacer.stl` (×2). 12 mm off the wall; #4×1" screws into the moulding.
 - [ ] Print and hang: the RLCD stands ~1/4" proud of the frame's back. Frame: 3/4"
