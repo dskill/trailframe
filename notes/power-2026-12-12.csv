@@ -1,0 +1,837 @@
+time,uptime_s,boot,event,battery_mv,battery_pct,usb,detail
+,0,1,boot,4107,90,1,reset prev_awake_s=0 fw=0.5.0
+,37,1,sleep,4113,91,0,3600s
+,0,2,wake,4107,90,1,key prev_awake_s=37
+,4,2,wifi-start,4113,91,1,
+,8,2,wifi-on,4113,91,1,192.168.50.80
+2026-12-06 14:13:38,1,1,boot,4083,87,0,restart prev_awake_s=0 fw=0.5.1
+2026-12-06 14:13:38,2,1,wifi-start,4080,87,0,
+2026-12-06 14:13:39,3,1,wifi-on,4083,87,0,192.168.50.80
+2026-12-06 14:13:39,3,1,ota-verified,4086,87,0,0.5.1
+2026-12-06 14:14:25,1,1,boot,4074,86,0,restart prev_awake_s=0 fw=0.5.2
+2026-12-06 14:14:25,2,1,wifi-start,4074,86,0,
+2026-12-06 14:14:26,3,1,wifi-on,4080,87,0,192.168.50.80
+2026-12-06 14:14:26,3,1,ota-verified,4086,87,0,0.5.2
+2026-12-06 14:14:27,4,1,setting,4077,86,0,rotate=hourly
+2026-12-06 14:15:58,94,1,wifi-off,4080,87,0,
+2026-12-06 14:16:27,124,1,sleep,4080,87,0,2618s
+2026-12-06 14:57:45,0,2,wake,4050,82,0,key prev_awake_s=124
+2026-12-06 14:57:47,2,2,wifi-start,4053,82,0,
+2026-12-06 14:57:49,3,2,wifi-on,4050,82,0,192.168.50.80
+2026-12-06 14:58:32,1,1,boot,4053,82,0,restart prev_awake_s=0 fw=0.5.3
+2026-12-06 14:58:33,2,1,wifi-start,4053,82,0,
+2026-12-06 14:58:34,3,1,wifi-on,4053,82,0,192.168.50.80
+2026-12-06 14:58:34,3,1,ota-verified,4056,83,0,0.5.3
+2026-12-06 14:58:34,3,1,setting,4053,82,0,rotate=hourly
+2026-12-06 15:08:34,603,1,awake,4053,82,0,
+2026-12-06 15:18:34,1203,1,wifi-off,4050,82,0,
+2026-12-06 15:18:34,1203,1,sleep,4050,82,0,2491s
+2026-12-06 15:55:52,0,2,wake,4035,80,0,key prev_awake_s=1203
+2026-12-06 15:55:53,0,2,rotate,4044,81,0,ski/whistler-peak-to-creek
+2026-12-06 15:55:53,0,2,show-start,4044,81,0,ski/whistler-peak-to-creek
+2026-12-06 15:56:44,52,2,show-done,4041,81,0,51s
+2026-12-06 15:57:06,73,2,wifi-start,4035,80,0,
+2026-12-06 15:57:07,74,2,wifi-on,4038,80,0,192.168.50.80
+2026-12-06 15:58:02,1,1,boot,4035,80,0,restart prev_awake_s=0 fw=0.5.4
+2026-12-06 15:58:02,2,1,wifi-start,4035,80,0,
+2026-12-06 15:58:03,3,1,wifi-on,4038,80,0,192.168.50.80
+2026-12-06 15:58:04,3,1,ota-verified,4041,81,0,0.5.4
+2026-12-06 15:59:24,84,1,wifi-off,4041,81,0,
+2026-12-06 15:59:54,113,1,sleep,4041,81,0,3611s until 17:00
+2026-12-06 16:01:26,0,2,wake,4035,80,0,key prev_awake_s=113
+2026-12-06 16:01:27,0,2,rotate,4041,81,0,bay-area/dipsea
+2026-12-06 16:01:27,0,2,show-start,4047,82,0,bay-area/dipsea
+2026-12-06 16:02:18,52,2,show-done,4035,80,0,51s
+2026-12-06 16:02:22,55,2,wifi-start,4035,80,0,
+2026-12-06 16:02:23,56,2,wifi-on,4032,79,0,192.168.50.80
+2026-12-06 16:03:00,1,1,boot,4035,80,0,restart prev_awake_s=0 fw=0.5.5
+2026-12-06 16:03:00,2,1,wifi-start,4035,80,0,
+2026-12-06 16:03:02,3,1,wifi-on,4035,80,0,192.168.50.80
+2026-12-06 16:03:02,3,1,ota-verified,4035,80,0,0.5.5
+2026-12-06 16:08:11,1,1,boot,4035,80,0,restart prev_awake_s=0 fw=0.5.5
+2026-12-06 16:08:11,2,1,wifi-start,4035,80,0,
+2026-12-06 16:08:12,3,1,wifi-on,4035,80,0,192.168.50.80
+2026-12-06 16:08:13,3,1,ota-verified,4044,81,0,0.5.5
+2026-12-06 16:08:47,1,1,boot,4035,80,0,restart prev_awake_s=0 fw=0.6.0
+2026-12-06 16:08:47,2,1,wifi-start,4035,80,0,
+2026-12-06 16:08:48,3,1,wifi-on,4038,80,0,192.168.50.80
+2026-12-06 16:08:48,3,1,ota-verified,4041,81,0,0.6.0
+2026-12-06 16:08:49,3,1,setting,4038,80,0,rotate=5min
+2026-12-06 16:09:42,57,1,wifi-off,4041,81,0,
+2026-12-06 16:09:45,60,1,rotate,4041,81,0,japan/shimanami-kaido
+2026-12-06 16:09:45,60,1,show-start,4047,82,0,japan/shimanami-kaido
+2026-12-06 16:10:37,111,1,show-done,4038,80,0,51s
+2026-12-06 16:10:45,120,1,rotate,4035,80,0,ski/whistler-peak-to-creek
+2026-12-06 16:10:45,120,1,show-start,4038,80,0,ski/whistler-peak-to-creek
+2026-12-06 16:11:30,165,1,show-done,4035,80,0,45s
+2026-12-06 16:12:00,195,1,sleep,4038,80,0,185s until 16:15
+2026-12-06 16:15:06,0,2,wake,4032,79,0,timer prev_awake_s=195
+2026-12-06 16:15:06,0,2,rotate,4038,80,0,bay-area/dipsea
+2026-12-06 16:15:06,0,2,show-start,4041,81,0,bay-area/dipsea
+2026-12-06 16:15:57,51,2,show-done,4035,80,0,51s
+2026-12-06 16:15:58,52,2,sleep,4032,79,0,247s until 16:20
+2026-12-06 16:16:30,0,3,wake,4032,79,0,key prev_awake_s=52
+2026-12-06 16:16:33,3,3,wifi-start,4035,80,0,
+2026-12-06 16:16:35,4,3,wifi-on,4023,78,0,192.168.50.80
+2026-12-06 16:20:17,227,3,show-start,4038,80,0,ski/whistler-peak-to-creek
+2026-12-06 16:21:08,278,3,show-done,4035,80,0,51s
+2026-12-06 16:22:02,332,3,setting,4035,80,0,rotate=hourly
+2026-12-06 16:22:05,335,3,wifi-off,4032,79,0,
+2026-12-06 16:22:08,339,3,rotate,4032,79,0,bay-area/dipsea
+2026-12-06 16:22:09,339,3,show-start,4032,79,0,bay-area/dipsea
+2026-12-06 16:23:00,390,3,show-done,4032,79,0,51s
+2026-12-06 16:23:30,420,3,sleep,4032,79,0,2195s until 17:00
+2026-12-06 17:00:05,0,4,wake,4020,78,0,timer prev_awake_s=420
+2026-12-06 17:00:06,0,4,rotate,4032,79,0,japan/shimanami-kaido
+2026-12-06 17:00:06,0,4,show-start,4032,79,0,japan/shimanami-kaido
+2026-12-06 17:00:57,52,4,show-done,4029,79,0,51s
+2026-12-06 17:00:57,52,4,sleep,4032,79,0,3548s until 18:00
+2026-12-06 18:00:05,0,5,wake,4014,77,0,timer prev_awake_s=52
+2026-12-06 18:00:06,0,5,rotate,4026,78,0,ski/whistler-peak-to-creek
+2026-12-06 18:00:06,0,5,show-start,4026,78,0,ski/whistler-peak-to-creek
+2026-12-06 18:00:57,52,5,show-done,4023,78,0,51s
+2026-12-06 18:00:57,52,5,sleep,4026,78,0,3548s until 19:00
+2026-12-06 19:00:06,0,6,wake,4008,76,0,timer prev_awake_s=52
+2026-12-06 19:00:06,0,6,rotate,4020,78,0,bay-area/dipsea
+2026-12-06 19:00:06,0,6,show-start,4023,78,0,bay-area/dipsea
+2026-12-06 19:00:57,52,6,show-done,4020,78,0,51s
+2026-12-06 19:00:58,52,6,sleep,4020,78,0,3548s until 20:00
+2026-12-06 19:55:08,0,7,wake,4008,76,0,key prev_awake_s=52
+2026-12-06 19:55:24,15,7,show-start,4014,77,0,ski/whistler-peak-to-creek
+2026-12-06 19:56:15,66,7,show-done,4011,76,0,51s
+2026-12-06 19:56:45,96,7,sleep,4011,76,0,200s until 20:00
+2026-12-06 20:00:05,0,8,wake,4008,76,0,timer prev_awake_s=96
+2026-12-06 20:00:05,0,8,rotate,4014,77,0,bay-area/dipsea
+2026-12-06 20:00:06,0,8,show-start,4020,78,0,bay-area/dipsea
+2026-12-06 20:00:57,51,8,show-done,4011,76,0,51s
+2026-12-06 20:00:57,52,8,sleep,4014,77,0,3548s until 21:00
+,0,1,boot,4137,93,0,power-on prev_awake_s=0 fw=0.6.0
+,16,1,show-start,4140,94,0,japan/shimanami-kaido
+,81,1,show-done,4137,93,0,65s
+,122,1,show-start,4020,78,0,ski/whistler-peak-to-creek
+,173,1,show-done,4014,77,0,50s
+,203,1,sleep,4014,77,0,3600s
+,0,1,boot,4077,86,1,power-on prev_awake_s=0 fw=0.6.0
+,17,1,show-start,4014,77,0,japan/shimanami-kaido
+,68,1,show-done,4014,77,0,51s
+,98,1,sleep,4011,76,0,3600s
+,0,2,wake,4005,75,0,key prev_awake_s=98
+,4,2,wifi-start,4005,75,0,
+,5,2,wifi-on,4008,76,0,192.168.50.80
+2026-12-06 21:36:03,187,2,wifi-off,4011,76,0,
+2026-12-06 21:36:40,224,2,rotate,4011,76,0,ski/whistler-peak-to-creek
+2026-12-06 21:36:40,224,2,show-start,4014,77,0,ski/whistler-peak-to-creek
+2026-12-06 21:37:31,276,2,show-done,4008,76,0,51s
+2026-12-06 21:38:01,306,2,sleep,4011,76,0,1324s until 22:00
+2026-12-06 22:00:05,0,3,wake,4002,75,0,timer prev_awake_s=306
+2026-12-06 22:00:06,0,3,rotate,4008,76,0,bay-area/dipsea
+2026-12-06 22:00:06,0,3,show-start,4011,76,0,bay-area/dipsea
+2026-12-06 22:00:57,52,3,show-done,4005,75,0,51s
+2026-12-06 22:00:57,52,3,sleep,4008,76,0,3548s until 23:00
+2026-12-06 23:00:06,0,4,wake,3996,74,0,timer prev_awake_s=52
+2026-12-06 23:00:06,0,4,rotate,4002,75,0,japan/shimanami-kaido
+2026-12-06 23:00:06,0,4,show-start,4005,75,0,japan/shimanami-kaido
+2026-12-06 23:00:57,52,4,show-done,4002,75,0,51s
+2026-12-06 23:00:58,52,4,sleep,4005,75,0,3547s until 00:00
+2026-12-07 00:00:05,0,5,wake,3993,73,0,timer prev_awake_s=52
+2026-12-07 00:00:05,0,5,rotate,3999,74,0,ski/whistler-peak-to-creek
+2026-12-07 00:00:06,0,5,show-start,3996,74,0,ski/whistler-peak-to-creek
+2026-12-07 00:00:57,52,5,show-done,3996,74,0,51s
+2026-12-07 00:00:57,52,5,sleep,3999,74,0,3548s until 01:00
+2026-12-07 01:00:05,0,6,wake,3987,73,0,timer prev_awake_s=52
+2026-12-07 01:00:06,0,6,rotate,3999,74,0,bay-area/dipsea
+2026-12-07 01:00:06,0,6,show-start,3996,74,0,bay-area/dipsea
+2026-12-07 01:00:57,52,6,show-done,3993,73,0,51s
+2026-12-07 01:00:57,52,6,sleep,3993,73,0,3548s until 02:00
+2026-12-07 02:00:05,0,7,wake,3981,72,0,timer prev_awake_s=52
+2026-12-07 02:00:06,0,7,rotate,3990,73,0,japan/shimanami-kaido
+2026-12-07 02:00:06,0,7,show-start,3993,73,0,japan/shimanami-kaido
+2026-12-07 02:00:57,52,7,show-done,3987,73,0,51s
+2026-12-07 02:00:57,52,7,sleep,3990,73,0,3548s until 03:00
+2026-12-07 03:00:06,0,8,wake,3978,71,0,timer prev_awake_s=52
+2026-12-07 03:00:06,0,8,rotate,3990,73,0,ski/whistler-peak-to-creek
+2026-12-07 03:00:06,0,8,show-start,3990,73,0,ski/whistler-peak-to-creek
+2026-12-07 03:00:58,52,8,show-done,3984,72,0,51s
+2026-12-07 03:00:58,52,8,sleep,3984,72,0,3547s until 04:00
+2026-12-07 04:00:05,0,9,wake,3969,70,0,timer prev_awake_s=52
+2026-12-07 04:00:05,0,9,rotate,3984,72,0,bay-area/dipsea
+2026-12-07 04:00:06,0,9,show-start,3984,72,0,bay-area/dipsea
+2026-12-07 04:00:57,52,9,show-done,3981,72,0,51s
+2026-12-07 04:00:57,52,9,sleep,3981,72,0,3548s until 05:00
+2026-12-07 05:00:05,0,10,wake,3966,69,0,timer prev_awake_s=52
+2026-12-07 05:00:06,0,10,rotate,3975,71,0,japan/shimanami-kaido
+2026-12-07 05:00:06,0,10,show-start,3978,71,0,japan/shimanami-kaido
+2026-12-07 05:00:57,52,10,show-done,3972,70,0,51s
+2026-12-07 05:00:57,52,10,sleep,3975,71,0,3548s until 06:00
+2026-12-07 06:00:06,0,11,wake,3963,69,0,timer prev_awake_s=52
+2026-12-07 06:00:06,0,11,rotate,3969,70,0,ski/whistler-peak-to-creek
+2026-12-07 06:00:06,0,11,show-start,3972,70,0,ski/whistler-peak-to-creek
+2026-12-07 06:00:57,52,11,show-done,3969,70,0,51s
+2026-12-07 06:00:58,52,11,sleep,3966,69,0,3547s until 07:00
+2026-12-07 07:00:05,0,12,wake,3960,69,0,timer prev_awake_s=52
+2026-12-07 07:00:05,0,12,rotate,3966,69,0,bay-area/dipsea
+2026-12-07 07:00:06,0,12,show-start,3969,70,0,bay-area/dipsea
+2026-12-07 07:00:57,52,12,show-done,3963,69,0,51s
+2026-12-07 07:00:57,52,12,sleep,3963,69,0,3548s until 08:00
+2026-12-07 07:46:50,0,13,wake,3960,69,0,key prev_awake_s=52
+2026-12-07 07:46:56,5,13,wifi-start,3957,68,0,
+2026-12-07 07:46:57,7,13,wifi-on,3957,68,0,192.168.50.80
+2026-12-07 07:51:39,1,1,boot,3957,68,0,restart prev_awake_s=0 fw=0.6.1
+2026-12-07 07:51:40,2,1,wifi-start,3957,68,0,
+2026-12-07 07:51:41,3,1,wifi-on,3957,68,0,192.168.50.80
+2026-12-07 07:51:41,3,1,ota-verified,3963,69,0,0.6.1
+2026-12-07 08:01:42,603,1,awake,3957,68,0,
+2026-12-07 08:11:42,1203,1,awake,3948,67,0,
+2026-12-07 08:11:46,1208,1,wifi-off,3954,68,0,
+2026-12-07 08:11:46,1208,1,rotate,3957,68,0,japan/shimanami-kaido
+2026-12-07 08:11:46,1208,1,show-start,3954,68,0,japan/shimanami-kaido
+2026-12-07 08:12:37,1259,1,show-done,3951,67,0,51s
+2026-12-07 08:13:07,1289,1,sleep,3954,68,0,2818s until 09:00
+2026-12-07 09:00:06,0,2,wake,3945,66,0,timer prev_awake_s=1289
+2026-12-07 09:00:06,0,2,rotate,3954,68,0,ski/whistler-peak-to-creek
+2026-12-07 09:00:06,0,2,show-start,3945,66,0,ski/whistler-peak-to-creek
+2026-12-07 09:00:58,52,2,show-done,3948,67,0,51s
+2026-12-07 09:00:58,52,2,sleep,3948,67,0,3547s until 10:00
+,1,1,boot,4134,93,0,power-on prev_awake_s=0 fw=0.6.1
+,1,1,boot,4134,93,0,power-on prev_awake_s=0 fw=0.6.1
+,1,1,boot,4038,80,0,power-on prev_awake_s=0 fw=0.6.1
+,32,1,sleep,3948,67,0,3600s
+,0,2,wake,3942,66,0,key prev_awake_s=32
+,3,2,wifi-start,3945,66,0,
+,5,2,wifi-on,3948,67,0,192.168.50.80
+2026-12-07 09:53:00,1,1,boot,3945,66,0,restart prev_awake_s=0 fw=0.7.0 lp=15 i2c=18,40,51,70, es8311=off es7210=off shtc3=sleep
+2026-12-07 09:53:01,2,1,wifi-start,3948,67,0,
+2026-12-07 09:53:02,3,1,wifi-on,3948,67,0,192.168.50.80
+2026-12-07 09:53:02,3,1,ota-verified,3948,67,0,0.7.0
+2026-12-07 09:53:05,6,1,setting,3945,66,0,rotate=5min
+2026-12-07 09:53:10,11,1,setting,3945,66,0,rotate=hourly
+2026-12-07 09:53:59,60,1,wifi-off,3948,67,0,
+2026-12-07 09:53:59,60,1,rotate,3948,67,0,bay-area/dipsea
+2026-12-07 09:54:00,60,1,show-start,3948,67,0,bay-area/dipsea
+2026-12-07 09:54:51,111,1,show-done,3948,67,0,51s
+2026-12-07 09:55:21,141,1,sleep,3948,67,0,284s until 10:00 lp=15
+2026-12-07 10:00:05,0,2,wake,3942,66,0,timer prev_awake_s=141
+2026-12-07 10:00:05,0,2,rotate,3948,67,0,japan/shimanami-kaido
+2026-12-07 10:00:06,0,2,show-start,3945,66,0,japan/shimanami-kaido
+2026-12-07 10:00:57,52,2,show-done,3945,66,0,51s
+2026-12-07 10:00:57,52,2,sleep,3945,66,0,3548s until 11:00 lp=15
+2026-12-07 11:00:05,0,3,wake,3936,65,0,timer prev_awake_s=52
+2026-12-07 11:00:06,0,3,rotate,3948,67,0,ski/whistler-peak-to-creek
+2026-12-07 11:00:06,0,3,show-start,3948,67,0,ski/whistler-peak-to-creek
+2026-12-07 11:00:57,52,3,show-done,3942,66,0,51s
+2026-12-07 11:00:57,52,3,sleep,3936,65,0,3548s until 12:00 lp=15
+2026-12-07 12:00:06,0,4,wake,3927,64,0,timer prev_awake_s=52
+2026-12-07 12:00:06,0,4,rotate,3942,66,0,bay-area/dipsea
+2026-12-07 12:00:06,0,4,show-start,3936,65,0,bay-area/dipsea
+2026-12-07 12:00:57,52,4,show-done,3930,64,0,51s
+2026-12-07 12:00:57,52,4,sleep,3933,64,0,3548s until 13:00 lp=15
+2026-12-07 12:52:32,0,5,wake,3924,63,0,key prev_awake_s=52
+2026-12-07 12:52:34,2,5,wifi-start,3924,63,0,
+2026-12-07 12:52:35,3,5,wifi-on,3927,64,0,192.168.50.80
+2026-12-07 12:54:40,169,5,show-start,3939,65,0,bay-area/dipsea
+2026-12-07 12:55:32,220,5,show-done,3930,64,0,51s
+2026-12-07 12:56:26,275,5,show-start,3936,65,0,japan/shimanami-kaido
+2026-12-07 12:57:18,326,5,show-done,3927,64,0,51s
+2026-12-07 12:59:27,455,5,show-start,3933,64,0,bay-area/dipsea
+2026-12-07 13:00:18,507,5,show-done,3927,64,0,51s
+2026-12-07 13:04:09,1,1,boot,3924,63,0,restart prev_awake_s=0 fw=0.7.1 lp=15 i2c=18,40,51,70, es8311=off es7210=off shtc3=sleep
+2026-12-07 13:04:09,2,1,wifi-start,3924,63,0,
+2026-12-07 13:04:10,3,1,wifi-on,3924,63,0,192.168.50.80
+2026-12-07 13:04:11,3,1,ota-verified,3924,63,0,0.7.1
+2026-12-07 13:04:32,24,1,setting,3924,63,0,rotate=daily
+2026-12-07 13:04:32,24,1,setting,3924,63,0,panel_sleep=alt
+2026-12-07 13:04:32,25,1,show-start,3930,64,0,bay-area/dipsea
+2026-12-07 13:05:24,76,1,show-done,3924,63,0,51s
+2026-12-07 13:08:24,257,1,setting,3921,63,0,panel_sleep=off
+2026-12-07 13:09:43,335,1,wifi-off,3924,63,0,
+2026-12-07 13:10:12,365,1,sleep,3924,63,0,2993s until 14:00 lp=15 panel=off
+2026-12-07 14:00:06,0,2,wake,3915,62,0,timer prev_awake_s=365
+2026-12-07 14:00:06,0,2,sleep,3921,63,0,3599s until 15:00 lp=15 panel=off
+2026-12-07 15:00:05,0,3,wake,3915,62,0,timer prev_awake_s=0
+2026-12-07 15:00:06,0,3,sleep,3912,61,0,3599s until 16:00 lp=15 panel=off
+2026-12-07 15:59:50,0,4,wake,3909,61,0,key prev_awake_s=0
+2026-12-07 15:59:53,3,4,wifi-start,3906,60,0,
+2026-12-07 15:59:55,4,4,wifi-on,3909,61,0,192.168.50.80
+2026-12-07 16:00:16,48,4,show-start,3915,62,0,bay-area/dipsea-n2
+2026-12-07 16:01:07,99,4,show-done,3912,61,0,51s
+2026-12-07 16:04:33,306,4,wifi-off,3915,62,0,
+2026-12-07 16:04:49,321,4,show-start,3918,62,0,bay-area/little-yosemite
+2026-12-07 16:05:40,372,4,show-done,3915,62,0,51s
+2026-12-07 16:06:10,402,4,sleep,3915,62,0,3235s until 17:00 lp=15 panel=off
+2026-12-07 16:46:22,1,5,wake,3900,60,0,key prev_awake_s=402
+2026-12-07 16:46:53,31,5,sleep,3912,61,0,792s until 17:00 lp=15 panel=off
+2026-12-07 17:00:06,1,6,wake,3900,60,0,timer prev_awake_s=31
+2026-12-07 17:00:07,1,6,sleep,3912,61,0,3598s until 18:00 lp=15 panel=off
+2026-12-07 18:00:06,1,7,wake,3882,56,0,timer prev_awake_s=1
+2026-12-07 18:00:07,1,7,sleep,3906,60,0,3598s until 19:00 lp=15 panel=off
+2026-12-07 19:00:06,1,8,wake,3879,55,0,timer prev_awake_s=1
+2026-12-07 19:00:06,1,8,sleep,3888,57,0,3599s until 20:00 lp=15 panel=off
+2026-12-07 20:00:07,1,9,wake,3876,55,0,timer prev_awake_s=1
+2026-12-07 20:00:07,1,9,sleep,3885,56,0,3598s until 21:00 lp=15 panel=off
+2026-12-07 21:00:07,1,10,wake,3876,55,0,timer prev_awake_s=1
+2026-12-07 21:00:07,1,10,sleep,3888,57,0,3598s until 22:00 lp=15 panel=off
+2026-12-07 22:00:07,1,11,wake,3876,55,0,timer prev_awake_s=1
+2026-12-07 22:00:07,1,11,sleep,3879,55,0,3598s until 23:00 lp=15 panel=off
+2026-12-07 23:00:06,1,12,wake,3873,54,0,timer prev_awake_s=1
+2026-12-07 23:00:07,1,12,sleep,3876,55,0,3598s until 00:00 lp=15 panel=off
+2026-12-08 00:00:06,1,13,wake,3870,53,0,timer prev_awake_s=1
+2026-12-08 00:00:07,1,13,sleep,3876,55,0,3598s until 01:00 lp=15 panel=off
+2026-12-08 01:00:06,1,14,wake,3867,53,0,timer prev_awake_s=1
+2026-12-08 01:00:07,1,14,sleep,3873,54,0,3598s until 02:00 lp=15 panel=off
+2026-12-08 02:00:06,1,15,wake,3867,53,0,timer prev_awake_s=1
+2026-12-08 02:00:06,1,15,sleep,3870,53,0,3599s until 03:00 lp=15 panel=off
+2026-12-08 03:00:07,1,16,wake,3861,52,0,timer prev_awake_s=1
+2026-12-08 03:00:07,1,16,sleep,3870,53,0,3598s until 04:00 lp=15 panel=off
+2026-12-08 04:00:07,1,17,wake,3852,50,0,timer prev_awake_s=1
+2026-12-08 04:00:07,1,17,sleep,3867,53,0,3598s until 05:00 lp=15 panel=off
+2026-12-08 05:00:07,1,18,wake,3849,49,0,timer prev_awake_s=1
+2026-12-08 05:00:07,1,18,sleep,3864,52,0,3598s until 06:00 lp=15 panel=off
+2026-12-08 06:00:06,1,19,wake,3846,49,0,timer prev_awake_s=1
+2026-12-08 06:00:07,1,19,rotate,3855,51,0,bay-area/marin-headlands-mtb
+2026-12-08 06:00:07,1,19,show-start,3855,51,0,bay-area/marin-headlands-mtb
+2026-12-08 06:00:58,53,19,show-done,3852,50,0,51s
+2026-12-08 06:00:59,53,19,sleep,3855,51,0,3546s until 07:00 lp=15 panel=off
+2026-12-08 07:00:06,1,20,wake,3843,48,0,timer prev_awake_s=53
+2026-12-08 07:00:06,1,20,sleep,3849,49,0,3599s until 08:00 lp=15 panel=off
+2026-12-08 07:42:16,1,21,wake,3840,48,0,key prev_awake_s=1
+2026-12-08 07:42:21,6,21,wifi-start,3840,48,0,
+2026-12-08 07:42:23,7,21,wifi-on,3843,48,0,192.168.50.80
+2026-12-08 07:44:26,251,21,show-start,3843,48,0,bay-area/little-yosemite
+2026-12-08 07:45:17,302,21,show-done,3846,49,0,51s
+2026-12-08 07:55:17,902,21,awake,3843,48,0,
+2026-12-08 08:03:00,1365,21,setting,3843,48,0,rotate=hourly
+2026-12-08 08:03:05,1370,21,wifi-off,3843,48,0,
+2026-12-08 08:03:20,1385,21,rotate,3840,48,0,bay-area/marin-headlands-mtb
+2026-12-08 08:03:20,1385,21,show-start,3846,49,0,bay-area/marin-headlands-mtb
+2026-12-08 08:04:11,1436,21,show-done,3843,48,0,51s
+2026-12-08 08:04:41,1466,21,sleep,3843,48,0,3324s until 09:00 lp=15 panel=off
+2026-12-08 09:00:07,1,22,wake,3834,46,0,timer prev_awake_s=1466
+2026-12-08 09:00:07,1,22,rotate,3831,46,0,bay-area/marin-headlands-wolf-ridge
+2026-12-08 09:00:07,2,22,show-start,3840,48,0,bay-area/marin-headlands-wolf-ridge
+2026-12-08 09:00:59,53,22,show-done,3834,46,0,51s
+2026-12-08 09:00:59,53,22,sleep,3834,46,0,3546s until 10:00 lp=15 panel=off
+2026-12-08 10:00:06,1,23,wake,3828,45,0,timer prev_awake_s=53
+2026-12-08 10:00:07,1,23,rotate,3834,46,0,bay-area/mission-peak
+2026-12-08 10:00:07,2,23,show-start,3834,46,0,bay-area/mission-peak
+2026-12-08 10:00:58,53,23,show-done,3834,46,0,51s
+2026-12-08 10:00:58,53,23,sleep,3834,46,0,3547s until 11:00 lp=15 panel=off
+2026-12-08 11:00:07,1,24,wake,3825,45,0,timer prev_awake_s=53
+2026-12-08 11:00:07,1,24,rotate,3837,47,0,bay-area/montara-mountain
+2026-12-08 11:00:07,2,24,show-start,3834,46,0,bay-area/montara-mountain
+2026-12-08 11:00:59,53,24,show-done,3831,46,0,51s
+2026-12-08 11:00:59,53,24,sleep,3837,47,0,3546s until 12:00 lp=15 panel=off
+2026-12-08 12:00:06,1,25,wake,3825,45,0,timer prev_awake_s=53
+2026-12-08 12:00:07,1,25,rotate,3825,45,0,bay-area/mori-point
+2026-12-08 12:00:07,2,25,show-start,3834,46,0,bay-area/mori-point
+2026-12-08 12:00:58,53,25,show-done,3825,45,0,51s
+2026-12-08 12:00:58,53,25,sleep,3822,44,0,3547s until 13:00 lp=15 panel=off
+2026-12-08 13:00:07,1,26,wake,3819,43,0,timer prev_awake_s=53
+2026-12-08 13:00:07,1,26,rotate,3828,45,0,bay-area/mt-diablo
+2026-12-08 13:00:07,2,26,show-start,3828,45,0,bay-area/mt-diablo
+2026-12-08 13:00:59,53,26,show-done,3825,45,0,51s
+2026-12-08 13:00:59,53,26,sleep,3825,45,0,3546s until 14:00 lp=15 panel=off
+2026-12-08 14:00:06,1,27,wake,3816,43,0,timer prev_awake_s=53
+2026-12-08 14:00:07,1,27,rotate,3822,44,0,bay-area/mt-diablo-mtb
+2026-12-08 14:00:07,2,27,show-start,3825,45,0,bay-area/mt-diablo-mtb
+2026-12-08 14:00:58,53,27,show-done,3822,44,0,51s
+2026-12-08 14:00:58,53,27,sleep,3822,44,0,3547s until 15:00 lp=15 panel=off
+2026-12-08 15:00:07,1,28,wake,3807,41,0,timer prev_awake_s=53
+2026-12-08 15:00:07,1,28,rotate,3822,44,0,bay-area/mt-tam-east-peak
+2026-12-08 15:00:08,2,28,show-start,3816,43,0,bay-area/mt-tam-east-peak
+2026-12-08 15:00:59,53,28,show-done,3810,42,0,51s
+2026-12-08 15:00:59,53,28,sleep,3810,42,0,3546s until 16:00 lp=15 panel=off
+2026-12-08 16:00:06,1,29,wake,3804,40,0,timer prev_awake_s=53
+2026-12-08 16:00:07,1,29,rotate,3816,43,0,bay-area/muir-woods-ben-johnson
+2026-12-08 16:00:07,2,29,show-start,3813,42,0,bay-area/muir-woods-ben-johnson
+2026-12-08 16:00:58,53,29,show-done,3813,42,0,51s
+2026-12-08 16:00:59,53,29,sleep,3816,43,0,3547s until 17:00 lp=15 panel=off
+2026-12-08 17:00:07,1,30,wake,3804,40,0,timer prev_awake_s=53
+2026-12-08 17:00:07,1,30,rotate,3813,42,0,bay-area/old-railroad-grade-mtb
+2026-12-08 17:00:08,2,30,show-start,3810,42,0,bay-area/old-railroad-grade-mtb
+2026-12-08 17:00:59,53,30,show-done,3807,41,0,51s
+2026-12-08 17:00:59,53,30,sleep,3807,41,0,3546s until 18:00 lp=15 panel=off
+2026-12-08 18:00:06,1,31,wake,3804,40,0,timer prev_awake_s=53
+2026-12-08 18:00:07,1,31,rotate,3807,41,0,bay-area/purisima-creek
+2026-12-08 18:00:07,2,31,show-start,3801,40,0,bay-area/purisima-creek
+2026-12-08 18:00:58,53,31,show-done,3804,40,0,51s
+2026-12-08 18:00:59,53,31,sleep,3807,41,0,3546s until 19:00 lp=15 panel=off
+2026-12-08 19:00:06,1,32,wake,3801,40,0,timer prev_awake_s=53
+2026-12-08 19:00:06,1,32,rotate,3804,40,0,bay-area/redwood-regional
+2026-12-08 19:00:07,2,32,show-start,3810,42,0,bay-area/redwood-regional
+2026-12-08 19:00:58,53,32,show-done,3804,40,0,51s
+2026-12-08 19:00:58,53,32,sleep,3801,40,0,3547s until 20:00 lp=15 panel=off
+2026-12-08 20:00:07,1,33,wake,3798,39,0,timer prev_awake_s=53
+2026-12-08 20:00:07,1,33,rotate,3804,40,0,bay-area/redwood-regional-mtb
+2026-12-08 20:00:07,2,33,show-start,3807,41,0,bay-area/redwood-regional-mtb
+2026-12-08 20:00:59,53,33,show-done,3801,40,0,51s
+2026-12-08 20:00:59,53,33,sleep,3798,39,0,3546s until 21:00 lp=15 panel=off
+2026-12-08 21:00:06,1,34,wake,3795,39,0,timer prev_awake_s=53
+2026-12-08 21:00:07,1,34,rotate,3798,39,0,bay-area/russian-ridge
+2026-12-08 21:00:07,2,34,show-start,3804,40,0,bay-area/russian-ridge
+2026-12-08 21:00:58,53,34,show-done,3798,39,0,51s
+2026-12-08 21:00:58,53,34,sleep,3798,39,0,3547s until 22:00 lp=15 panel=off
+2026-12-08 22:00:07,1,35,wake,3792,38,0,timer prev_awake_s=53
+2026-12-08 22:00:07,1,35,rotate,3798,39,0,bay-area/russian-ridge-mtb
+2026-12-08 22:00:07,2,35,show-start,3798,39,0,bay-area/russian-ridge-mtb
+2026-12-08 22:00:59,53,35,show-done,3795,39,0,51s
+2026-12-08 22:00:59,53,35,sleep,3795,39,0,3546s until 23:00 lp=15 panel=off
+2026-12-08 23:00:06,1,36,wake,3789,37,0,timer prev_awake_s=53
+2026-12-08 23:00:07,1,36,rotate,3795,39,0,bay-area/saratoga-gap-mtb
+2026-12-08 23:00:07,2,36,show-start,3795,39,0,bay-area/saratoga-gap-mtb
+2026-12-08 23:00:58,53,36,show-done,3792,38,0,51s
+2026-12-08 23:00:58,53,36,sleep,3795,39,0,3547s until 00:00 lp=15 panel=off
+2026-12-09 00:00:07,1,37,wake,3786,37,0,timer prev_awake_s=53
+2026-12-09 00:00:07,1,37,rotate,3792,38,0,bay-area/sierra-azul-mtb
+2026-12-09 00:00:07,2,37,show-start,3789,37,0,bay-area/sierra-azul-mtb
+2026-12-09 00:00:59,53,37,show-done,3789,37,0,51s
+2026-12-09 00:00:59,53,37,sleep,3786,37,0,3546s until 01:00 lp=15 panel=off
+2026-12-09 01:00:06,1,38,wake,3783,36,0,timer prev_awake_s=53
+2026-12-09 01:00:07,1,38,rotate,3789,37,0,bay-area/steep-ravine-matt-davis
+2026-12-09 01:00:07,2,38,show-start,3792,38,0,bay-area/steep-ravine-matt-davis
+2026-12-09 01:00:58,53,38,show-done,3786,37,0,51s
+2026-12-09 01:00:58,53,38,sleep,3786,37,0,3547s until 02:00 lp=15 panel=off
+2026-12-09 02:00:07,1,39,wake,3780,36,0,timer prev_awake_s=53
+2026-12-09 02:00:07,1,39,rotate,3786,37,0,bay-area/sweeney-ridge
+2026-12-09 02:00:07,2,39,show-start,3783,36,0,bay-area/sweeney-ridge
+2026-12-09 02:00:59,53,39,show-done,3783,36,0,51s
+2026-12-09 02:00:59,53,39,sleep,3783,36,0,3546s until 03:00 lp=15 panel=off
+2026-12-09 03:00:06,1,40,wake,3774,34,0,timer prev_awake_s=53
+2026-12-09 03:00:07,1,40,rotate,3783,36,0,bay-area/tamarancho-mtb
+2026-12-09 03:00:07,2,40,show-start,3783,36,0,bay-area/tamarancho-mtb
+2026-12-09 03:00:58,53,40,show-done,3780,36,0,51s
+2026-12-09 03:00:58,53,40,sleep,3783,36,0,3547s until 04:00 lp=15 panel=off
+2026-12-09 04:00:07,1,41,wake,3771,34,0,timer prev_awake_s=53
+2026-12-09 04:00:07,1,41,rotate,3780,36,0,bay-area/tennessee-valley
+2026-12-09 04:00:07,2,41,show-start,3777,35,0,bay-area/tennessee-valley
+2026-12-09 04:00:59,53,41,show-done,3780,36,0,51s
+2026-12-09 04:00:59,53,41,sleep,3777,35,0,3546s until 05:00 lp=15 panel=off
+2026-12-09 05:00:06,1,42,wake,3768,33,0,timer prev_awake_s=53
+2026-12-09 05:00:07,1,42,rotate,3777,35,0,bay-area/tilden-mtb
+2026-12-09 05:00:07,2,42,show-start,3774,34,0,bay-area/tilden-mtb
+2026-12-09 05:00:58,53,42,show-done,3771,34,0,51s
+2026-12-09 05:00:58,53,42,sleep,3777,35,0,3547s until 06:00 lp=15 panel=off
+2026-12-09 06:00:07,1,43,wake,3765,33,0,timer prev_awake_s=53
+2026-12-09 06:00:07,1,43,rotate,3771,34,0,bay-area/tomales-point
+2026-12-09 06:00:07,2,43,show-start,3777,35,0,bay-area/tomales-point
+2026-12-09 06:00:59,53,43,show-done,3771,34,0,51s
+2026-12-09 06:00:59,53,43,sleep,3771,34,0,3546s until 07:00 lp=15 panel=off
+2026-12-09 07:00:06,1,44,wake,3759,31,0,timer prev_awake_s=53
+2026-12-09 07:00:07,1,44,rotate,3765,33,0,bay-area/wildcat-peak
+2026-12-09 07:00:07,2,44,show-start,3771,34,0,bay-area/wildcat-peak
+2026-12-09 07:00:58,53,44,show-done,3765,33,0,51s
+2026-12-09 07:00:58,53,44,sleep,3765,33,0,3547s until 08:00 lp=15 panel=off
+2026-12-09 08:00:07,1,45,wake,3759,31,0,timer prev_awake_s=53
+2026-12-09 08:00:07,1,45,rotate,3768,33,0,bay-area/windy-hill
+2026-12-09 08:00:08,2,45,show-start,3765,33,0,bay-area/windy-hill
+2026-12-09 08:00:59,53,45,show-done,3762,32,0,51s
+2026-12-09 08:00:59,53,45,sleep,3765,33,0,3546s until 09:00 lp=15 panel=off
+2026-12-09 09:00:06,1,46,wake,3753,30,0,timer prev_awake_s=53
+2026-12-09 09:00:07,1,46,rotate,3765,33,0,japan/shimanami-kaido
+2026-12-09 09:00:07,2,46,show-start,3768,33,0,japan/shimanami-kaido
+2026-12-09 09:00:58,53,46,show-done,3756,31,0,51s
+2026-12-09 09:00:58,53,46,sleep,3759,31,0,3547s until 10:00 lp=15 panel=off
+2026-12-09 10:00:07,1,47,wake,3750,30,0,timer prev_awake_s=53
+2026-12-09 10:00:07,1,47,rotate,3756,31,0,bay-area/angel-island
+2026-12-09 10:00:07,2,47,show-start,3759,31,0,bay-area/angel-island
+2026-12-09 10:00:59,53,47,show-done,3750,30,0,51s
+2026-12-09 10:00:59,53,47,sleep,3750,30,0,3546s until 11:00 lp=15 panel=off
+2026-12-09 11:00:06,1,48,wake,3747,29,0,timer prev_awake_s=53
+2026-12-09 11:00:07,1,48,rotate,3753,30,0,bay-area/arastradero-mtb
+2026-12-09 11:00:07,2,48,show-start,3756,31,0,bay-area/arastradero-mtb
+2026-12-09 11:00:58,53,48,show-done,3750,30,0,51s
+2026-12-09 11:00:58,53,48,sleep,3747,29,0,3547s until 12:00 lp=15 panel=off
+2026-12-09 12:00:07,1,49,wake,3741,28,0,timer prev_awake_s=53
+2026-12-09 12:00:07,1,49,rotate,3750,30,0,bay-area/bear-valley-arch-rock
+2026-12-09 12:00:07,2,49,show-start,3747,29,0,bay-area/bear-valley-arch-rock
+2026-12-09 12:00:59,53,49,show-done,3750,30,0,51s
+2026-12-09 12:00:59,53,49,sleep,3744,28,0,3546s until 13:00 lp=15 panel=off
+2026-12-09 13:00:06,1,50,wake,3738,27,0,timer prev_awake_s=53
+2026-12-09 13:00:07,1,50,rotate,3750,30,0,bay-area/black-mountain
+2026-12-09 13:00:07,2,50,show-start,3753,30,0,bay-area/black-mountain
+2026-12-09 13:00:58,53,50,show-done,3747,29,0,51s
+2026-12-09 13:00:58,53,50,sleep,3747,29,0,3547s until 14:00 lp=15 panel=off
+2026-12-09 14:00:07,1,51,wake,3732,26,0,timer prev_awake_s=53
+2026-12-09 14:00:07,1,51,rotate,3747,29,0,bay-area/briones-crest
+2026-12-09 14:00:08,2,51,show-start,3750,30,0,bay-area/briones-crest
+2026-12-09 14:00:59,53,51,show-done,3738,27,0,51s
+2026-12-09 14:00:59,53,51,sleep,3741,28,0,3546s until 15:00 lp=15 panel=off
+2026-12-09 15:00:06,1,52,wake,3729,25,0,timer prev_awake_s=53
+2026-12-09 15:00:07,1,52,rotate,3738,27,0,bay-area/briones-mtb
+2026-12-09 15:00:07,2,52,show-start,3738,27,0,bay-area/briones-mtb
+2026-12-09 15:00:58,53,52,show-done,3735,26,0,51s
+2026-12-09 15:00:58,53,52,sleep,3735,26,0,3547s until 16:00 lp=15 panel=off
+2026-12-09 16:00:07,1,53,wake,3726,25,0,timer prev_awake_s=53
+2026-12-09 16:00:07,1,53,rotate,3735,26,0,bay-area/castle-rock
+2026-12-09 16:00:07,2,53,show-start,3732,26,0,bay-area/castle-rock
+2026-12-09 16:00:59,53,53,show-done,3732,26,0,51s
+2026-12-09 16:00:59,53,53,sleep,3726,25,0,3546s until 17:00 lp=15 panel=off
+2026-12-09 17:00:06,1,54,wake,3726,25,0,timer prev_awake_s=53
+2026-12-09 17:00:07,1,54,rotate,3729,25,0,bay-area/cataract-falls
+2026-12-09 17:00:07,2,54,show-start,3735,26,0,bay-area/cataract-falls
+2026-12-09 17:00:58,53,54,show-done,3726,25,0,51s
+2026-12-09 17:00:58,53,54,sleep,3729,25,0,3547s until 18:00 lp=15 panel=off
+2026-12-09 18:00:07,1,55,wake,3720,24,0,timer prev_awake_s=53
+2026-12-09 18:00:07,1,55,rotate,3726,25,0,bay-area/chimney-rock
+2026-12-09 18:00:07,2,55,show-start,3723,24,0,bay-area/chimney-rock
+2026-12-09 18:00:59,53,55,show-done,3726,25,0,51s
+2026-12-09 18:00:59,53,55,sleep,3726,25,0,3546s until 19:00 lp=15 panel=off
+2026-12-09 19:00:06,1,56,wake,3717,23,0,timer prev_awake_s=53
+2026-12-09 19:00:07,1,56,rotate,3726,25,0,bay-area/china-camp-mtb
+2026-12-09 19:00:07,2,56,show-start,3732,26,0,bay-area/china-camp-mtb
+2026-12-09 19:00:58,53,56,show-done,3720,24,0,51s
+2026-12-09 19:00:59,53,56,sleep,3720,24,0,3547s until 20:00 lp=15 panel=off
+2026-12-09 20:00:07,1,57,wake,3717,23,0,timer prev_awake_s=53
+2026-12-09 20:00:07,1,57,rotate,3726,25,0,bay-area/dipsea
+2026-12-09 20:00:08,2,57,show-start,3726,25,0,bay-area/dipsea
+2026-12-09 20:00:59,53,57,show-done,3717,23,0,51s
+2026-12-09 20:00:59,53,57,sleep,3717,23,0,3546s until 21:00 lp=15 panel=off
+2026-12-09 21:00:07,1,58,wake,3714,22,0,timer prev_awake_s=53
+2026-12-09 21:00:07,1,58,rotate,3717,23,0,bay-area/dipsea-n2
+2026-12-09 21:00:07,2,58,show-start,3717,23,0,bay-area/dipsea-n2
+2026-12-09 21:00:58,53,58,show-done,3717,23,0,51s
+2026-12-09 21:00:59,53,58,sleep,3714,22,0,3546s until 22:00 lp=15 panel=off
+2026-12-09 22:00:06,1,59,wake,3708,21,0,timer prev_awake_s=53
+2026-12-09 22:00:06,1,59,rotate,3717,23,0,bay-area/el-corte-de-madera-mtb
+2026-12-09 22:00:07,2,59,show-start,3720,24,0,bay-area/el-corte-de-madera-mtb
+2026-12-09 22:00:58,53,59,show-done,3714,22,0,51s
+2026-12-09 22:00:58,53,59,sleep,3714,22,0,3547s until 23:00 lp=15 panel=off
+2026-12-09 23:00:07,1,60,wake,3705,20,0,timer prev_awake_s=53
+2026-12-09 23:00:07,1,60,rotate,3714,22,0,bay-area/huckleberry
+2026-12-09 23:00:07,2,60,show-start,3717,23,0,bay-area/huckleberry
+2026-12-09 23:00:59,53,60,show-done,3708,21,0,51s
+2026-12-09 23:00:59,53,60,sleep,3711,22,0,3546s until 00:00 lp=15 panel=off
+2026-12-10 00:00:06,1,61,wake,3705,20,0,timer prev_awake_s=53
+2026-12-10 00:00:07,1,61,rotate,3714,22,0,bay-area/lands-end
+2026-12-10 00:00:07,2,61,show-start,3711,22,0,bay-area/lands-end
+2026-12-10 00:00:58,53,61,show-done,3705,20,0,51s
+2026-12-10 00:00:58,53,61,sleep,3705,20,0,3547s until 01:00 lp=15 panel=off
+2026-12-10 01:00:06,1,62,wake,3699,19,0,timer prev_awake_s=53
+2026-12-10 01:00:07,1,62,rotate,3708,21,0,bay-area/little-yosemite
+2026-12-10 01:00:07,2,62,show-start,3708,21,0,bay-area/little-yosemite
+2026-12-10 01:00:58,53,62,show-done,3702,20,0,51s
+2026-12-10 01:00:58,53,62,sleep,3705,20,0,3547s until 02:00 lp=15 panel=off
+2026-12-10 02:00:07,1,63,wake,3696,19,0,timer prev_awake_s=53
+2026-12-10 02:00:07,1,63,rotate,3705,20,0,bay-area/marin-headlands-mtb
+2026-12-10 02:00:08,2,63,show-start,3705,20,0,bay-area/marin-headlands-mtb
+2026-12-10 02:00:59,53,63,show-done,3702,20,0,51s
+2026-12-10 02:00:59,53,63,sleep,3699,19,0,3546s until 03:00 lp=15 panel=off
+2026-12-10 03:00:06,1,64,wake,3696,19,0,timer prev_awake_s=53
+2026-12-10 03:00:07,1,64,rotate,3699,19,0,bay-area/marin-headlands-wolf-ridge
+2026-12-10 03:00:07,2,64,show-start,3699,19,0,bay-area/marin-headlands-wolf-ridge
+2026-12-10 03:00:58,53,64,show-done,3696,19,0,51s
+2026-12-10 03:00:59,53,64,sleep,3699,19,0,3546s until 04:00 lp=15 panel=off
+2026-12-10 04:00:06,1,65,wake,3693,19,0,timer prev_awake_s=53
+2026-12-10 04:00:06,1,65,rotate,3696,19,0,bay-area/mission-peak
+2026-12-10 04:00:07,2,65,show-start,3699,19,0,bay-area/mission-peak
+2026-12-10 04:00:58,53,65,show-done,3693,19,0,51s
+2026-12-10 04:00:58,53,65,sleep,3696,19,0,3547s until 05:00 lp=15 panel=off
+2026-12-10 05:00:07,1,66,wake,3690,19,0,timer prev_awake_s=53
+2026-12-10 05:00:07,1,66,rotate,3696,19,0,bay-area/montara-mountain
+2026-12-10 05:00:07,2,66,show-start,3696,19,0,bay-area/montara-mountain
+2026-12-10 05:00:59,53,66,show-done,3693,19,0,51s
+2026-12-10 05:00:59,53,66,sleep,3696,19,0,3546s until 06:00 lp=15 panel=off
+2026-12-10 06:00:06,1,67,wake,3684,18,0,timer prev_awake_s=53
+2026-12-10 06:00:07,1,67,rotate,3693,19,0,bay-area/mori-point
+2026-12-10 06:00:07,2,67,show-start,3693,19,0,bay-area/mori-point
+2026-12-10 06:00:58,53,67,show-done,3690,19,0,51s
+2026-12-10 06:00:58,53,67,sleep,3693,19,0,3547s until 07:00 lp=15 panel=off
+2026-12-10 07:00:07,1,68,wake,3684,18,0,timer prev_awake_s=53
+2026-12-10 07:00:07,1,68,rotate,3693,19,0,bay-area/mt-diablo
+2026-12-10 07:00:07,2,68,show-start,3693,19,0,bay-area/mt-diablo
+2026-12-10 07:00:59,53,68,show-done,3684,18,0,51s
+2026-12-10 07:00:59,53,68,sleep,3684,18,0,3546s until 08:00 lp=15 panel=off
+2026-12-10 08:00:06,1,69,wake,3684,18,0,timer prev_awake_s=53
+2026-12-10 08:00:07,1,69,rotate,3687,18,0,bay-area/mt-diablo-mtb
+2026-12-10 08:00:07,2,69,show-start,3687,18,0,bay-area/mt-diablo-mtb
+2026-12-10 08:00:58,53,69,show-done,3684,18,0,51s
+2026-12-10 08:00:58,53,69,sleep,3681,18,0,3547s until 09:00 lp=15 panel=off
+2026-12-10 09:00:07,1,70,wake,3681,18,0,timer prev_awake_s=53
+2026-12-10 09:00:07,1,70,rotate,3684,18,0,bay-area/mt-tam-east-peak
+2026-12-10 09:00:07,2,70,show-start,3684,18,0,bay-area/mt-tam-east-peak
+2026-12-10 09:00:58,53,70,show-done,3684,18,0,51s
+2026-12-10 09:00:58,53,70,sleep,3681,18,0,3547s until 10:00 lp=15 panel=off
+2026-12-10 10:00:07,1,71,wake,3675,17,0,timer prev_awake_s=53
+2026-12-10 10:00:07,1,71,rotate,3684,18,0,bay-area/muir-woods-ben-johnson
+2026-12-10 10:00:08,2,71,show-start,3681,18,0,bay-area/muir-woods-ben-johnson
+2026-12-10 10:00:59,53,71,show-done,3681,18,0,51s
+2026-12-10 10:00:59,53,71,sleep,3678,17,0,3546s until 11:00 lp=15 panel=off
+2026-12-10 11:00:06,1,72,wake,3672,17,0,timer prev_awake_s=53
+2026-12-10 11:00:07,1,72,rotate,3684,18,0,bay-area/old-railroad-grade-mtb
+2026-12-10 11:00:07,2,72,show-start,3681,18,0,bay-area/old-railroad-grade-mtb
+2026-12-10 11:00:58,53,72,show-done,3678,17,0,51s
+2026-12-10 11:00:59,53,72,sleep,3681,18,0,3546s until 12:00 lp=15 panel=off
+2026-12-10 12:00:06,1,73,wake,3669,16,0,timer prev_awake_s=53
+2026-12-10 12:00:06,1,73,rotate,3678,17,0,bay-area/purisima-creek
+2026-12-10 12:00:07,2,73,show-start,3675,17,0,bay-area/purisima-creek
+2026-12-10 12:00:58,53,73,show-done,3672,17,0,51s
+2026-12-10 12:00:58,53,73,sleep,3675,17,0,3547s until 13:00 lp=15 panel=off
+2026-12-10 13:00:06,1,74,wake,3666,16,0,timer prev_awake_s=53
+2026-12-10 13:00:07,1,74,rotate,3672,17,0,bay-area/redwood-regional
+2026-12-10 13:00:07,2,74,show-start,3675,17,0,bay-area/redwood-regional
+2026-12-10 13:00:58,53,74,show-done,3669,16,0,51s
+2026-12-10 13:00:58,53,74,sleep,3675,17,0,3547s until 14:00 lp=15 panel=off
+2026-12-10 14:00:07,1,75,wake,3666,16,0,timer prev_awake_s=53
+2026-12-10 14:00:07,1,75,rotate,3672,17,0,bay-area/redwood-regional-mtb
+2026-12-10 14:00:07,2,75,show-start,3660,16,0,bay-area/redwood-regional-mtb
+2026-12-10 14:00:58,53,75,show-done,3666,16,0,51s
+2026-12-10 14:00:58,53,75,sleep,3666,16,0,3547s until 15:00 lp=15 panel=off
+2026-12-10 15:00:07,1,76,wake,3657,15,0,timer prev_awake_s=53
+2026-12-10 15:00:07,1,76,rotate,3669,16,0,bay-area/russian-ridge
+2026-12-10 15:00:08,2,76,show-start,3669,16,0,bay-area/russian-ridge
+2026-12-10 15:00:59,53,76,show-done,3663,16,0,51s
+2026-12-10 15:00:59,53,76,sleep,3657,15,0,3546s until 16:00 lp=15 panel=off
+2026-12-10 16:00:06,1,77,wake,3654,15,0,timer prev_awake_s=53
+2026-12-10 16:00:07,1,77,rotate,3663,16,0,bay-area/russian-ridge-mtb
+2026-12-10 16:00:07,2,77,show-start,3666,16,0,bay-area/russian-ridge-mtb
+2026-12-10 16:00:58,53,77,show-done,3657,15,0,51s
+2026-12-10 16:00:58,53,77,sleep,3660,16,0,3547s until 17:00 lp=15 panel=off
+2026-12-10 17:00:07,1,78,wake,3651,15,0,timer prev_awake_s=53
+2026-12-10 17:00:07,1,78,rotate,3657,15,0,bay-area/saratoga-gap-mtb
+2026-12-10 17:00:07,2,78,show-start,3663,16,0,bay-area/saratoga-gap-mtb
+2026-12-10 17:00:59,53,78,show-done,3654,15,0,51s
+2026-12-10 17:00:59,53,78,sleep,3654,15,0,3546s until 18:00 lp=15 panel=off
+2026-12-10 18:00:06,1,79,wake,3648,14,0,timer prev_awake_s=53
+2026-12-10 18:00:07,1,79,rotate,3657,15,0,bay-area/sierra-azul-mtb
+2026-12-10 18:00:07,2,79,show-start,3654,15,0,bay-area/sierra-azul-mtb
+2026-12-10 18:00:58,53,79,show-done,3654,15,0,51s
+2026-12-10 18:00:58,53,79,sleep,3654,15,0,3547s until 19:00 lp=15 panel=off
+2026-12-10 19:00:07,1,80,wake,3648,14,0,timer prev_awake_s=53
+2026-12-10 19:00:07,1,80,rotate,3651,15,0,bay-area/steep-ravine-matt-davis
+2026-12-10 19:00:08,2,80,show-start,3651,15,0,bay-area/steep-ravine-matt-davis
+2026-12-10 19:00:59,53,80,show-done,3648,14,0,51s
+2026-12-10 19:00:59,53,80,sleep,3651,15,0,3546s until 20:00 lp=15 panel=off
+2026-12-10 20:00:06,1,81,wake,3645,14,0,timer prev_awake_s=53
+2026-12-10 20:00:07,1,81,rotate,3651,15,0,bay-area/sweeney-ridge
+2026-12-10 20:00:07,2,81,show-start,3648,14,0,bay-area/sweeney-ridge
+2026-12-10 20:00:58,53,81,show-done,3648,14,0,51s
+2026-12-10 20:00:58,53,81,sleep,3648,14,0,3547s until 21:00 lp=15 panel=off
+2026-12-10 21:00:07,1,82,wake,3645,14,0,timer prev_awake_s=53
+2026-12-10 21:00:07,1,82,rotate,3648,14,0,bay-area/tamarancho-mtb
+2026-12-10 21:00:07,2,82,show-start,3648,14,0,bay-area/tamarancho-mtb
+2026-12-10 21:00:59,53,82,show-done,3645,14,0,51s
+2026-12-10 21:00:59,53,82,sleep,3645,14,0,3546s until 22:00 lp=15 panel=off
+2026-12-10 22:00:06,1,83,wake,3642,14,0,timer prev_awake_s=53
+2026-12-10 22:00:07,1,83,rotate,3645,14,0,bay-area/tennessee-valley
+2026-12-10 22:00:07,2,83,show-start,3645,14,0,bay-area/tennessee-valley
+2026-12-10 22:00:58,53,83,show-done,3645,14,0,51s
+2026-12-10 22:00:59,53,83,sleep,3648,14,0,3546s until 23:00 lp=15 panel=off
+2026-12-10 23:00:06,1,84,wake,3639,13,0,timer prev_awake_s=53
+2026-12-10 23:00:06,1,84,rotate,3645,14,0,bay-area/tilden-mtb
+2026-12-10 23:00:07,2,84,show-start,3645,14,0,bay-area/tilden-mtb
+2026-12-10 23:00:58,53,84,show-done,3642,14,0,51s
+2026-12-10 23:00:58,53,84,sleep,3648,14,0,3547s until 00:00 lp=15 panel=off
+2026-12-11 00:00:07,1,85,wake,3639,13,0,timer prev_awake_s=53
+2026-12-11 00:00:07,1,85,rotate,3642,14,0,bay-area/tomales-point
+2026-12-11 00:00:07,2,85,show-start,3642,14,0,bay-area/tomales-point
+2026-12-11 00:00:59,53,85,show-done,3639,13,0,51s
+2026-12-11 00:00:59,53,85,sleep,3636,13,0,3546s until 01:00 lp=15 panel=off
+2026-12-11 01:00:06,1,86,wake,3630,13,0,timer prev_awake_s=53
+2026-12-11 01:00:07,1,86,rotate,3639,13,0,bay-area/wildcat-peak
+2026-12-11 01:00:07,2,86,show-start,3645,14,0,bay-area/wildcat-peak
+2026-12-11 01:00:58,53,86,show-done,3636,13,0,51s
+2026-12-11 01:00:58,53,86,sleep,3636,13,0,3547s until 02:00 lp=15 panel=off
+2026-12-11 02:00:07,1,87,wake,3627,12,0,timer prev_awake_s=53
+2026-12-11 02:00:07,1,87,rotate,3636,13,0,bay-area/windy-hill
+2026-12-11 02:00:07,2,87,show-start,3639,13,0,bay-area/windy-hill
+2026-12-11 02:00:59,53,87,show-done,3630,13,0,51s
+2026-12-11 02:00:59,53,87,sleep,3636,13,0,3546s until 03:00 lp=15 panel=off
+2026-12-11 03:00:06,1,88,wake,3627,12,0,timer prev_awake_s=53
+2026-12-11 03:00:07,1,88,rotate,3633,13,0,japan/shimanami-kaido
+2026-12-11 03:00:07,2,88,show-start,3630,13,0,japan/shimanami-kaido
+2026-12-11 03:00:58,53,88,show-done,3627,12,0,51s
+2026-12-11 03:00:58,53,88,sleep,3627,12,0,3547s until 04:00 lp=15 panel=off
+2026-12-11 04:00:07,1,89,wake,3621,12,0,timer prev_awake_s=53
+2026-12-11 04:00:07,1,89,rotate,3627,12,0,bay-area/angel-island
+2026-12-11 04:00:07,2,89,show-start,3627,12,0,bay-area/angel-island
+2026-12-11 04:00:58,53,89,show-done,3627,12,0,51s
+2026-12-11 04:00:58,53,89,sleep,3624,12,0,3547s until 05:00 lp=15 panel=off
+2026-12-11 05:00:07,1,90,wake,3612,11,0,timer prev_awake_s=53
+2026-12-11 05:00:07,1,90,rotate,3624,12,0,bay-area/arastradero-mtb
+2026-12-11 05:00:07,2,90,show-start,3621,12,0,bay-area/arastradero-mtb
+2026-12-11 05:00:59,53,90,show-done,3618,11,0,51s
+2026-12-11 05:00:59,53,90,sleep,3615,11,0,3546s until 06:00 lp=15 panel=off
+2026-12-11 06:00:06,1,91,wake,3612,11,0,timer prev_awake_s=53
+2026-12-11 06:00:07,1,91,rotate,3618,11,0,bay-area/bear-valley-arch-rock
+2026-12-11 06:00:07,2,91,show-start,3612,11,0,bay-area/bear-valley-arch-rock
+2026-12-11 06:00:58,53,91,show-done,3612,11,0,51s
+2026-12-11 06:00:58,53,91,sleep,3615,11,0,3547s until 07:00 lp=15 panel=off
+2026-12-11 07:00:07,1,92,wake,3606,10,0,timer prev_awake_s=53
+2026-12-11 07:00:07,1,92,rotate,3612,11,0,bay-area/black-mountain
+2026-12-11 07:00:07,2,92,show-start,3618,11,0,bay-area/black-mountain
+2026-12-11 07:00:59,53,92,show-done,3606,10,0,51s
+2026-12-11 07:00:59,53,92,sleep,3606,10,0,3546s until 08:00 lp=15 panel=off
+2026-12-11 08:00:06,1,93,wake,3603,10,0,timer prev_awake_s=53
+2026-12-11 08:00:07,1,93,rotate,3609,10,0,bay-area/briones-crest
+2026-12-11 08:00:07,2,93,show-start,3612,11,0,bay-area/briones-crest
+2026-12-11 08:00:58,53,93,show-done,3609,10,0,51s
+2026-12-11 08:00:58,53,93,sleep,3609,10,0,3547s until 09:00 lp=15 panel=off
+2026-12-11 09:00:07,1,94,wake,3603,10,0,timer prev_awake_s=53
+2026-12-11 09:00:07,1,94,rotate,3609,10,0,bay-area/briones-mtb
+2026-12-11 09:00:07,2,94,show-start,3606,10,0,bay-area/briones-mtb
+2026-12-11 09:00:59,53,94,show-done,3603,10,0,51s
+2026-12-11 09:00:59,53,94,sleep,3603,10,0,3546s until 10:00 lp=15 panel=off
+2026-12-11 10:00:06,1,95,wake,3594,9,0,timer prev_awake_s=53
+2026-12-11 10:00:07,1,95,rotate,3603,10,0,bay-area/castle-rock
+2026-12-11 10:00:07,2,95,show-start,3603,10,0,bay-area/castle-rock
+2026-12-11 10:00:58,53,95,show-done,3600,10,0,51s
+2026-12-11 10:00:58,53,95,sleep,3594,9,0,3547s until 11:00 lp=15 panel=off
+2026-12-11 11:00:07,1,96,wake,3591,9,0,timer prev_awake_s=53
+2026-12-11 11:00:07,1,96,rotate,3597,9,0,bay-area/cataract-falls
+2026-12-11 11:00:08,2,96,show-start,3597,9,0,bay-area/cataract-falls
+2026-12-11 11:00:59,53,96,show-done,3597,9,0,51s
+2026-12-11 11:00:59,53,96,sleep,3597,9,0,3546s until 12:00 lp=15 panel=off
+2026-12-11 12:00:07,1,97,wake,3588,9,0,timer prev_awake_s=53
+2026-12-11 12:00:07,1,97,rotate,3600,10,0,bay-area/chimney-rock
+2026-12-11 12:00:07,2,97,show-start,3597,9,0,bay-area/chimney-rock
+2026-12-11 12:00:59,53,97,show-done,3594,9,0,51s
+2026-12-11 12:00:59,53,97,sleep,3594,9,0,3546s until 13:00 lp=15 panel=off
+2026-12-11 13:00:06,1,98,wake,3585,9,0,timer prev_awake_s=53
+2026-12-11 13:00:07,1,98,rotate,3594,9,0,bay-area/china-camp-mtb
+2026-12-11 13:00:07,2,98,show-start,3594,9,0,bay-area/china-camp-mtb
+2026-12-11 13:00:58,53,98,show-done,3597,9,0,51s
+2026-12-11 13:00:58,53,98,sleep,3594,9,0,3547s until 14:00 lp=15 panel=off
+2026-12-11 14:00:07,1,99,wake,3579,8,0,timer prev_awake_s=53
+2026-12-11 14:00:07,1,99,rotate,3594,9,0,bay-area/dipsea
+2026-12-11 14:00:07,2,99,show-start,3588,9,0,bay-area/dipsea
+2026-12-11 14:00:59,53,99,show-done,3585,9,0,51s
+2026-12-11 14:00:59,53,99,sleep,3585,9,0,3546s until 15:00 lp=15 panel=off
+2026-12-11 15:00:06,1,100,wake,3573,8,0,timer prev_awake_s=53
+2026-12-11 15:00:07,1,100,rotate,3591,9,0,bay-area/dipsea-n2
+2026-12-11 15:00:07,2,100,show-start,3597,9,0,bay-area/dipsea-n2
+2026-12-11 15:00:58,53,100,show-done,3579,8,0,51s
+2026-12-11 15:00:58,53,100,sleep,3582,9,0,3547s until 16:00 lp=15 panel=off
+2026-12-11 16:00:07,1,101,wake,3570,8,0,timer prev_awake_s=53
+2026-12-11 16:00:07,1,101,rotate,3585,9,0,bay-area/el-corte-de-madera-mtb
+2026-12-11 16:00:07,2,101,show-start,3582,9,0,bay-area/el-corte-de-madera-mtb
+2026-12-11 16:00:59,53,101,show-done,3579,8,0,51s
+2026-12-11 16:00:59,53,101,sleep,3582,9,0,3546s until 17:00 lp=15 panel=off
+2026-12-11 17:00:06,1,102,wake,3567,8,0,timer prev_awake_s=53
+2026-12-11 17:00:07,1,102,rotate,3570,8,0,bay-area/huckleberry
+2026-12-11 17:00:07,2,102,show-start,3576,8,0,bay-area/huckleberry
+2026-12-11 17:00:58,53,102,show-done,3573,8,0,51s
+2026-12-11 17:00:58,53,102,sleep,3573,8,0,3547s until 18:00 lp=15 panel=off
+2026-12-11 18:00:07,1,103,wake,3567,8,0,timer prev_awake_s=53
+2026-12-11 18:00:07,1,103,rotate,3576,8,0,bay-area/lands-end
+2026-12-11 18:00:07,2,103,show-start,3573,8,0,bay-area/lands-end
+2026-12-11 18:00:58,53,103,show-done,3573,8,0,51s
+2026-12-11 18:00:59,53,103,sleep,3576,8,0,3547s until 19:00 lp=15 panel=off
+2026-12-11 19:00:07,1,104,wake,3567,8,0,timer prev_awake_s=53
+2026-12-11 19:00:07,1,104,rotate,3573,8,0,bay-area/little-yosemite
+2026-12-11 19:00:08,2,104,show-start,3579,8,0,bay-area/little-yosemite
+2026-12-11 19:00:59,53,104,show-done,3570,8,0,51s
+2026-12-11 19:00:59,53,104,sleep,3570,8,0,3546s until 20:00 lp=15 panel=off
+2026-12-11 19:41:46,1,105,wake,3564,8,0,key prev_awake_s=53
+2026-12-11 19:42:17,31,105,sleep,3573,8,0,1068s until 20:00 lp=15 panel=off
+2026-12-11 20:00:06,1,106,wake,3567,8,0,timer prev_awake_s=31
+2026-12-11 20:00:07,1,106,rotate,3570,8,0,bay-area/marin-headlands-mtb
+2026-12-11 20:00:07,2,106,show-start,3570,8,0,bay-area/marin-headlands-mtb
+2026-12-11 20:00:58,53,106,show-done,3570,8,0,51s
+2026-12-11 20:00:58,53,106,sleep,3570,8,0,3547s until 21:00 lp=15 panel=off
+2026-12-11 21:00:07,1,107,wake,3561,8,0,timer prev_awake_s=53
+2026-12-11 21:00:07,1,107,rotate,3573,8,0,bay-area/marin-headlands-wolf-ridge
+2026-12-11 21:00:07,2,107,show-start,3567,8,0,bay-area/marin-headlands-wolf-ridge
+2026-12-11 21:00:59,53,107,show-done,3570,8,0,51s
+2026-12-11 21:00:59,53,107,sleep,3570,8,0,3546s until 22:00 lp=15 panel=off
+2026-12-11 22:00:06,1,108,wake,3561,8,0,timer prev_awake_s=53
+2026-12-11 22:00:07,1,108,rotate,3564,8,0,bay-area/mission-peak
+2026-12-11 22:00:07,2,108,show-start,3564,8,0,bay-area/mission-peak
+2026-12-11 22:00:58,53,108,show-done,3564,8,0,51s
+2026-12-11 22:00:58,53,108,sleep,3567,8,0,3547s until 23:00 lp=15 panel=off
+2026-12-11 23:00:07,1,109,wake,3558,7,0,timer prev_awake_s=53
+2026-12-11 23:00:07,1,109,rotate,3567,8,0,bay-area/montara-mountain
+2026-12-11 23:00:08,2,109,show-start,3564,8,0,bay-area/montara-mountain
+2026-12-11 23:00:59,53,109,show-done,3564,8,0,51s
+2026-12-11 23:00:59,53,109,sleep,3564,8,0,3546s until 00:00 lp=15 panel=off
+2026-12-12 00:00:06,1,110,wake,3555,7,0,timer prev_awake_s=53
+2026-12-12 00:00:07,1,110,rotate,3564,8,0,bay-area/mori-point
+2026-12-12 00:00:07,2,110,show-start,3570,8,0,bay-area/mori-point
+2026-12-12 00:00:58,53,110,show-done,3561,8,0,51s
+2026-12-12 00:00:59,53,110,sleep,3558,7,0,3546s until 01:00 lp=15 panel=off
+2026-12-12 01:00:06,1,111,wake,4026,78,0,timer prev_awake_s=53
+2026-12-12 01:00:06,1,111,rotate,4035,80,0,bay-area/mt-diablo
+2026-12-12 01:00:07,2,111,show-start,4032,79,0,bay-area/mt-diablo
+2026-12-12 01:00:58,53,111,show-done,4032,79,0,51s
+2026-12-12 01:00:58,53,111,sleep,4032,79,0,3547s until 02:00 lp=15 panel=off
+2026-12-12 02:00:07,1,112,wake,4104,90,0,timer prev_awake_s=53
+2026-12-12 02:00:07,1,112,rotate,4107,90,0,bay-area/mt-diablo-mtb
+2026-12-12 02:00:07,2,112,show-start,4107,90,0,bay-area/mt-diablo-mtb
+2026-12-12 02:00:58,53,112,show-done,4107,90,0,51s
+2026-12-12 02:00:58,53,112,sleep,4110,91,0,3547s until 03:00 lp=15 panel=off
+2026-12-12 03:00:07,1,113,wake,4077,86,0,timer prev_awake_s=53
+2026-12-12 03:00:07,1,113,rotate,4086,87,0,bay-area/mt-tam-east-peak
+2026-12-12 03:00:08,2,113,show-start,4086,87,0,bay-area/mt-tam-east-peak
+2026-12-12 03:00:59,53,113,show-done,4083,87,0,51s
+2026-12-12 03:00:59,53,113,sleep,4086,87,0,3546s until 04:00 lp=15 panel=off
+2026-12-12 04:00:06,1,114,wake,4071,85,0,timer prev_awake_s=53
+2026-12-12 04:00:07,1,114,rotate,4083,87,0,bay-area/muir-woods-ben-johnson
+2026-12-12 04:00:07,2,114,show-start,4083,87,0,bay-area/muir-woods-ben-johnson
+2026-12-12 04:00:58,53,114,show-done,4083,87,0,51s
+2026-12-12 04:00:58,53,114,sleep,4080,87,0,3547s until 05:00 lp=15 panel=off
+2026-12-12 05:00:07,1,115,wake,4071,85,0,timer prev_awake_s=53
+2026-12-12 05:00:07,1,115,rotate,4080,87,0,bay-area/old-railroad-grade-mtb
+2026-12-12 05:00:07,2,115,show-start,4077,86,0,bay-area/old-railroad-grade-mtb
+2026-12-12 05:00:59,53,115,show-done,4077,86,0,51s
+2026-12-12 05:00:59,53,115,sleep,4077,86,0,3546s until 06:00 lp=15 panel=off
+2026-12-12 06:00:06,1,116,wake,4071,85,0,timer prev_awake_s=53
+2026-12-12 06:00:07,1,116,rotate,4077,86,0,bay-area/purisima-creek
+2026-12-12 06:00:07,2,116,show-start,4074,86,0,bay-area/purisima-creek
+2026-12-12 06:00:58,53,116,show-done,4074,86,0,51s
+2026-12-12 06:00:58,53,116,sleep,4074,86,0,3547s until 07:00 lp=15 panel=off
+2026-12-12 07:00:07,1,117,wake,4071,85,0,timer prev_awake_s=53
+2026-12-12 07:00:07,1,117,rotate,4077,86,0,bay-area/redwood-regional
+2026-12-12 07:00:07,2,117,show-start,4077,86,0,bay-area/redwood-regional
+2026-12-12 07:00:59,53,117,show-done,4074,86,0,51s
+2026-12-12 07:00:59,53,117,sleep,4074,86,0,3546s until 08:00 lp=15 panel=off
+2026-12-12 08:00:06,1,118,wake,4071,85,0,timer prev_awake_s=53
+2026-12-12 08:00:07,1,118,rotate,4074,86,0,bay-area/redwood-regional-mtb
+2026-12-12 08:00:07,2,118,show-start,4074,86,0,bay-area/redwood-regional-mtb
+2026-12-12 08:00:58,53,118,show-done,4074,86,0,51s
+2026-12-12 08:00:58,53,118,sleep,4083,87,0,3547s until 09:00 lp=15 panel=off
+2026-12-12 09:00:07,1,119,wake,4071,85,0,timer prev_awake_s=53
+2026-12-12 09:00:07,1,119,rotate,4071,85,0,bay-area/russian-ridge
+2026-12-12 09:00:07,2,119,show-start,4074,86,0,bay-area/russian-ridge
+2026-12-12 09:00:59,53,119,show-done,4071,85,0,51s
+2026-12-12 09:00:59,53,119,sleep,4077,86,0,3546s until 10:00 lp=15 panel=off
+2026-12-12 10:00:06,1,120,wake,4068,85,0,timer prev_awake_s=53
+2026-12-12 10:00:07,1,120,rotate,4074,86,0,bay-area/russian-ridge-mtb
+2026-12-12 10:00:07,2,120,show-start,4077,86,0,bay-area/russian-ridge-mtb
+2026-12-12 10:00:58,53,120,show-done,4074,86,0,51s
+2026-12-12 10:00:58,53,120,sleep,4077,86,0,3547s until 11:00 lp=15 panel=off
+2026-12-12 11:00:07,1,121,wake,4071,85,0,timer prev_awake_s=53
+2026-12-12 11:00:07,1,121,rotate,4074,86,0,bay-area/saratoga-gap-mtb
+2026-12-12 11:00:08,2,121,show-start,4071,85,0,bay-area/saratoga-gap-mtb
+2026-12-12 11:00:59,53,121,show-done,4071,85,0,51s
+2026-12-12 11:00:59,53,121,sleep,4077,86,0,3546s until 12:00 lp=15 panel=off
+2026-12-12 12:00:06,1,122,wake,4068,85,0,timer prev_awake_s=53
+2026-12-12 12:00:07,1,122,rotate,4074,86,0,bay-area/sierra-azul-mtb
+2026-12-12 12:00:07,2,122,show-start,4068,85,0,bay-area/sierra-azul-mtb
+2026-12-12 12:00:58,53,122,show-done,4071,85,0,51s
+2026-12-12 12:00:58,53,122,sleep,4074,86,0,3547s until 13:00 lp=15 panel=off
+2026-12-12 13:00:07,1,123,wake,4068,85,0,timer prev_awake_s=53
+2026-12-12 13:00:07,1,123,rotate,4074,86,0,bay-area/steep-ravine-matt-davis
+2026-12-12 13:00:07,2,123,show-start,4068,85,0,bay-area/steep-ravine-matt-davis
+2026-12-12 13:00:59,53,123,show-done,4071,85,0,51s
+2026-12-12 13:00:59,53,123,sleep,4071,85,0,3546s until 14:00 lp=15 panel=off
+2026-12-12 14:00:06,1,124,wake,4065,84,0,timer prev_awake_s=53
+2026-12-12 14:00:07,1,124,rotate,4071,85,0,bay-area/sweeney-ridge
+2026-12-12 14:00:07,2,124,show-start,4071,85,0,bay-area/sweeney-ridge
+2026-12-12 14:00:58,53,124,show-done,4071,85,0,51s
+2026-12-12 14:00:58,53,124,sleep,4071,85,0,3547s until 15:00 lp=15 panel=off
+2026-12-12 15:00:07,1,125,wake,4071,85,0,timer prev_awake_s=53
+2026-12-12 15:00:07,1,125,rotate,4074,86,0,bay-area/tamarancho-mtb
+2026-12-12 15:00:07,2,125,show-start,4074,86,0,bay-area/tamarancho-mtb
+2026-12-12 15:00:59,53,125,show-done,4071,85,0,51s
+2026-12-12 15:00:59,53,125,sleep,4074,86,0,3546s until 16:00 lp=15 panel=off
+2026-12-12 16:00:06,1,126,wake,4071,85,0,timer prev_awake_s=53
+2026-12-12 16:00:07,1,126,rotate,4074,86,0,bay-area/tennessee-valley
+2026-12-12 16:00:07,2,126,show-start,4071,85,0,bay-area/tennessee-valley
+2026-12-12 16:00:58,53,126,show-done,4074,86,0,51s
+2026-12-12 16:00:59,53,126,sleep,4074,86,0,3546s until 17:00 lp=15 panel=off
+2026-12-12 17:00:06,1,127,wake,4068,85,0,timer prev_awake_s=53
+2026-12-12 17:00:06,1,127,rotate,4074,86,0,bay-area/tilden-mtb
+2026-12-12 17:00:07,2,127,show-start,4071,85,0,bay-area/tilden-mtb
+2026-12-12 17:00:58,53,127,show-done,4074,86,0,51s
+2026-12-12 17:00:58,53,127,sleep,4074,86,0,3547s until 18:00 lp=15 panel=off
+2026-12-12 17:20:56,1,128,wake,4053,82,0,key prev_awake_s=53
+2026-12-12 17:21:00,5,128,wifi-start,4053,82,0,
+2026-12-12 17:21:09,14,128,wifi-on,4053,82,0,192.168.50.80
