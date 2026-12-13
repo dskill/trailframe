@@ -377,11 +377,12 @@ XIAO variants (Seeed wiki table, 3.8 V deep sleep): ESP32-S3 14 uA (forum-measur
 **Sense 3 mA** (camera LDOs always on, PWDN tied to 3V3; ~1 month on our cell, so skip it). Plain SD
 breakouts idle ~2 mA: switch the SD (and HAT) power with a load switch from one GPIO.
 Sources: wiki.seeedstudio.com/xiao_esp32s3_getting_started, forum.seeedstudio.com/t/271258, /t/274705, /t/276753
-**Full-discharge result (2026-12-12, log `notes/power-2026-12-12.csv`):** battery only from 2026-12-07 ~09:50
-(4.13 V just off USB) to 2026-12-12 00:00 (3.555 V, 7%): ~110 h, ~86% of a 2600 mAh cell = ~2240 mAh, so
-**~20 mA average**. Includes ~100 hourly refreshes (rotate=hourly from 12-08 08:03) at ~1.4 mAh each and
-~1 h of Wi-Fi; sleep alone is ~18 mA. No resets or missed wakes over 4.5 days. Projections at ~19 mA:
-20 Ah 1S pack ~6 weeks; Voltaic V75 (adds ~7 mA of its own + conversion losses) ~4-4.5 weeks.
+**Discharge result (2026-12-12, log `notes/power-2026-12-12.csv`), corrected:** the 4.13 V reading on 12-07
+was a brief USB top-up (surface charge), not a full cell; it read 3.96 V/68% before and 3.92 V/63% after.
+Clean stretch: 12-08 08:04 (3.843 V, ~48%; Drew remembers ~40%) to 12-12 00:00 (3.555 V, ~7%): 88 h,
+~33-41% of 2600 mAh = 860-1070 mAh, so **~10-12 mA average**, incl. ~88 hourly refreshes (~125 mAh);
+**sleep ~9-11 mA**. % is voltage-derived, so a full-charge-to-empty run would pin it down. No resets.
+Projections at ~11 mA: 18650 alone ~9-10 days; 20 Ah 1S pack ~10 weeks; Voltaic V75 ~6 weeks total.
 **Decision (Drew, 2026-12-08): v1 = this RLCD frame + a 10,000 mAh power bank, aiming for ~1 month per
 charge; v2 (later, swapped in after the birthday) = XIAO ESP32-S3 (base or Plus) + switched SD/HAT, ~1 year.**
 The firmware only stays awake for a USB host (SOF frames), so a power bank lets it sleep normally. The bank
