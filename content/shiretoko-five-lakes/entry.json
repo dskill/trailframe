@@ -1,0 +1,63 @@
+{
+  "id": "japan/shiretoko-five-lakes",
+  "kind": "route",
+  "collection": "japan",
+  "area": "Hokkaido",
+  "activity": "hike",
+  "title": "Shiretoko Five Lakes",
+  "subtitle": "Long loop · Shiretoko National Park",
+  "loop": true,
+  "out_and_back": false,
+  "difficulty": "easy",
+  "tags": [
+    "lake",
+    "wildlife",
+    "views"
+  ],
+  "route": {
+    "via": [
+      [
+        145.0807599,
+        44.1221366
+      ],
+      [
+        145.083286,
+        44.124683
+      ],
+      [
+        145.0846001,
+        44.1282137
+      ],
+      [
+        145.0807956,
+        44.1276534
+      ],
+      [
+        145.077595,
+        44.1248876
+      ],
+      [
+        145.0768529,
+        44.1225463
+      ],
+      [
+        145.0799238,
+        44.122083
+      ]
+    ],
+    "profile": "hiking-mountain"
+  },
+  "links": [
+    {
+      "label": "Ground trail access and guide requirements",
+      "url": "https://www.goko.go.jp/multilingual_eng/ground_pathway.html"
+    },
+    {
+      "label": "Five Lakes trail map",
+      "url": "https://www.goko.go.jp/files/goko_map_eng.pdf"
+    }
+  ],
+  "note": "From the field house, the long ground trail winds through the forest past all five lakes. At the first lake the path rises onto the boardwalk for the return, with the mountains behind the water.\n\nAccess is seasonal. A registered guide is required during bear activity season, and the paths can close at short notice.",
+  "source": "BRouter via OSM ways 129190141, 129190146, 129190145, 129190135, 129190137, 454873799 and 699090971. Field House long loop 3 km.",
+  "web_preview": true
+}

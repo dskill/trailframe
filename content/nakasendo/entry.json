@@ -1,0 +1,42 @@
+{
+  "id": "japan/nakasendo",
+  "kind": "route",
+  "collection": "japan",
+  "area": "Chubu",
+  "activity": "hike",
+  "title": "Nakasendo",
+  "subtitle": "Magome to Tsumago · Kiso Valley",
+  "loop": false,
+  "out_and_back": false,
+  "difficulty": "moderate",
+  "tags": [
+    "history",
+    "classic"
+  ],
+  "route": {
+    "via": [
+      [
+        137.5654913,
+        35.5245895
+      ],
+      [
+        137.5860109,
+        35.5452889
+      ],
+      [
+        137.595421,
+        35.5769907
+      ]
+    ],
+    "profile": "hiking-mountain"
+  },
+  "links": [
+    {
+      "label": "Magome and Tsumago · Visit Gifu",
+      "url": "https://visitgifu.com/plan-your-trip/gifu-classic-trip/"
+    }
+  ],
+  "note": "The old road between Kyoto and Edo climbs out of Magome to a wooded pass. Beyond the pass, the Ichikokutochi teahouse marks the long descent toward the wooden inns of Tsumago.",
+  "source": "BRouter via OSM Magome 7989945682, teahouse 7935666258 and Tsumago 2481029864. Visit Gifu 8.8 km between post towns, terminal points vary.",
+  "web_preview": true
+}

@@ -87,12 +87,23 @@ class Trail:
     def profile(self, step_m: float = 15):
         """(distance m, elevation m, lon/lat) along the main line, from a fine DEM grid."""
         pts = sample_line(self.main, step_m)
+        d = np.concatenate([[0], np.cumsum([haversine_m(a, b) for a, b in zip(pts, pts[1:])])])
+        if self.spec.get("elevation_profile") == "rail":
+            # A surface DEM climbs over tunnels and drops beneath trestles.
+            # Use BRouter's routed heights and smooth over a kilometre of rail grade.
+            route = self.spec["route"]
+            path = osm.brouter_path(route["via"], route["profile"], CACHE)
+            coords = json.loads(path.read_text())["features"][0]["geometry"]["coordinates"]
+            along = np.cumsum([0] + [haversine_m(a[:2], b[:2]) for a, b in zip(coords, coords[1:])])
+            heights = np.interp(d * along[-1] / d[-1], along, [c[2] for c in coords])
+            half = max(1, round(500 / step_m))
+            kernel = np.ones(2 * half + 1) / (2 * half + 1)
+            return d, np.convolve(np.pad(heights, half, mode="edge"), kernel, mode="valid"), pts
         vp = Viewport.fit(bbox_of([self.main]), 1200, 1200, pad=0.02)
         e = dem.blur(dem.elevation_grid(vp, CACHE), 1)
         px = np.array(vp.pts(pts))
         xi = np.clip(px[:, 0].astype(int), 0, 1199)
         yi = np.clip(px[:, 1].astype(int), 0, 1199)
-        d = np.concatenate([[0], np.cumsum([haversine_m(a, b) for a, b in zip(pts, pts[1:])])])
         return d, e[yi, xi], pts
 
 

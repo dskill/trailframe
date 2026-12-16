@@ -145,7 +145,7 @@ def entry_page(entry: dict, d: dict) -> str:
     poster_html = (
         f'''<figure class="poster">
     <img src="poster.png" width="784" height="1120" alt="The {e(d['title'])} map as it appears on the frame: stacked ridgelines with the route in red">
-    <figcaption>As it hangs on the frame.</figcaption>
+    <figcaption>{"Ridgelines · Frame preview" if d.get("web_preview") else "As it hangs on the frame."}</figcaption>
   </figure>'''
         if d.get("_poster")
         else ""
@@ -313,7 +313,7 @@ apply();
 
 
 FIELDS = ("id", "kind", "collection", "area", "title", "subtitle", "activity", "days", "note", "links", "loop", "out_and_back",
-          "difficulty", "tags")
+          "difficulty", "tags", "web_preview")
 
 
 def main():
@@ -334,8 +334,9 @@ def main():
         d["_poster"] = (styled / "poster.png").exists()
         if d["_poster"]:
             shutil.copyfile(styled / "poster.png", dest / "poster.png")
-        elif (dest / "poster.png").exists():
-            (dest / "poster.png").unlink()
+        else:
+            print(f"warning: {entry['id']} will use a sketch because {styled / 'poster.png'} is missing")
+            (dest / "poster.png").unlink(missing_ok=True)
         (dest / "index.html").write_text(entry_page(entry, d))
         items.append((entry, d))
     for old in DOCS.iterdir():  # pages whose entry was removed or renamed

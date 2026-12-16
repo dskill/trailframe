@@ -1,0 +1,67 @@
+{
+  "id": "japan/mount-karakuni",
+  "kind": "route",
+  "collection": "japan",
+  "area": "Kyushu",
+  "activity": "hike",
+  "title": "Mount Karakuni",
+  "subtitle": "Ebino Highlands · Onamiike Crater Lake",
+  "loop": true,
+  "out_and_back": false,
+  "difficulty": "hard",
+  "tags": [
+    "summit",
+    "lake",
+    "views"
+  ],
+  "route": {
+    "via": [
+      [
+        130.84282,
+        31.945835
+      ],
+      [
+        130.8506248,
+        31.9351407
+      ],
+      [
+        130.8615634,
+        31.9342053
+      ],
+      [
+        130.8487122,
+        31.9180549
+      ],
+      [
+        130.846434,
+        31.925534
+      ],
+      [
+        130.8506248,
+        31.9351407
+      ],
+      [
+        130.84282,
+        31.945835
+      ]
+    ],
+    "profile": "hiking-mountain"
+  },
+  "links": [
+    {
+      "label": "Ebino trail restrictions (Japanese)",
+      "url": "https://www.city.ebino.lg.jp/soshiki/kankoshoko/3/5234.html"
+    },
+    {
+      "label": "Kirishima trail diversions (Japanese)",
+      "url": "https://www.city-kirishima.jp/kanko/oonamiiketozando.html"
+    },
+    {
+      "label": "Karakuni and Onamiike · National Parks of Japan",
+      "url": "https://www.japan.travel/national-parks/parks/kirishima-kinkowan/see-and-do/mt-karakuni-and-onamiike-crater-lake-hiking-trail/"
+    }
+  ],
+  "note": "Two craters shape this walk. From the Ebino Highlands, the western trail leads to the saddle, with a steep spur to the summit of Karakuni. Back at the saddle, the route circles the blue water of Onamiike before retracing the forest approach.\n\nThis western approach is longer than the tourism board’s 9.7 km circuit. Volcanic restrictions and trail diversions can change. Check both cities’ notices and follow signed detours.",
+  "source": "BRouter via OSM Ebino 14278620701, western approach 268168062, summit 1852101595, east and west rim 124304280 and 124306809. Avoids restricted northeastern ascent in JNTO 9.7 km circuit.",
+  "web_preview": true
+}

@@ -1,0 +1,56 @@
+{
+  "id": "washington/snoqualmie-tunnel",
+  "kind": "route",
+  "collection": "washington",
+  "area": "Snoqualmie Pass",
+  "activity": "bike-tour",
+  "title": "Snoqualmie Tunnel",
+  "subtitle": "Hyak to North Bend · Washington",
+  "loop": false,
+  "out_and_back": false,
+  "difficulty": "moderate",
+  "tags": [
+    "bridges",
+    "history",
+    "views"
+  ],
+  "route": {
+    "via": [
+      [
+        -121.3926778,
+        47.3913806
+      ],
+      [
+        -121.3965512,
+        47.3947342
+      ],
+      [
+        -121.4264394,
+        47.3951021
+      ],
+      [
+        -121.7817241,
+        47.4967964
+      ]
+    ],
+    "profile": "trekking"
+  },
+  "links": [
+    {
+      "label": "Palouse to Cascades State Park Trail",
+      "url": "https://parks.wa.gov/find-parks/state-parks/palouse-cascades-state-park-trail-west"
+    },
+    {
+      "label": "Washington State Parks alerts",
+      "url": "https://parks.wa.gov/about/news-announcements/alerts"
+    },
+    {
+      "label": "Rattlesnake Lake trail connections",
+      "url": "https://seattle.gov/utilities/protecting-our-environment/our-water-sources/cedar-river-watershed/recreation-areas-and-trails"
+    }
+  ],
+  "note": "Just beyond Hyak, the old Milwaukee Road disappears into the mountain for 2.3 miles. Beyond the west portal, the grade descends over trestles to Rattlesnake Lake. The Snoqualmie Valley Trail carries the ride into North Bend at Ballarat Avenue.\n\nThe tunnel closes in winter. Check park alerts before riding and bring lights and a warm layer. The profile estimates the rail grade through the tunnel and over the trestles.",
+  "source": "BRouter via OSM Hyak trailhead 2459512009, tunnel ways 6521128 and 1424927171, North Bend 13979493923. Troop 60 lists 28.6 mi.",
+  "elevation_profile": "rail",
+  "web_preview": true
+}

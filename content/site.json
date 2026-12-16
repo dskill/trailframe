@@ -6,7 +6,8 @@
     "japan": "Japan",
     "whistler": "Whistler Blackcomb",
     "palisades": "Palisades Tahoe",
-    "snoqualmie": "Summit at Snoqualmie"
+    "snoqualmie": "Summit at Snoqualmie",
+    "washington": "Washington"
   },
   "areas": {
     "bay-area": [
@@ -24,7 +25,8 @@
       "Hokkaido",
       "Chubu",
       "Shikoku",
-      "Chugoku"
+      "Chugoku",
+      "Kyushu"
     ],
     "whistler": [
       "Whistler Mountain",
@@ -39,6 +41,9 @@
       "Summit West",
       "Summit Central",
       "Summit East"
+    ],
+    "washington": [
+      "Snoqualmie Pass"
     ]
   },
   "activities": {

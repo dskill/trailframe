@@ -1,0 +1,54 @@
+{
+  "id": "japan/taikoiwa",
+  "kind": "route",
+  "collection": "japan",
+  "area": "Kyushu",
+  "activity": "hike",
+  "title": "Taikoiwa",
+  "subtitle": "Shiratani Unsuikyo · Yakushima",
+  "loop": true,
+  "out_and_back": false,
+  "difficulty": "moderate",
+  "tags": [
+    "island",
+    "views"
+  ],
+  "route": {
+    "via": [
+      [
+        130.5741989,
+        30.3799862
+      ],
+      [
+        130.5674257,
+        30.3639908
+      ],
+      [
+        130.5683322,
+        30.3624641
+      ],
+      [
+        130.5683355,
+        30.3633827
+      ],
+      [
+        130.5741989,
+        30.3799862
+      ]
+    ],
+    "profile": "hiking-mountain"
+  },
+  "links": [
+    {
+      "label": "Shiratani forest trail map",
+      "url": "https://yakukan.jp/wp-content/uploads/2026/05/shiratani_pamphlet_en2026.pdf"
+    },
+    {
+      "label": "Yakushima town trail guide",
+      "url": "https://www.town.yakushima.kagoshima.jp/soshiki/kanko_machizukuri/kankosushin/kankosite_English/2/3/372.html"
+    }
+  ],
+  "note": "The scale of the forest changes on the way up. Moss wraps the roots of old cedars along the ravine. Beyond Tsuji Pass, a short loop climbs to a granite lookout high above the canopy.",
+  "source": "BRouter via OSM trailhead 588973500, pass 5791873753 and lookout paths 336597865 and 336597866. Yakushima green course 5.6 km round trip.",
+  "web_preview": true
+}

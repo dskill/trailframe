@@ -1,0 +1,54 @@
+{
+  "id": "japan/kumano-kodo",
+  "kind": "route",
+  "collection": "japan",
+  "area": "Kansai",
+  "activity": "hike",
+  "title": "Kumano Kodo",
+  "subtitle": "Hosshinmon-oji to Kumano Hongu Taisha · Nakahechi",
+  "loop": false,
+  "out_and_back": false,
+  "difficulty": "moderate",
+  "tags": [
+    "history",
+    "views"
+  ],
+  "route": {
+    "via": [
+      [
+        135.7206005,
+        33.8617469
+      ],
+      [
+        135.7369837,
+        33.8584282
+      ],
+      [
+        135.7568176,
+        33.8602049
+      ],
+      [
+        135.773309,
+        33.8400979
+      ],
+      [
+        135.7746166,
+        33.8387974
+      ]
+    ],
+    "profile": "hiking-mountain"
+  },
+  "links": [
+    {
+      "label": "Nakahechi walking guide",
+      "url": "https://www2.tb-kumano.jp/en/kumano-kodo/pdf/Hosshinmon-oji-to-Hongu-Taisha-route-guide.pdf"
+    },
+    {
+      "label": "Kumano trail updates",
+      "url": "https://www.tb-kumano.jp/en/kumano-kodo/tips/"
+    }
+  ],
+  "note": "The last seven kilometres of this pilgrimage alternate between forest paths and village lanes. At Fushiogami-oji, look across the valley toward Hongu. The walk ends among the shrine buildings of Kumano Hongu Taisha.",
+  "source": "BRouter via OSM nodes 5429763201, 4856329723, 4856309922, 7461114813 and 6710271457. Tanabe City guide 7 km.",
+  "web_preview": true
+}
